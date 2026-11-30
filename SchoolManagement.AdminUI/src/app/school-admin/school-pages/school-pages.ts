@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { SchoolPageResponse, SchoolPageService } from '../../core/services/school-page-service';
 import { finalize } from 'rxjs/operators';
+import { FileUploadService } from '../../core/services/fileUploadService';
 
 @Component({
   selector: 'app-school-pages',
@@ -14,8 +15,15 @@ export class SchoolPagesComponent implements OnInit {
   isLoading = false;
   errorMessage = '';
   successMessage = '';
+  private activeEditor: any;
 
-  constructor(private schoolPageService: SchoolPageService, private cdr: ChangeDetectorRef) {}
+  // School Image Library
+schoolImages: any[] = [];
+isImageLibraryOpen = false;
+isLoadingImages = false;
+selectedImageUrl = '';
+
+  constructor(private schoolPageService: SchoolPageService, private cdr: ChangeDetectorRef, private fileUploadService: FileUploadService) {}
 
   ngOnInit(): void {
     this.loadPages();
@@ -45,6 +53,46 @@ export class SchoolPagesComponent implements OnInit {
         console.error('School Pages API Error:', error);
       }
     });
+}
+
+openImageLibrary(): void {
+  this.isImageLibraryOpen = true;
+  this.isLoadingImages = true;
+  this.selectedImageUrl = '';
+
+  this.fileUploadService.getSchoolImages()
+    .pipe(
+      finalize(() => {
+        this.isLoadingImages = false;
+        this.cdr.detectChanges();
+      })
+    )
+    .subscribe({
+      next: (response) => {
+        this.schoolImages = response.data || [];
+      },
+      error: (error) => {
+        console.error('Load School Images Error:', error);
+        this.errorMessage =
+          error.error?.message ||
+          'Unable to load school images.';
+      }
+    });
+}
+
+selectSchoolImage(image: any): void {
+  this.selectedImageUrl = this.fileUploadService.getImageUrl(
+    image.imageUrl
+  );
+}
+
+insertSelectedImage(): void {
+  if (!this.selectedImageUrl) {
+    return;
+  }
+
+  // We'll connect this to the TinyMCE editor in the next step.
+  this.isImageLibraryOpen = false;
 }
 
   deletePage(id: number): void {

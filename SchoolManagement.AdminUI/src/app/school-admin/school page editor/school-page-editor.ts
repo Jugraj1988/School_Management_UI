@@ -1,3 +1,4 @@
+import { FileUploadService } from '../../core/services/fileUploadService';
 
 function insertSection(editor: any, html: string): void {
   editor.insertContent(html);
@@ -31,7 +32,7 @@ function addRemoveButtons(editor: any): void {
       '×'
     );
 
-    section.insertBefore(removeButton, section.firstChild);
+    section.appendChild(removeButton);
   });
 }
 
@@ -47,9 +48,17 @@ export function cleanEditorContent(content: string): string {
   return wrapper.innerHTML;
 }
 
-export const SCHOOL_PAGE_EDITOR_CONFIG: any = {
+export function createSchoolPageEditorConfig(
+    fileUploadService: FileUploadService,
+  openImageLibrary: (editor: any) => void
+): any {
+  return {
   height: 550,
   menubar: true,
+  content_css: [
+  '/styles.css',
+  '/assets/css/editor.css'
+],
 
   plugins: [
     'advlist',
@@ -74,13 +83,64 @@ export const SCHOOL_PAGE_EDITOR_CONFIG: any = {
   toolbar:
     'undo redo | blocks | bold italic underline | ' +
     'alignleft aligncenter alignright | ' +
-    'bullist numlist | link image media table | ' +
+    'bullist numlist | bullist numlist | link image schoolimagelibrary media table | ' +
     'schoolsections | removeformat | code fullscreen',
 
   extended_valid_elements:
     'span[class|contenteditable|title|data-editor-control]',
 
+    images_upload_handler: (
+  blobInfo: any,
+  progress: (percentage: number) => void
+): Promise<string> => {
+
+  return new Promise<string>((resolve, reject) => {
+
+    const blob = blobInfo.blob();
+
+    const file = new File(
+      [blob],
+      blobInfo.filename(),
+      { type: blob.type }
+    );
+
+    fileUploadService.uploadImages([file], 'SchoolPage').subscribe({
+
+      next: (response) => {
+        const uploadedImage = response.data?.[0];
+
+        if (!uploadedImage) {
+          reject('Image upload failed. No image URL returned.');
+          return;
+        }
+
+        const imageUrl = fileUploadService.getImageUrl(
+          uploadedImage.imageUrl
+        );
+
+        resolve(imageUrl);
+      },
+
+      error: (error) => {
+        reject(
+          error?.error?.message || 'Unable to upload image.'
+        );
+      }
+
+    });
+  });
+},
+
   setup: (editor: any) => {
+
+    // School Image Library button
+editor.ui.registry.addButton('schoolimagelibrary', {
+  icon: 'image',
+  tooltip: 'Insert image from school library',
+  onAction: () => {
+    openImageLibrary(editor);
+  }
+});
 
     // Insert section and remove buttons
     const addSection = (html: string) => {
@@ -216,9 +276,12 @@ export const SCHOOL_PAGE_EDITOR_CONFIG: any = {
               <section class="school-section">
                 <h2>School Gallery</h2>
                 <div class="school-gallery">
-                  <img src="https://placehold.co/400x300" alt="Gallery image 1">
-                  <img src="https://placehold.co/400x300" alt="Gallery image 2">
-                  <img src="https://placehold.co/400x300" alt="Gallery image 3">
+                  <img src="/banner.jpg" alt="Gallery image 1">
+                  <img src="/banner.jpg" alt="Gallery image 2">
+                  <img src="/banner.jpg" alt="Gallery image 3">
+                   <img src="/banner.jpg" alt="Gallery image 1">
+                  <img src="/banner.jpg" alt="Gallery image 2">
+                  <img src="/banner.jpg" alt="Gallery image 3">
                 </div>
               </section>
             `)
@@ -229,11 +292,12 @@ export const SCHOOL_PAGE_EDITOR_CONFIG: any = {
     });
 
     // Add remove buttons when editor content is ready or replaced
-    editor.on('init', () => {
-      addRemoveButtons(editor);
+   editor.on('init', () => {
+  editor.getBody().classList.add('school-page-rendered');
 
-      // Handle clicks on remove buttons
-      editor.getBody().addEventListener('click', (event: MouseEvent) => {
+  addRemoveButtons(editor);
+
+  editor.getBody().addEventListener('click', (event: MouseEvent) => {
         const target = event.target as HTMLElement;
 
         const removeButton = target.closest('.editor-remove-section');
@@ -263,3 +327,4 @@ export const SCHOOL_PAGE_EDITOR_CONFIG: any = {
     });
   }
 };
+}

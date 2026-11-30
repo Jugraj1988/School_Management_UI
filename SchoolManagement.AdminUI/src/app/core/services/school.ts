@@ -87,4 +87,10 @@ export class SchoolsService {
       {}
     );
   }
+
+  getPublicSchoolInfo(schoolId: number): Observable<any> {
+  return this.http.get<any>(
+    `${this.apiUrl}/public-info/${schoolId}`
+  );
+}
 }

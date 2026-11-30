@@ -10,15 +10,12 @@
 
       <p class="text-muted mb-0">
         {{ isEditMode
-          ? 'Update your school website page content.'
-          : 'Create a new page for your school website.' }}
+        ? 'Update your school website page content.'
+        : 'Create a new page for your school website.' }}
       </p>
     </div>
 
-    <button
-      type="button"
-      class="btn btn-outline-secondary"
-      (click)="cancel()">
+    <button type="button" class="btn btn-outline-secondary" (click)="cancel()">
 
       <i class="fa fa-arrow-left me-2"></i>
       Back
@@ -29,26 +26,19 @@
 
 
   <!-- Error Message -->
-  <div
-    *ngIf="errorMessage"
-    class="alert alert-danger alert-dismissible fade show">
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show">
 
     <i class="fa fa-exclamation-circle me-2"></i>
     {{ errorMessage }}
 
-    <button
-      type="button"
-      class="btn-close"
-      (click)="errorMessage = ''">
+    <button type="button" class="btn-close" (click)="errorMessage = ''">
     </button>
 
   </div>
 
 
   <!-- Success Message -->
-  <div
-    *ngIf="successMessage"
-    class="alert alert-success">
+  <div *ngIf="successMessage" class="alert alert-success">
 
     <i class="fa fa-check-circle me-2"></i>
     {{ successMessage }}
@@ -57,13 +47,9 @@
 
 
   <!-- Loading -->
-  <div
-    *ngIf="isLoading"
-    class="text-center py-5">
+  <div *ngIf="isLoading" class="text-center py-5">
 
-    <div
-      class="spinner-border text-primary"
-      role="status">
+    <div class="spinner-border text-primary" role="status">
     </div>
 
     <p class="mt-3 text-muted">
@@ -74,9 +60,7 @@
 
 
   <!-- Form -->
-  <div
-    *ngIf="!isLoading"
-    class="card border-0 shadow-sm">
+  <div *ngIf="!isLoading" class="card border-0 shadow-sm">
 
     <div class="card-header bg-white py-3">
 
@@ -89,9 +73,7 @@
 
     <div class="card-body p-4">
 
-      <form
-        [formGroup]="pageForm"
-        (ngSubmit)="savePage()">
+      <form [formGroup]="pageForm" (ngSubmit)="savePage()">
 
 
         <!-- Page Type and Title -->
@@ -103,18 +85,14 @@
               Page Type <span class="text-danger">*</span>
             </label>
 
-            <select
-              class="form-select"
-              formControlName="pageType"
+            <select class="form-select" formControlName="pageType"
               [class.is-invalid]="f['pageType'].touched && f['pageType'].invalid">
 
               <option value="">
                 Select Page Type
               </option>
 
-              <option
-                *ngFor="let type of pageTypes"
-                [value]="type">
+              <option *ngFor="let type of pageTypes" [value]="type">
 
                 {{ type }}
 
@@ -122,9 +100,7 @@
 
             </select>
 
-            <div
-              class="invalid-feedback"
-              *ngIf="f['pageType'].touched && f['pageType'].invalid">
+            <div class="invalid-feedback" *ngIf="f['pageType'].touched && f['pageType'].invalid">
 
               Please select page type.
 
@@ -139,16 +115,10 @@
               Page Title <span class="text-danger">*</span>
             </label>
 
-            <input
-              type="text"
-              class="form-control"
-              formControlName="title"
-              placeholder="Enter page title"
+            <input type="text" class="form-control" formControlName="title" placeholder="Enter page title"
               [class.is-invalid]="f['title'].touched && f['title'].invalid">
 
-            <div
-              class="invalid-feedback"
-              *ngIf="f['title'].touched && f['title'].invalid">
+            <div class="invalid-feedback" *ngIf="f['title'].touched && f['title'].invalid">
 
               Page title is required.
 
@@ -172,11 +142,7 @@
               /
             </span>
 
-            <input
-              type="text"
-              class="form-control"
-              formControlName="slug"
-              placeholder="about-us"
+            <input type="text" class="form-control" formControlName="slug" placeholder="about-us"
               [class.is-invalid]="f['slug'].touched && f['slug'].invalid">
 
           </div>
@@ -185,17 +151,13 @@
             Example: about-us, admissions, contact-us
           </small>
 
-          <div
-            class="text-danger small mt-1"
-            *ngIf="f['slug'].touched && f['slug'].errors?.['required']">
+          <div class="text-danger small mt-1" *ngIf="f['slug'].touched && f['slug'].errors?.['required']">
 
             URL slug is required.
 
           </div>
 
-          <div
-            class="text-danger small mt-1"
-            *ngIf="f['slug'].touched && f['slug'].errors?.['pattern']">
+          <div class="text-danger small mt-1" *ngIf="f['slug'].touched && f['slug'].errors?.['pattern']">
 
             Use lowercase letters, numbers and hyphens only.
 
@@ -213,17 +175,12 @@
 
           <div class="editor-container">
 
-            <editor
-              formControlName="content"
-              [apiKey]="environment.tinyMceApiKey"
-              [init]="editorConfig">
+            <editor formControlName="content" [apiKey]="environment.tinyMceApiKey" [init]="editorConfig">
             </editor>
 
           </div>
 
-          <div
-            class="text-danger small mt-2"
-            *ngIf="f['content'].touched && f['content'].invalid">
+          <div class="text-danger small mt-2" *ngIf="f['content'].touched && f['content'].invalid">
 
             Page content is required.
 
@@ -237,15 +194,9 @@
 
           <div class="form-check form-switch">
 
-            <input
-              type="checkbox"
-              class="form-check-input"
-              id="isPublished"
-              formControlName="isPublished">
+            <input type="checkbox" class="form-check-input" id="isPublished" formControlName="isPublished">
 
-            <label
-              class="form-check-label fw-semibold"
-              for="isPublished">
+            <label class="form-check-label fw-semibold" for="isPublished">
 
               Publish Page
 
@@ -263,41 +214,184 @@
         <!-- Buttons -->
         <div class="d-flex justify-content-end gap-2 border-top pt-4">
 
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            (click)="cancel()"
-            [disabled]="isSaving">
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()" [disabled]="isSaving">
 
             Cancel
 
           </button>
 
 
-          <button
-            type="submit"
-            class="btn btn-primary px-4"
-            [disabled]="isSaving">
+          <button type="submit" class="btn btn-primary px-4" [disabled]="isSaving">
 
-            <span
-              *ngIf="isSaving"
-              class="spinner-border spinner-border-sm me-2">
+            <span *ngIf="isSaving" class="spinner-border spinner-border-sm me-2">
             </span>
 
-            <i
-              *ngIf="!isSaving"
-              class="fa fa-save me-2">
+            <i *ngIf="!isSaving" class="fa fa-save me-2">
             </i>
 
             {{ isSaving
-              ? 'Saving...'
-              : (isEditMode ? 'Update Page' : 'Create Page') }}
+            ? 'Saving...'
+            : (isEditMode ? 'Update Page' : 'Create Page') }}
 
           </button>
 
         </div>
 
       </form>
+      <!-- School Image Library Modal -->
+      <div class="modal fade" [class.show]="isImageLibraryOpen" [style.display]="isImageLibraryOpen ? 'block' : 'none'"
+        tabindex="-1" role="dialog" aria-hidden="true">
+
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+          <div class="modal-content">
+
+            <div class="modal-header">
+              <h5 class="modal-title">
+                School Image Library
+              </h5>
+
+              <button type="button" class="btn-close" aria-label="Close" (click)="isImageLibraryOpen = false">
+              </button>
+            </div>
+
+            <div class="modal-body">
+
+              <!-- Upload New Image -->
+<div class="border rounded p-3 mb-3">
+  <h6 class="mb-2">Upload New Image</h6>
+
+  <div class="d-flex gap-2 align-items-center flex-wrap">
+    <input
+      type="file"
+      class="form-control"
+      accept="image/png,image/jpeg,image/jpg,image/webp"
+      style="max-width: 350px"
+      (change)="onLibraryImageSelected($event)">
+
+    <button
+      type="button"
+      class="btn btn-success"
+      [disabled]="!selectedImageFile || isUploadingImage"
+      (click)="uploadAndInsertImage()">
+
+      <span
+        *ngIf="isUploadingImage"
+        class="spinner-border spinner-border-sm me-1">
+      </span>
+
+      Upload & Insert
+    </button>
+  </div>
+</div>
+
+<!-- Insert Image by URL -->
+<div class="border rounded p-3 mb-4">
+  <h6 class="mb-2">Insert Image by URL</h6>
+
+  <div class="input-group">
+    <input
+      type="url"
+      class="form-control"
+      placeholder="https://example.com/image.jpg"
+      [(ngModel)]="imageUrlInput"
+      [ngModelOptions]="{standalone: true}">
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      [disabled]="!imageUrlInput.trim()"
+      (click)="insertImageByUrl()">
+
+      Insert URL
+    </button>
+  </div>
+</div>
+
+<hr>
+
+<h6 class="mb-3">Select from School Image Library</h6>
+
+              <!-- Loading -->
+              <div *ngIf="isLoadingImages" class="text-center py-5">
+
+                <div class="spinner-border" role="status">
+                </div>
+
+                <p class="mt-3 mb-0">
+                  Loading school images...
+                </p>
+
+              </div>
+
+              <!-- No Images -->
+              <div *ngIf="!isLoadingImages && schoolImages.length === 0" class="text-center py-5">
+
+                <i class="fa-solid fa-images fa-3x text-muted mb-3"></i>
+
+                <p class="text-muted mb-0">
+                  No school images have been uploaded yet.
+                </p>
+
+              </div>
+
+              <!-- Image Grid -->
+              <div *ngIf="!isLoadingImages && schoolImages.length > 0" class="row g-3">
+
+                <div class="col-6 col-md-4 col-lg-3" *ngFor="let image of schoolImages">
+
+                  <div class="image-library-item" [class.selected]="
+                selectedImageUrl ===
+                getSchoolImageUrl(image.imageUrl)
+              " (click)="selectSchoolImage(image)">
+
+                    <img [src]="getSchoolImageUrl(image.imageUrl)" [alt]="image.originalFileName" class="img-fluid">
+
+                    <div class="image-library-name">
+                      {{ image.originalFileName }}
+                    </div>
+
+                    <div *ngIf="
+                  selectedImageUrl ===
+                  getSchoolImageUrl(image.imageUrl)
+                " class="image-selected-badge">
+
+                      <i class="fa-solid fa-check"></i>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+              <button type="button" class="btn btn-secondary" (click)="isImageLibraryOpen = false">
+
+                Cancel
+
+              </button>
+
+              <button type="button" class="btn btn-primary" [disabled]="!selectedImageUrl"
+                (click)="insertSelectedImage()">
+
+                <i class="fa-solid fa-image me-1"></i>
+                Insert Image
+
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Backdrop -->
+      <div *ngIf="isImageLibraryOpen" class="modal-backdrop fade show">
+      </div>
 
     </div>
 

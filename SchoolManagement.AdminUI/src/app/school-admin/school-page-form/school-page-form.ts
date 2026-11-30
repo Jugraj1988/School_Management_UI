@@ -14,9 +14,11 @@ import {
 import { environment } from '../../enviroments/enviroment';
 
 import {
-  SCHOOL_PAGE_EDITOR_CONFIG,
+  createSchoolPageEditorConfig,
   cleanEditorContent
 } from '../school page editor/school-page-editor';
+
+import { FileUploadService } from '../../core/services/fileUploadService';
 
 @Component({
   selector: 'app-school-page-form',
@@ -27,11 +29,12 @@ import {
 export class SchoolPageForm implements OnInit {
 
   pageForm!: FormGroup;
+  private activeEditor: any;
 
   environment = environment;
 
   // Editor configuration comes from separate file
-  editorConfig = SCHOOL_PAGE_EDITOR_CONFIG;
+  editorConfig: any;
 
   isEditMode = false;
   pageId!: number;
@@ -41,6 +44,16 @@ export class SchoolPageForm implements OnInit {
 
   errorMessage = '';
   successMessage = '';
+
+  selectedImageFile: File | null = null;
+  imageUrlInput = '';
+  isUploadingImage = false;
+
+  // School Image Library
+  schoolImages: any[] = [];
+  isImageLibraryOpen = false;
+  isLoadingImages = false;
+  selectedImageUrl = '';
 
   pageTypes = [
     'About',
@@ -62,8 +75,14 @@ export class SchoolPageForm implements OnInit {
     private schoolPageService: SchoolPageService,
     private route: ActivatedRoute,
     private router: Router,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    private fileUploadService: FileUploadService
+  ) {
+    this.editorConfig = createSchoolPageEditorConfig(
+      this.fileUploadService,
+      (editor) => this.openImageLibrary(editor)
+    );
+  }
 
   // =====================================
   // COMPONENT INITIALIZATION
@@ -182,6 +201,128 @@ export class SchoolPageForm implements OnInit {
 
   }
 
+  uploadAndInsertImage(): void {
+    if (!this.selectedImageFile) {
+      return;
+    }
+
+    this.isUploadingImage = true;
+
+    this.fileUploadService
+      .uploadImages([this.selectedImageFile], 'SchoolPage')
+      .pipe(
+        finalize(() => {
+          this.isUploadingImage = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: (response) => {
+          const image = response.data?.[0];
+
+          if (!image) {
+            return;
+          }
+
+          this.activeEditor.insertContent(
+            `<img src="${this.getSchoolImageUrl(image.imageUrl)}" alt="School image" />`
+          );
+
+          this.isImageLibraryOpen = false;
+          this.selectedImageFile = null;
+        },
+        error: (error) => {
+          console.error('Image upload failed:', error);
+          this.errorMessage =
+            error.error?.message || 'Unable to upload image.';
+        }
+      });
+  }
+
+  insertImageByUrl(): void {
+    const url = this.imageUrlInput.trim();
+
+    if (!url || !this.activeEditor) {
+      return;
+    }
+
+    try {
+      const parsedUrl = new URL(url);
+
+      if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+        return;
+      }
+
+      this.activeEditor.insertContent(
+        `<img src="${parsedUrl.href}" alt="School image" />`
+      );
+
+      this.isImageLibraryOpen = false;
+      this.imageUrlInput = '';
+    } catch {
+      this.errorMessage = 'Please enter a valid image URL.';
+    }
+  }
+
+  onLibraryImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    this.selectedImageFile = input.files?.[0] || null;
+  }
+
+  openImageLibrary(editor: any): void {
+    this.activeEditor = editor;
+
+    this.isImageLibraryOpen = true;
+    this.isLoadingImages = true;
+    this.selectedImageUrl = '';
+
+    this.fileUploadService.getSchoolImages()
+      .pipe(
+        finalize(() => {
+          this.isLoadingImages = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: (response) => {
+          this.schoolImages = response.data || [];
+        },
+        error: (error) => {
+          console.error('Load School Images Error:', error);
+
+          this.errorMessage =
+            error.error?.message ||
+            'Unable to load school images.';
+        }
+      });
+  }
+
+  selectSchoolImage(image: any): void {
+    this.selectedImageUrl = this.getSchoolImageUrl(image.imageUrl);
+
+    console.log('Selected image:', image);
+    console.log('Selected image URL:', this.selectedImageUrl);
+
+    this.cdr.detectChanges();
+  }
+  insertSelectedImage(): void {
+    if (!this.selectedImageUrl || !this.activeEditor) {
+      return;
+    }
+
+    this.activeEditor.insertContent(
+      `<img src="${this.selectedImageUrl}" alt="School image" />`
+    );
+
+    this.isImageLibraryOpen = false;
+    this.selectedImageUrl = '';
+  }
+
+  getSchoolImageUrl(imagePath: string): string {
+    return this.fileUploadService.getImageUrl(imagePath);
+  }
+
   // =====================================
   // SAVE PAGE
   // =====================================
@@ -219,13 +360,13 @@ export class SchoolPageForm implements OnInit {
     const operation = this.isEditMode
 
       ? this.schoolPageService.updatePage(
-          this.pageId,
-          request as UpdateSchoolPageRequest
-        )
+        this.pageId,
+        request as UpdateSchoolPageRequest
+      )
 
       : this.schoolPageService.createPage(
-          request as CreateSchoolPageRequest
-        );
+        request as CreateSchoolPageRequest
+      );
 
     operation
 

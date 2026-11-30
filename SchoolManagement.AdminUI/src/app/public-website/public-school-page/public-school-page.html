@@ -16,15 +16,19 @@
                 <a class="school-brand"
                    [routerLink]="['/school', page.schoolId, 'home']">
 
-                    <div class="school-logo">ABC</div>
+                    <div class="school-logo">
+                        {{ schoolInfo?.schoolName?.charAt(0) || 'S' }}
+                    </div>
 
                     <div>
-                        <h4>ABC International School</h4>
-                        <small>Learning Today, Leading Tomorrow</small>
+                        <h4>{{ schoolInfo?.schoolName || 'School Name' }}</h4>
+                        <!-- <small>{{ schoolInfo?.address || 'Welcome to our school' }}</small> -->
                     </div>
 
                 </a>
 
+                <!-- Temporary static menu.
+                     We will make this dynamic in the next step. -->
                 <nav class="school-navigation">
                     <a [routerLink]="['/school', page.schoolId, 'home']">Home</a>
                     <a [routerLink]="['/school', page.schoolId, 'about']">About</a>
@@ -35,6 +39,25 @@
                 </nav>
 
             </div>
+
+            <!-- Contact Information -->
+            <!-- <div class="school-contact-info d-flex flex-wrap gap-4 pb-3">
+                <span *ngIf="schoolInfo?.phone">
+                    <i class="fa fa-phone me-2"></i>
+                    {{ schoolInfo?.phone }}
+                </span>
+
+                <span *ngIf="schoolInfo?.email">
+                    <i class="fa fa-envelope me-2"></i>
+                    {{ schoolInfo?.email }}
+                </span>
+
+                <span *ngIf="schoolInfo?.address">
+                    <i class="fa fa-map-marker me-2"></i>
+                    {{ schoolInfo?.address }}
+                </span>
+            </div> -->
+
         </div>
     </header>
 
@@ -42,7 +65,7 @@
     <section class="page-banner">
         <div class="container">
             <h1>{{ page.title }}</h1>
-            <p>ABC International School</p>
+            <p>{{ schoolInfo?.schoolName }}</p>
         </div>
     </section>
 
@@ -56,17 +79,33 @@
     <!-- Footer -->
     <footer class="school-footer">
         <div class="container py-4">
+
             <div class="row gy-3">
 
                 <div class="col-md-6">
-                    <h4>ABC International School</h4>
-                    <p>Inspiring young minds and shaping a brighter future.</p>
+                    <h4>{{ schoolInfo?.schoolName }}</h4>
+                    <p>
+                        Inspiring young minds and shaping a brighter future.
+                    </p>
                 </div>
 
                 <div class="col-md-6 text-md-end">
-                    <p>Address: Your School Address</p>
-                    <p>Email: info@abcschool.com</p>
-                    <p>Phone: +91 98765 43210</p>
+
+                    <p *ngIf="schoolInfo?.address">
+                        <i class="fa fa-map-marker me-2"></i>
+                        {{ schoolInfo?.address }}
+                    </p>
+
+                    <p *ngIf="schoolInfo?.email">
+                        <i class="fa fa-envelope me-2"></i>
+                        {{ schoolInfo?.email }}
+                    </p>
+
+                    <p *ngIf="schoolInfo?.phone">
+                        <i class="fa fa-phone me-2"></i>
+                        {{ schoolInfo?.phone }}
+                    </p>
+
                 </div>
 
             </div>
@@ -74,8 +113,10 @@
             <hr>
 
             <p class="text-center mb-0">
-                © {{ currentYear }} ABC International School. All Rights Reserved.
+                © {{ currentYear }} {{ schoolInfo?.schoolName }}.
+                All Rights Reserved.
             </p>
+
         </div>
     </footer>
 
