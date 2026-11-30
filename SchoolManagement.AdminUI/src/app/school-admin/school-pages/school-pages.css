@@ -1,0 +1,31 @@
+.container-fluid {
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.table td {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+code {
+  color: #6f42c1;
+  background: #f5f0ff;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.btn {
+  border-radius: 6px;
+}

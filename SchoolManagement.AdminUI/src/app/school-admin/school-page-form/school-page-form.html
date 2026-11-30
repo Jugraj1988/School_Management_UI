@@ -1,0 +1,306 @@
+<div class="container-fluid py-4">
+
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+      <h3 class="fw-bold mb-1">
+        {{ isEditMode ? 'Edit School Page' : 'Create School Page' }}
+      </h3>
+
+      <p class="text-muted mb-0">
+        {{ isEditMode
+          ? 'Update your school website page content.'
+          : 'Create a new page for your school website.' }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      (click)="cancel()">
+
+      <i class="fa fa-arrow-left me-2"></i>
+      Back
+
+    </button>
+
+  </div>
+
+
+  <!-- Error Message -->
+  <div
+    *ngIf="errorMessage"
+    class="alert alert-danger alert-dismissible fade show">
+
+    <i class="fa fa-exclamation-circle me-2"></i>
+    {{ errorMessage }}
+
+    <button
+      type="button"
+      class="btn-close"
+      (click)="errorMessage = ''">
+    </button>
+
+  </div>
+
+
+  <!-- Success Message -->
+  <div
+    *ngIf="successMessage"
+    class="alert alert-success">
+
+    <i class="fa fa-check-circle me-2"></i>
+    {{ successMessage }}
+
+  </div>
+
+
+  <!-- Loading -->
+  <div
+    *ngIf="isLoading"
+    class="text-center py-5">
+
+    <div
+      class="spinner-border text-primary"
+      role="status">
+    </div>
+
+    <p class="mt-3 text-muted">
+      Loading school page...
+    </p>
+
+  </div>
+
+
+  <!-- Form -->
+  <div
+    *ngIf="!isLoading"
+    class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white py-3">
+
+      <h5 class="mb-0 fw-bold">
+        Page Information
+      </h5>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+      <form
+        [formGroup]="pageForm"
+        (ngSubmit)="savePage()">
+
+
+        <!-- Page Type and Title -->
+        <div class="row mb-3">
+
+          <div class="col-md-4 mb-3">
+
+            <label class="form-label fw-semibold">
+              Page Type <span class="text-danger">*</span>
+            </label>
+
+            <select
+              class="form-select"
+              formControlName="pageType"
+              [class.is-invalid]="f['pageType'].touched && f['pageType'].invalid">
+
+              <option value="">
+                Select Page Type
+              </option>
+
+              <option
+                *ngFor="let type of pageTypes"
+                [value]="type">
+
+                {{ type }}
+
+              </option>
+
+            </select>
+
+            <div
+              class="invalid-feedback"
+              *ngIf="f['pageType'].touched && f['pageType'].invalid">
+
+              Please select page type.
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-8 mb-3">
+
+            <label class="form-label fw-semibold">
+              Page Title <span class="text-danger">*</span>
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="title"
+              placeholder="Enter page title"
+              [class.is-invalid]="f['title'].touched && f['title'].invalid">
+
+            <div
+              class="invalid-feedback"
+              *ngIf="f['title'].touched && f['title'].invalid">
+
+              Page title is required.
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Slug -->
+        <div class="mb-4">
+
+          <label class="form-label fw-semibold">
+            Page URL Slug <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              /
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="slug"
+              placeholder="about-us"
+              [class.is-invalid]="f['slug'].touched && f['slug'].invalid">
+
+          </div>
+
+          <small class="text-muted">
+            Example: about-us, admissions, contact-us
+          </small>
+
+          <div
+            class="text-danger small mt-1"
+            *ngIf="f['slug'].touched && f['slug'].errors?.['required']">
+
+            URL slug is required.
+
+          </div>
+
+          <div
+            class="text-danger small mt-1"
+            *ngIf="f['slug'].touched && f['slug'].errors?.['pattern']">
+
+            Use lowercase letters, numbers and hyphens only.
+
+          </div>
+
+        </div>
+
+
+        <!-- Content Editor -->
+        <div class="mb-4">
+
+          <label class="form-label fw-semibold">
+            Page Content <span class="text-danger">*</span>
+          </label>
+
+          <div class="editor-container">
+
+            <editor
+              formControlName="content"
+              [apiKey]="environment.tinyMceApiKey"
+              [init]="editorConfig">
+            </editor>
+
+          </div>
+
+          <div
+            class="text-danger small mt-2"
+            *ngIf="f['content'].touched && f['content'].invalid">
+
+            Page content is required.
+
+          </div>
+
+        </div>
+
+
+        <!-- Publish -->
+        <div class="publish-section mb-4">
+
+          <div class="form-check form-switch">
+
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="isPublished"
+              formControlName="isPublished">
+
+            <label
+              class="form-check-label fw-semibold"
+              for="isPublished">
+
+              Publish Page
+
+            </label>
+
+          </div>
+
+          <small class="text-muted">
+            Published pages are visible on the public school website.
+          </small>
+
+        </div>
+
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-end gap-2 border-top pt-4">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="cancel()"
+            [disabled]="isSaving">
+
+            Cancel
+
+          </button>
+
+
+          <button
+            type="submit"
+            class="btn btn-primary px-4"
+            [disabled]="isSaving">
+
+            <span
+              *ngIf="isSaving"
+              class="spinner-border spinner-border-sm me-2">
+            </span>
+
+            <i
+              *ngIf="!isSaving"
+              class="fa fa-save me-2">
+            </i>
+
+            {{ isSaving
+              ? 'Saving...'
+              : (isEditMode ? 'Update Page' : 'Create Page') }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

@@ -38,6 +38,10 @@ import { StudentDashboard } from './features/student/dashboard/student-dashboard
 import { MyAttendance } from './features/student/my-attendance/my-attendance';
 import { StudentClasses } from './features/student/my-classes/my-classes';
 import { UpdatePassword } from './app/autht/update-password/update-password';
+import { SchoolPagesComponent } from './school-admin/school-pages/school-pages';
+import { SchoolPageForm } from './school-admin/school-page-form/school-page-form';
+import { EditorModule } from '@tinymce/tinymce-angular';
+import { PublicSchoolPage } from './public-website/public-school-page/public-school-page';
 
 @NgModule({
   declarations: [
@@ -65,8 +69,18 @@ import { UpdatePassword } from './app/autht/update-password/update-password';
     StudentClasses,
     MyAttendance,
     UpdatePassword,
+    SchoolPagesComponent,
+    SchoolPageForm,
+    PublicSchoolPage,
   ],
-  imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule, FormsModule, DatePipe],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    ReactiveFormsModule,
+    FormsModule,
+    DatePipe,
+    EditorModule,
+  ],
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection(),

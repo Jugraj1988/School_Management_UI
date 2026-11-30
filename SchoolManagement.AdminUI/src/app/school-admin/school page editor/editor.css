@@ -1,0 +1,151 @@
+  
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333;
+      line-height: 1.7;
+      padding: 15px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    section {
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.3;
+    }
+
+    .school-section {
+      padding: 45px 25px;
+      margin-bottom: 20px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+    }
+
+    .school-hero {
+      padding: 75px 30px;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #ffffff;
+      background: #17477e;
+    }
+
+    .school-hero h1,
+    .school-hero h2 {
+      color: #ffffff;
+    }
+
+    .school-layout-2,
+    .school-image-text {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      align-items: center;
+    }
+
+    .school-layout-3,
+    .school-card-grid,
+    .school-mission-vision {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .school-card {
+      padding: 25px;
+      background: #f5f8fc;
+      border: 1px solid #e5eaf0;
+      border-radius: 8px;
+    }
+
+    .school-mission-vision > div {
+      padding: 25px;
+      background: #f5f8fc;
+      border-radius: 8px;
+    }
+
+    .school-principal {
+      padding: 35px;
+      background: #f5f8fc;
+      border: 1px solid #e5eaf0;
+    }
+
+    .school-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .school-gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .school-cta {
+      padding: 45px 25px;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #ffffff;
+      background: #17477e;
+    }
+
+    .school-cta h2,
+    .school-cta p {
+      color: #ffffff;
+    }
+
+    .school-button {
+      display: inline-block;
+      padding: 12px 25px;
+      color: #ffffff;
+      background: #f0a52b;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .editor-remove-section {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      color: #ffffff;
+      background: #dc3545;
+      border-radius: 50%;
+      font-family: Arial, sans-serif;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .editor-remove-section:hover {
+      background: #b02a37;
+    }
+
+    @media (max-width: 650px) {
+      .school-layout-2,
+      .school-layout-3,
+      .school-card-grid,
+      .school-mission-vision,
+      .school-image-text,
+      .school-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .school-section,
+      .school-principal {
+        padding: 25px 15px;
+      }
+    }

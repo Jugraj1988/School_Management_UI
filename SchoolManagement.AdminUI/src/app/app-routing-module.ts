@@ -29,6 +29,9 @@ import { StudentDashboard } from './features/student/dashboard/student-dashboard
 import { MyAttendance } from './features/student/my-attendance/my-attendance';
 import { StudentClasses } from './features/student/my-classes/my-classes';
 import { UpdatePassword } from './app/autht/update-password/update-password';
+import { SchoolPagesComponent } from './school-admin/school-pages/school-pages';
+import { SchoolPageForm } from './school-admin/school-page-form/school-page-form';
+import { PublicSchoolPage } from './public-website/public-school-page/public-school-page';
 
 const routes: Routes = [
 
@@ -100,6 +103,18 @@ const routes: Routes = [
   component: UpdatePassword,
   canActivate: [authGuard],
 },
+ {
+      path: 'school-pages',
+      component: SchoolPagesComponent
+    },
+    {
+  path: 'school-pages/create',
+  component: SchoolPageForm
+},
+{
+  path: 'school-pages/edit/:id',
+  component: SchoolPageForm
+},
 
       {
         path: '',
@@ -150,7 +165,7 @@ const routes: Routes = [
 {
   path: 'student',
   component: StudentLayout,
-  canActivate: [authGuard],
+  canActivate: [authGuard, roleGuard],
   data: { role: 'Student' },
   children: [
     {
@@ -192,6 +207,10 @@ const routes: Routes = [
     redirectTo: 'login',
     pathMatch: 'full'
   },
+  {
+  path: 'school/:schoolId/:slug',
+  component: PublicSchoolPage
+},
 
   // Not found
   {

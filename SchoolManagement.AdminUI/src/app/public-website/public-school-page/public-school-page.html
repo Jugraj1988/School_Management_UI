@@ -1,0 +1,93 @@
+
+<!-- Loading -->
+<div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-3">Loading school website...</p>
+</div>
+
+<!-- Website -->
+<div *ngIf="!isLoading && page" class="public-website">
+
+    <!-- Header -->
+    <header class="school-header">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-between py-3">
+
+                <a class="school-brand"
+                   [routerLink]="['/school', page.schoolId, 'home']">
+
+                    <div class="school-logo">ABC</div>
+
+                    <div>
+                        <h4>ABC International School</h4>
+                        <small>Learning Today, Leading Tomorrow</small>
+                    </div>
+
+                </a>
+
+                <nav class="school-navigation">
+                    <a [routerLink]="['/school', page.schoolId, 'home']">Home</a>
+                    <a [routerLink]="['/school', page.schoolId, 'about']">About</a>
+                    <a [routerLink]="['/school', page.schoolId, 'vision']">Vision</a>
+                    <a [routerLink]="['/school', page.schoolId, 'academics']">Academics</a>
+                    <a [routerLink]="['/school', page.schoolId, 'admissions']">Admissions</a>
+                    <a [routerLink]="['/school', page.schoolId, 'contact']">Contact</a>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>{{ page.title }}</h1>
+            <p>ABC International School</p>
+        </div>
+    </section>
+
+    <!-- Dynamic Page Content -->
+    <main class="public-page-content">
+        <div class="school-page-rendered"
+             [innerHTML]="page.content">
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="school-footer">
+        <div class="container py-4">
+            <div class="row gy-3">
+
+                <div class="col-md-6">
+                    <h4>ABC International School</h4>
+                    <p>Inspiring young minds and shaping a brighter future.</p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <p>Address: Your School Address</p>
+                    <p>Email: info@abcschool.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                © {{ currentYear }} ABC International School. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Error -->
+<div *ngIf="!isLoading && errorMessage"
+     class="container py-5 text-center">
+
+    <h2 class="text-danger">Page Not Found</h2>
+    <p>{{ errorMessage }}</p>
+
+    <a routerLink="/" class="btn btn-primary">Go Home</a>
+
+</div>

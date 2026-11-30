@@ -1,4 +1,322 @@
-/* Global Font Family */
+
+/* =========================================
+   GLOBAL FONT
+========================================= */
+
 * {
   font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SCHOOL PAGE COMMON DESIGN SYSTEM
+========================================= */
+
+.school-page-rendered {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px 20px;
+  color: #333;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.school-page-rendered img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.school-page-rendered h1,
+.school-page-rendered h2,
+.school-page-rendered h3,
+.school-page-rendered h4 {
+  color: #17477e;
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+.school-page-rendered p {
+  margin: 0 0 15px;
+}
+
+.school-page-rendered a {
+  color: #17477e;
+  text-decoration: none;
+}
+
+/* =========================================
+   COMMON SECTION
+========================================= */
+
+.school-page-rendered .school-section {
+  padding: 45px 0;
+  margin-bottom: 15px;
+}
+
+.school-page-rendered .school-section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.school-page-rendered .school-section-title h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.school-page-rendered .school-section-title p {
+  color: #666;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.school-page-rendered .school-hero {
+  padding: 75px 35px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #17477e, #2876b9);
+  border-radius: 12px;
+  margin-bottom: 35px;
+}
+
+.school-page-rendered .school-hero h1,
+.school-page-rendered .school-hero h2,
+.school-page-rendered .school-hero h3 {
+  color: #fff;
+}
+
+.school-page-rendered .school-hero h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.school-page-rendered .school-hero p {
+  max-width: 800px;
+  margin: 0 auto 15px;
+  font-size: 18px;
+}
+
+/* =========================================
+   REUSABLE COLUMN LAYOUTS
+========================================= */
+
+.school-page-rendered .school-layout-2,
+.school-page-rendered .school-layout-3 {
+  display: grid;
+  gap: 25px;
+  align-items: start;
+}
+
+.school-page-rendered .school-layout-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.school-page-rendered .school-layout-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.school-page-rendered .school-column {
+  min-width: 0;
+}
+
+/* Support existing two-column template */
+
+.school-page-rendered .school-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: center;
+}
+
+/* =========================================
+   CARD GRID AND CARDS
+========================================= */
+
+.school-page-rendered .school-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.school-page-rendered .school-card {
+  background: #fff;
+  padding: 25px;
+  border: 1px solid #e5eaf0;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  height: 100%;
+}
+
+.school-page-rendered .school-card h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   MISSION AND VISION
+========================================= */
+
+.school-page-rendered .school-mission-vision {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.school-page-rendered .school-mission-vision .school-card {
+  border-top: 4px solid #17477e;
+}
+
+/* =========================================
+   IMAGE AND TEXT / PRINCIPAL
+========================================= */
+
+.school-page-rendered .school-image-text,
+.school-page-rendered .school-principal {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.5fr);
+  gap: 35px;
+  align-items: center;
+}
+
+.school-page-rendered .school-principal-image img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.school-page-rendered .school-principal-content {
+  min-width: 0;
+}
+
+/* =========================================
+   FACILITIES
+========================================= */
+
+.school-page-rendered .school-facilities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.school-page-rendered .school-facility {
+  background: #f6f9fc;
+  border-radius: 10px;
+  padding: 22px;
+  text-align: center;
+}
+
+.school-page-rendered .school-facility img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   IMAGE GALLERY
+========================================= */
+
+.school-page-rendered .school-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.school-page-rendered .school-gallery img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.school-page-rendered .school-cta {
+  padding: 45px 25px;
+  text-align: center;
+  background: #17477e;
+  color: #fff;
+  border-radius: 12px;
+  margin: 35px 0;
+}
+
+.school-page-rendered .school-cta h2,
+.school-page-rendered .school-cta h3 {
+  color: #fff;
+}
+
+.school-page-rendered .school-cta p {
+  color: #fff;
+}
+
+.school-page-rendered .school-button {
+  display: inline-block;
+  background: #fff;
+  color: #17477e;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* =========================================
+   LISTS
+========================================= */
+
+.school-page-rendered ul,
+.school-page-rendered ol {
+  padding-left: 25px;
+  margin-bottom: 20px;
+}
+
+.school-page-rendered li {
+  margin-bottom: 8px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .school-page-rendered {
+    padding: 15px;
+  }
+
+  .school-page-rendered .school-section {
+    padding: 25px 0;
+  }
+
+  .school-page-rendered .school-hero {
+    padding: 45px 20px;
+  }
+
+  .school-page-rendered .school-hero h1 {
+    font-size: 30px;
+  }
+
+  .school-page-rendered .school-section-title h2 {
+    font-size: 25px;
+  }
+
+  .school-page-rendered .school-layout-2,
+  .school-page-rendered .school-layout-3,
+  .school-page-rendered .school-two-column,
+  .school-page-rendered .school-card-grid,
+  .school-page-rendered .school-mission-vision,
+  .school-page-rendered .school-image-text,
+  .school-page-rendered .school-principal,
+  .school-page-rendered .school-facilities,
+  .school-page-rendered .school-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .school-page-rendered .school-gallery img {
+    height: 220px;
+  }
 }
