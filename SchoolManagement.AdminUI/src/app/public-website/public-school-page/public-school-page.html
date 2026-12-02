@@ -1,4 +1,3 @@
-
 <!-- Loading -->
 <div *ngIf="isLoading" class="text-center py-5">
     <div class="spinner-border text-primary"></div>
@@ -9,55 +8,69 @@
 <div *ngIf="!isLoading && page" class="public-website">
 
     <!-- Header -->
+
     <header class="school-header">
         <div class="container">
             <div class="d-flex flex-wrap align-items-center justify-content-between py-3">
 
-                <a class="school-brand"
-                   [routerLink]="['/school', page.schoolId, 'home']">
-
+                <!-- School Brand -->
+                <a class="school-brand" [routerLink]="['/school', schoolInfo?.schoolId, 'home']">
                     <div class="school-logo">
                         {{ schoolInfo?.schoolName?.charAt(0) || 'S' }}
                     </div>
 
                     <div>
                         <h4>{{ schoolInfo?.schoolName || 'School Name' }}</h4>
-                        <!-- <small>{{ schoolInfo?.address || 'Welcome to our school' }}</small> -->
                     </div>
-
                 </a>
 
-                <!-- Temporary static menu.
-                     We will make this dynamic in the next step. -->
+                <!-- Navigation -->
                 <nav class="school-navigation">
-                    <a [routerLink]="['/school', page.schoolId, 'home']">Home</a>
-                    <a [routerLink]="['/school', page.schoolId, 'about']">About</a>
-                    <a [routerLink]="['/school', page.schoolId, 'vision']">Vision</a>
-                    <a [routerLink]="['/school', page.schoolId, 'academics']">Academics</a>
-                    <a [routerLink]="['/school', page.schoolId, 'admissions']">Admissions</a>
-                    <a [routerLink]="['/school', page.schoolId, 'contact']">Contact</a>
+                    <ul class="navbar-nav d-flex flex-row align-items-center">
+
+                        <!-- Home -->
+                        <li class="nav-item">
+                            <a class="nav-link" [routerLink]="['/school', schoolInfo?.schoolId, 'home']">
+                                Home
+                            </a>
+                        </li>
+
+                        <!-- Dynamic Menus -->
+                        <li class="nav-item" *ngFor="let menu of mainWebsiteMenus"
+                            [class.dropdown]="getChildMenus(menu.schoolWebsiteMenuId).length > 0">
+
+                            <!-- Parent menu with dropdown -->
+                            <ng-container *ngIf="getChildMenus(menu.schoolWebsiteMenuId).length > 0; else normalMenu">
+
+                                <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    {{ menu.menuTitle }}
+                                </button>
+
+                                <ul class="dropdown-menu">
+                                    <li *ngFor="let child of getChildMenus(menu.schoolWebsiteMenuId)">
+                                        <a class="dropdown-item"
+                                            [routerLink]="['/school', schoolInfo?.schoolId, child.slug]">
+                                            {{ child.menuTitle }}
+                                        </a>
+                                    </li>
+                                </ul>
+
+                            </ng-container>
+
+                            <!-- Normal menu without children -->
+                            <ng-template #normalMenu>
+                                <a class="nav-link" [routerLink]="['/school', schoolInfo?.schoolId, menu.slug]">
+                                    {{ menu.menuTitle }}
+                                </a>
+                            </ng-template>
+
+                        </li>
+
+                    </ul>
                 </nav>
 
             </div>
-
-            <!-- Contact Information -->
-            <!-- <div class="school-contact-info d-flex flex-wrap gap-4 pb-3">
-                <span *ngIf="schoolInfo?.phone">
-                    <i class="fa fa-phone me-2"></i>
-                    {{ schoolInfo?.phone }}
-                </span>
-
-                <span *ngIf="schoolInfo?.email">
-                    <i class="fa fa-envelope me-2"></i>
-                    {{ schoolInfo?.email }}
-                </span>
-
-                <span *ngIf="schoolInfo?.address">
-                    <i class="fa fa-map-marker me-2"></i>
-                    {{ schoolInfo?.address }}
-                </span>
-            </div> -->
-
         </div>
     </header>
 
@@ -71,8 +84,7 @@
 
     <!-- Dynamic Page Content -->
     <main class="public-page-content">
-        <div class="school-page-rendered"
-             [innerHTML]="page.content">
+        <div class="school-page-rendered" [innerHTML]="page.content">
         </div>
     </main>
 
@@ -123,8 +135,7 @@
 </div>
 
 <!-- Error -->
-<div *ngIf="!isLoading && errorMessage"
-     class="container py-5 text-center">
+<div *ngIf="!isLoading && errorMessage" class="container py-5 text-center">
 
     <h2 class="text-danger">Page Not Found</h2>
     <p>{{ errorMessage }}</p>

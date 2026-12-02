@@ -8,6 +8,7 @@ import {
 } from '../../core/services/school-page-service';
 import { PublicSchoolInfo } from '../../models/public-school-info-model';
 import { SchoolsService } from '../../core/services/school';
+import { SchoolWebsiteMenu } from '../../models/SchoolWebsiteMenuModel';
 
 
 @Component({
@@ -25,6 +26,8 @@ export class PublicSchoolPage implements OnInit {
   errorMessage = '';
   currentYear = new Date().getFullYear();
 
+  websiteMenus: SchoolWebsiteMenu[] = [];
+
   constructor(
     private route: ActivatedRoute,
     private schoolPageService: SchoolPageService,
@@ -38,6 +41,7 @@ export class PublicSchoolPage implements OnInit {
 
       const schoolId = Number(params.get('schoolId'));
       const slug = params.get('slug');
+      
 
       if (!schoolId || !slug) {
         this.errorMessage = 'Invalid page URL.';
@@ -47,9 +51,40 @@ export class PublicSchoolPage implements OnInit {
 
       this.loadSchoolInfo(schoolId);
       this.loadPage(schoolId, slug);
+      this.loadWebsiteMenus(schoolId);
     });
   }
 
+  loadWebsiteMenus(schoolId: number): void {
+  this.websiteMenus = [];
+
+  this.schoolsService.getPublicWebsiteMenus(schoolId)
+    .subscribe({
+      next: (response) => {
+        this.websiteMenus = response.data || [];
+
+        console.log('All Website Menus:', this.websiteMenus);
+  console.log('Children of Our Staff:', this.getChildMenus(5));
+
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error loading website menus:', error);
+      }
+    });
+}
+
+get mainWebsiteMenus(): SchoolWebsiteMenu[] {
+  return this.websiteMenus
+    .filter(menu => menu.parentId === null)
+    .sort((a, b) => a.menuOrder - b.menuOrder);
+}
+
+getChildMenus(parentId: number): SchoolWebsiteMenu[] {
+  return this.websiteMenus
+    .filter(menu => menu.parentId === parentId)
+    .sort((a, b) => a.menuOrder - b.menuOrder);
+}
   loadSchoolInfo(schoolId: number): void {
 
     this.schoolInfo = null;

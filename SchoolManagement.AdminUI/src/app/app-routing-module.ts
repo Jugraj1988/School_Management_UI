@@ -32,6 +32,7 @@ import { UpdatePassword } from './app/autht/update-password/update-password';
 import { SchoolPagesComponent } from './school-admin/school-pages/school-pages';
 import { SchoolPageForm } from './school-admin/school-page-form/school-page-form';
 import { PublicSchoolPage } from './public-website/public-school-page/public-school-page';
+import { WebsiteMenuComponent } from './features/school-admin/website-menu/website-menu';
 
 const routes: Routes = [
 
@@ -64,10 +65,10 @@ const routes: Routes = [
         component: Users
       },
       {
-  path: 'update-password',
-  component: UpdatePassword,
-  canActivate: [authGuard],
-},
+        path: 'update-password',
+        component: UpdatePassword,
+        canActivate: [authGuard],
+      },
     ]
   },
 
@@ -99,22 +100,27 @@ const routes: Routes = [
         component: Users
       },
       {
-  path: 'update-password',
-  component: UpdatePassword,
-  canActivate: [authGuard],
-},
- {
-      path: 'school-pages',
-      component: SchoolPagesComponent
-    },
-    {
-  path: 'school-pages/create',
-  component: SchoolPageForm
-},
-{
-  path: 'school-pages/edit/:id',
-  component: SchoolPageForm
-},
+        path: 'update-password',
+        component: UpdatePassword,
+        canActivate: [authGuard],
+      },
+      {
+        path: 'school-pages',
+        component: SchoolPagesComponent
+      },
+      {
+        path: 'school-pages/create',
+        component: SchoolPageForm
+      },
+      {
+        path: 'school-pages/edit/:id',
+        component: SchoolPageForm
+      },
+
+      {
+        path: 'website-menu',
+        component: WebsiteMenuComponent
+      },
 
       {
         path: '',
@@ -128,78 +134,78 @@ const routes: Routes = [
   //Teacher Pannel
 
   {
-  path: 'teacher',
-  component: TeacherLayout,
-  canActivate: [authGuard, roleGuard],
-  data: { role: 'Teacher' },
-  children: [
-    {
-      path: 'dashboard',
-      component: TeacherDashboard
-    },
-    {
-      path: 'my-students',
-      component: TeacherStudents
-    },
-    {
-  path: 'my-classes',
-  component: TeacherClasses
-},
-  {
-  path: 'mark-attendance',
-  component: Attendance
-},
-{
-  path: 'attendance-history',
-  component: AttendanceHistory
-},
-{ path: 'profile', component: Profile },
-{
-  path: 'update-password',
-  component: UpdatePassword,
-  canActivate: [authGuard],
-},
-  ]
-},
+    path: 'teacher',
+    component: TeacherLayout,
+    canActivate: [authGuard, roleGuard],
+    data: { role: 'Teacher' },
+    children: [
+      {
+        path: 'dashboard',
+        component: TeacherDashboard
+      },
+      {
+        path: 'my-students',
+        component: TeacherStudents
+      },
+      {
+        path: 'my-classes',
+        component: TeacherClasses
+      },
+      {
+        path: 'mark-attendance',
+        component: Attendance
+      },
+      {
+        path: 'attendance-history',
+        component: AttendanceHistory
+      },
+      { path: 'profile', component: Profile },
+      {
+        path: 'update-password',
+        component: UpdatePassword,
+        canActivate: [authGuard],
+      },
+    ]
+  },
 
-{
-  path: 'student',
-  component: StudentLayout,
-  canActivate: [authGuard, roleGuard],
-  data: { role: 'Student' },
-  children: [
-    {
-      path: 'dashboard',
-      component: StudentDashboard
-    },
-    {
-      path: 'my-profile',
-      component: Profile
-    },
-    {
-      path: 'my-classes',
-      component: StudentClasses
-    },
-    {
-      path: 'attendance',
-      component: MyAttendance
-    },
-    // {
-    //   path: 'results',
-    //   component: Results
-    // },
-    {
-  path: 'update-password',
-  component: UpdatePassword,
-  canActivate: [authGuard],
-},
-    {
-      path: '',
-      redirectTo: 'dashboard',
-      pathMatch: 'full'
-    }
-  ]
-},
+  {
+    path: 'student',
+    component: StudentLayout,
+    canActivate: [authGuard, roleGuard],
+    data: { role: 'Student' },
+    children: [
+      {
+        path: 'dashboard',
+        component: StudentDashboard
+      },
+      {
+        path: 'my-profile',
+        component: Profile
+      },
+      {
+        path: 'my-classes',
+        component: StudentClasses
+      },
+      {
+        path: 'attendance',
+        component: MyAttendance
+      },
+      // {
+      //   path: 'results',
+      //   component: Results
+      // },
+      {
+        path: 'update-password',
+        component: UpdatePassword,
+        canActivate: [authGuard],
+      },
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      }
+    ]
+  },
 
   // Default route
   {
@@ -208,9 +214,9 @@ const routes: Routes = [
     pathMatch: 'full'
   },
   {
-  path: 'school/:schoolId/:slug',
-  component: PublicSchoolPage
-},
+    path: 'school/:schoolId/:slug',
+    component: PublicSchoolPage
+  },
 
   // Not found
   {
@@ -224,4 +230,4 @@ const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }

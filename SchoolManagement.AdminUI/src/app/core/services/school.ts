@@ -37,7 +37,7 @@ export interface UpdateSchoolRequest {
 export class SchoolsService {
 
   private readonly apiUrl = `${environment.apiUrl}/School`;
-
+    private readonly apiMenuUrl = `${environment.apiUrl}/SchoolWebsiteMenu`; 
   constructor(private http: HttpClient) {}
 
   // Get all schools
@@ -91,6 +91,41 @@ export class SchoolsService {
   getPublicSchoolInfo(schoolId: number): Observable<any> {
   return this.http.get<any>(
     `${this.apiUrl}/public-info/${schoolId}`
+  );
+}
+getMyWebsiteMenus(): Observable<any> {
+  return this.http.get<any>(
+    `${this.apiMenuUrl}/my-menus`
+  );
+}
+
+// Get public menus for a school
+getPublicWebsiteMenus(schoolId: number): Observable<any> {
+  return this.http.get<any>(
+    `${this.apiMenuUrl}/public/${schoolId}`
+  );
+}
+
+// Create website menu item
+createWebsiteMenu(data: any): Observable<any> {
+  return this.http.post<any>(
+    `${this.apiMenuUrl}`,
+    data
+  );
+}
+
+// Update website menu item
+updateWebsiteMenu(menuId: number, data: any): Observable<any> {
+  return this.http.put<any>(
+    `${this.apiMenuUrl}/${menuId}`,
+    data
+  );
+}
+
+// Delete website menu item
+deleteWebsiteMenu(menuId: number): Observable<any> {
+  return this.http.delete<any>(
+    `${this.apiMenuUrl}/${menuId}`
   );
 }
 }
