@@ -1,88 +1,348 @@
-
-/* Dashboard container */
-.container-fluid {
-  color: #334155;
+/* Main Dashboard */
+.student-dashboard-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(13, 110, 253, 0.07), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(214, 51, 132, 0.07), transparent 32%),
+    #f8f9fc;
+  font-family: Arial, sans-serif;
 }
 
-/* Dashboard heading */
-h3 {
-  font-size: 24px;
-  font-weight: 700;
-  color: #1e293b;
-  margin-bottom: 25px;
-}
-
-/* Enrollment cards */
-.card {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #ffffff;
-  transition: all 0.3s ease;
+/* Header */
+.dashboard-header {
+  position: relative;
   overflow: hidden;
+  padding: 28px 30px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(120deg, #0d6efd, #6610f2, #d63384);
+  box-shadow: 0 8px 25px rgba(102, 16, 242, 0.18);
 }
 
-.card:hover {
+.dashboard-header::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -45px;
+  top: -75px;
+  border: 25px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.dashboard-header h3 {
+  font-size: 1.55rem;
+}
+
+.dashboard-header p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+}
+
+.dashboard-header-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  font-size: 1.5rem;
+}
+
+/* Section Headings */
+.dashboard-section h4 {
+  color: #252b3b;
+  font-size: 1.2rem;
+}
+
+.dashboard-section h4 i {
+  color: #6610f2;
+}
+
+.section-heading p {
+  font-size: 0.87rem;
+}
+
+/* Refresh Button */
+.dashboard-refresh-btn {
+  background: #fff;
+  color: #6610f2;
+  border: 1px solid rgba(102, 16, 242, 0.25);
+  border-radius: 9px;
+  padding: 8px 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.dashboard-refresh-btn:hover:not(:disabled) {
+  color: #fff;
+  background: linear-gradient(120deg, #0d6efd, #6610f2);
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(102, 16, 242, 0.2);
+}
+
+.dashboard-refresh-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Enrollment Cards */
+.enrollment-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #edf0f6;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(30, 40, 80, 0.05);
+  transition: all 0.25s ease;
+}
+
+.enrollment-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #0d6efd, #6610f2, #d63384);
+}
+
+.enrollment-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
-  border-color: #cbd5e1;
+  box-shadow: 0 10px 25px rgba(30, 40, 80, 0.1);
 }
 
-.card-body {
-  padding: 22px;
+.enrollment-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
 }
 
-/* Class title */
-.card-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: #2563eb;
-  margin-bottom: 18px;
+.class-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: #6610f2;
+  background: #f0eaff;
+  font-size: 1.15rem;
 }
 
-/* Enrollment details */
-.card-body p {
-  font-size: 14px;
-  color: #64748b;
-  margin-bottom: 12px;
-}
-
-.card-body strong {
-  color: #334155;
-  font-weight: 600;
-}
-
-/* Status badge */
-.badge {
-  padding: 7px 13px;
-  font-size: 12px;
-  font-weight: 600;
+.enrollment-status {
+  padding: 7px 12px;
+  font-size: 0.72rem;
   border-radius: 20px;
 }
 
-/* Loading spinner */
-.spinner-border {
-  width: 2.5rem;
-  height: 2.5rem;
+.class-grade {
+  color: #0d6efd;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 22px;
 }
 
-/* Empty state and error message */
-.alert {
+.enrollment-details {
+  border-top: 1px solid #f0f1f5;
+  padding-top: 17px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.detail-item:last-child {
+  margin-bottom: 0;
+}
+
+.detail-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6610f2;
+  background: #f5f0ff;
   border-radius: 10px;
-  font-size: 14px;
-  padding: 15px 18px;
 }
 
-/* Responsive adjustments */
+.detail-item small {
+  display: block;
+  color: #8991a3;
+  font-size: 0.75rem;
+  margin-bottom: 3px;
+}
+
+.detail-item p {
+  color: #343a49;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Attendance Cards */
+.attendance-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #edf0f6;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(30, 40, 80, 0.05);
+  transition: all 0.25s ease;
+}
+
+.attendance-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(30, 40, 80, 0.1);
+}
+
+.attendance-card::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -35px;
+  bottom: -40px;
+  border-radius: 50%;
+  opacity: 0.08;
+  background: currentColor;
+}
+
+.attendance-card-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  font-size: 1.15rem;
+  margin-bottom: 20px;
+}
+
+.attendance-card p {
+  color: #727b8d;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.attendance-card h3 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.attendance-card small {
+  color: #9aa1af;
+  font-size: 0.76rem;
+}
+
+.attendance-total {
+  color: #0d6efd;
+}
+
+.attendance-total .attendance-card-icon {
+  background: #eaf2ff;
+}
+
+.attendance-present {
+  color: #198754;
+}
+
+.attendance-present .attendance-card-icon {
+  background: #e7f6ee;
+}
+
+.attendance-absent {
+  color: #dc3545;
+}
+
+.attendance-absent .attendance-card-icon {
+  background: #fff0f1;
+}
+
+.attendance-percentage {
+  color: #6610f2;
+}
+
+.attendance-percentage .attendance-card-icon {
+  background: #f1eaff;
+}
+
+/* Loading and Empty States */
+.dashboard-state-card {
+  background: #fff;
+  border: 1px solid #edf0f6;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(30, 40, 80, 0.04);
+}
+
+.empty-state-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border-radius: 18px;
+  color: #6610f2;
+  background: #f1eaff;
+  font-size: 1.6rem;
+}
+
+/* Bootstrap Alerts */
+.student-dashboard-page .alert {
+  border: none;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 12px rgba(30, 40, 80, 0.04);
+}
+
+/* Responsive */
 @media (max-width: 576px) {
-  h3 {
-    font-size: 21px;
+  .dashboard-header {
+    padding: 22px 18px;
   }
 
-  .card-body {
-    padding: 18px;
+  .dashboard-header h3 {
+    font-size: 1.25rem;
   }
 
-  .card-title {
-    font-size: 20px;
+  .dashboard-header-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+
+  .section-heading {
+    align-items: flex-start !important;
+    gap: 12px;
+  }
+
+  .section-heading h4 {
+    font-size: 1.05rem;
+  }
+
+  .dashboard-refresh-btn {
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+
+  .enrollment-card,
+  .attendance-card {
+    padding: 19px;
   }
 }

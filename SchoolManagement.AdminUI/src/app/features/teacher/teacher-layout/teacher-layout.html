@@ -1,28 +1,51 @@
 <div class="container-fluid p-0">
-  <div class="d-flex min-vh-100">
+  <div class="d-flex min-vh-100 teacher-admin-layout">
 
     <!-- Sidebar -->
-    <aside class="sidebar bg-dark text-white d-flex flex-column">
+    <aside class="sidebar d-flex flex-column" [class.sidebar-expanded]="isSidebarExpanded">
 
       <!-- Brand -->
-      <div class="sidebar-brand p-3 border-bottom border-secondary">
-        <div class="d-flex align-items-center gap-2">
-          <i class="fa-solid fa-school fs-4 text-primary"></i>
-          <span class="fw-bold fs-5 brand-text">School Management</span>
+      <div class="sidebar-brand p-3">
+        <div class="d-flex align-items-center gap-3">
+
+          <div class="brand-icon">
+            <i class="fa-solid fa-school"></i>
+          </div>
+
+          <div class="brand-text">
+            <span class="fw-bold">Teacher Management</span>
+            <small>Teacher Portal</small>
+          </div>
+
         </div>
-        <small class="text-secondary brand-text">Teacher Panel</small>
       </div>
 
-      <!-- Navigation -->
-      <div class="flex-grow-1 overflow-auto p-2">
+      <!-- Mobile Sidebar Toggle -->
+      <button type="button" class="sidebar-toggle" (click)="toggleSidebar()"
+        [attr.aria-label]="isSidebarExpanded ? 'Collapse sidebar' : 'Expand sidebar'"
+        [title]="isSidebarExpanded ? 'Collapse sidebar' : 'Expand sidebar'">
 
-        <div *ngIf="loading" class="text-center py-4">
-          <div class="spinner-border spinner-border-sm text-light" role="status"></div>
+        <i class="fa-solid" [ngClass]="isSidebarExpanded ? 'fa-chevron-left' : 'fa-chevron-right'">
+        </i>
+
+      </button>
+
+      <!-- Navigation -->
+      <div class="flex-grow-1 overflow-auto sidebar-navigation">
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="text-center py-4 loading-menu">
+          <div class="spinner-border spinner-border-sm" role="status"></div>
           <span class="ms-2 small menu-text">Loading menu...</span>
         </div>
 
-        <div *ngIf="errorMessage" class="alert alert-danger py-2 small">
+        <!-- Error -->
+        <div *ngIf="errorMessage" class="alert alert-danger py-2 small mx-2">
           {{ errorMessage }}
+        </div>
+
+        <div class="sidebar-section-label">
+          MAIN MENU
         </div>
 
         <ul class="nav nav-pills flex-column gap-1" *ngIf="!loading">
@@ -32,16 +55,16 @@
             <!-- Menu with child menus -->
             <li class="nav-item" *ngIf="menu.childMenus?.length">
 
-              <button type="button" class="nav-link w-100 text-start d-flex align-items-center justify-content-between"
-                [class.expanded]="isExpanded(menu.navigationMenuId)" 
-                (click)="toggleMenu(menu.navigationMenuId)">
+              <button type="button"
+                class="nav-link sidebar-link w-100 text-start d-flex align-items-center justify-content-between"
+                [class.expanded]="isExpanded(menu.navigationMenuId)" (click)="toggleMenu(menu.navigationMenuId)">
 
                 <span class="d-flex align-items-center gap-3">
                   <i [ngClass]="menu.icon"></i>
                   <span class="menu-text">{{ menu.title }}</span>
                 </span>
 
-                <i class="fa-solid fa-chevron-down small menu-text"
+                <i class="fa-solid fa-chevron-down small menu-text submenu-arrow"
                   [class.rotate-icon]="isExpanded(menu.navigationMenuId)">
                 </i>
 
@@ -52,8 +75,9 @@
 
                 <li class="nav-item" *ngFor="let child of menu.childMenus">
 
-                  <a class="nav-link d-flex align-items-center gap-3" [routerLink]="child.route"
-                    routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [title]="child.title">
+                  <a class="nav-link sidebar-link submenu-link d-flex align-items-center gap-3"
+                    [routerLink]="child.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+                    [title]="child.title">
 
                     <i [ngClass]="child.icon"></i>
                     <span class="menu-text">{{ child.title }}</span>
@@ -61,14 +85,15 @@
                   </a>
 
                 </li>
+
               </ul>
             </li>
 
             <!-- Menu without child menus -->
             <li class="nav-item" *ngIf="!menu.childMenus?.length">
 
-              <a class="nav-link d-flex align-items-center gap-3" [routerLink]="menu.route" routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }" [title]="menu.title">
+              <a class="nav-link sidebar-link d-flex align-items-center gap-3" [routerLink]="menu.route"
+                routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [title]="menu.title">
 
                 <i [ngClass]="menu.icon || 'fa-solid fa-circle'"></i>
                 <span class="menu-text">{{ menu.title }}</span>
@@ -78,24 +103,31 @@
             </li>
 
           </ng-container>
+
         </ul>
       </div>
 
-      <!-- Logout -->
-      <div class="sidebar-footer p-3 border-top border-secondary">
-        <button type="button" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer p-3">
+
+        <button type="button" class="btn logout-btn w-100 d-flex align-items-center justify-content-center gap-2"
           (click)="logout()">
 
           <i class="fa-solid fa-right-from-bracket"></i>
           <span class="menu-text">Logout</span>
 
         </button>
+
+        <div class="sidebar-footer-text text-center mt-3">
+          Teacher Portal
+        </div>
+
       </div>
 
     </aside>
 
     <!-- Main Content -->
-    <main class="main-content flex-grow-1 bg-light">
+    <main class="main-content flex-grow-1">
 
       <div class="content-wrapper p-3 p-md-4">
         <router-outlet></router-outlet>

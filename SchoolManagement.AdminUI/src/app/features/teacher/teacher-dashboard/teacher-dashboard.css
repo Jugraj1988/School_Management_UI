@@ -1,0 +1,250 @@
+/* Dashboard */
+.teacher-dashboard-page {
+    font-family: Arial, sans-serif;
+    color: #252642;
+    background: #f8f9fc;
+    min-height: 100%;
+}
+
+/* Header */
+.dashboard-header {
+    padding: 22px 24px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(214, 51, 132, 0.09), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(13, 110, 253, 0.09), transparent 35%),
+        #fff;
+    border: 1px solid #edf0f6;
+}
+
+.dashboard-header h2 {
+    color: #252642;
+    font-size: 1.55rem;
+}
+
+.dashboard-header p {
+    font-size: 0.9rem;
+}
+
+.dashboard-header-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #6610f2, #d63384);
+    font-size: 1.45rem;
+    box-shadow: 0 5px 14px rgba(102, 16, 242, 0.2);
+}
+
+/* Summary Cards */
+.dashboard-stat-card {
+    border: 1px solid #edf0f6;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(30, 35, 70, 0.04);
+    transition: all 0.25s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(30, 35, 70, 0.09);
+}
+
+.dashboard-stat-card .card-body {
+    padding: 23px;
+}
+
+.stat-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 1.5rem;
+}
+
+.stat-students {
+    color: #0d6efd;
+    background: #eaf2ff;
+}
+
+.stat-classes {
+    color: #6610f2;
+    background: #f0eaff;
+}
+
+.stat-attendance {
+    color: #d63384;
+    background: #fceaf3;
+}
+
+.stat-label {
+    color: #777b91;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.stat-value {
+    color: #252642;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.stat-description {
+    display: block;
+    margin-top: 4px;
+    color: #a0a2b2;
+    font-size: 0.72rem;
+}
+
+/* Quick Actions Card */
+.quick-actions-card {
+    border: 1px solid #edf0f6;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(30, 35, 70, 0.04);
+    overflow: hidden;
+}
+
+.quick-actions-card .card-header {
+    padding: 19px 22px;
+    background: #fff;
+    border-bottom: 1px solid #f0f1f6;
+}
+
+.quick-actions-card .card-body {
+    padding: 22px;
+}
+
+.quick-actions-card h5 {
+    color: #252642;
+    font-size: 1rem;
+}
+
+.quick-actions-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #6610f2, #d63384);
+    font-size: 1.1rem;
+}
+
+/* Quick Action Buttons */
+.quick-action-btn {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 18px;
+    border: 1px solid #e9eaf2;
+    border-radius: 12px;
+    background: #fff;
+    color: #252642;
+    text-align: left;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.quick-action-btn:hover {
+    transform: translateY(-3px);
+    border-color: #b8a2f5;
+    box-shadow: 0 7px 18px rgba(102, 16, 242, 0.09);
+}
+
+.quick-action-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+.attendance-action .quick-action-icon {
+    color: #0d6efd;
+    background: #eaf2ff;
+}
+
+.students-action .quick-action-icon {
+    color: #6610f2;
+    background: #f0eaff;
+}
+
+.quick-action-content {
+    flex-grow: 1;
+}
+
+.quick-action-content>span {
+    color: #30314f;
+    font-size: 0.9rem;
+}
+
+.quick-action-content small {
+    display: block;
+    margin-top: 5px;
+    color: #9294a7;
+    font-size: 0.75rem;
+}
+
+.action-arrow {
+    color: #a3a5b5;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+}
+
+.quick-action-btn:hover .action-arrow {
+    color: #6610f2;
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .dashboard-header {
+        padding: 17px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .dashboard-header-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.15rem;
+    }
+
+    .dashboard-stat-card .card-body {
+        padding: 18px;
+    }
+
+    .stat-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 1.25rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .quick-actions-card .card-header,
+    .quick-actions-card .card-body {
+        padding: 16px;
+    }
+
+    .quick-action-btn {
+        padding: 13px;
+    }
+}

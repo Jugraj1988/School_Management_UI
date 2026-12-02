@@ -2,147 +2,110 @@
 
   <!-- Header -->
   <div class="dashboard-header">
-
     <div>
+      <span class="header-label">
+        <i class="fas fa-chart-line"></i> SCHOOL OVERVIEW
+      </span>
       <h1>Dashboard</h1>
       <p>Welcome to your School Management Admin Panel.</p>
     </div>
 
-    <button
-      class="refresh-btn"
-      type="button"
-      (click)="loadDashboard()"
-      [disabled]="loading">
+    <button class="refresh-btn" type="button" (click)="loadDashboard()" [disabled]="loading">
 
-      <span *ngIf="!loading">↻ Refresh</span>
+      <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
+      <span *ngIf="!loading">Refresh</span>
       <span *ngIf="loading">Loading...</span>
-
     </button>
-
   </div>
-
 
   <!-- Error -->
-  <div
-    class="error-message"
-    *ngIf="errorMessage">
-
+  <div class="alert alert-danger dashboard-alert" *ngIf="errorMessage">
+    <i class="fas fa-exclamation-circle me-2"></i>
     {{ errorMessage }}
-
   </div>
-
 
   <!-- Loading -->
-  <div
-    class="loading-message"
-    *ngIf="loading">
-
-    Loading dashboard data...
-
+  <div class="loading-message" *ngIf="loading">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p>Loading dashboard data...</p>
   </div>
 
-
   <!-- Statistics -->
-  <div
-    class="stats-grid"
-    *ngIf="!loading">
+  <div class="stats-grid" *ngIf="!loading">
 
     <!-- Total Teachers -->
     <div class="stat-card teachers-card">
-
       <div class="stat-icon">
-        👨‍🏫
+        <i class="fas fa-chalkboard-teacher"></i>
       </div>
-
-      <div>
+      <div class="stat-content">
         <p>Total Teachers</p>
         <h2>{{ totalTeachers }}</h2>
         <span>Teachers in your school</span>
       </div>
-
+      <div class="stat-decoration"></div>
     </div>
-
 
     <!-- Total Students -->
     <div class="stat-card students-card">
-
       <div class="stat-icon">
-        🎓
+        <i class="fas fa-user-graduate"></i>
       </div>
-
-      <div>
+      <div class="stat-content">
         <p>Total Students</p>
         <h2>{{ totalStudents }}</h2>
         <span>Students in your school</span>
       </div>
-
+      <div class="stat-decoration"></div>
     </div>
-
 
     <!-- Active Teachers -->
     <div class="stat-card active-card">
-
       <div class="stat-icon">
-        ✓
+        <i class="fas fa-user-check"></i>
       </div>
-
-      <div>
+      <div class="stat-content">
         <p>Active Teachers</p>
         <h2>{{ activeTeachers }}</h2>
         <span>Currently active teachers</span>
       </div>
-
+      <div class="stat-decoration"></div>
     </div>
-
 
     <!-- Active Students -->
     <div class="stat-card students-active-card">
-
       <div class="stat-icon">
-        ✓
+        <i class="fas fa-user-check"></i>
       </div>
-
-      <div>
+      <div class="stat-content">
         <p>Active Students</p>
         <h2>{{ activeStudents }}</h2>
         <span>Currently active students</span>
       </div>
-
+      <div class="stat-decoration"></div>
     </div>
 
   </div>
 
-
   <!-- Recent Students -->
-  <div
-    class="recent-users-section"
-    *ngIf="!loading">
+  <div class="recent-users-section" *ngIf="!loading">
 
     <div class="section-header">
-
       <div>
+        <span class="section-label">STUDENT ACTIVITY</span>
         <h2>Recent Students</h2>
         <p>Latest registered students in your school</p>
       </div>
 
-      <a
-        routerLink="/school-admin/all-students"
-        class="view-all-link">
-
-        View All Students →
-
+      <a routerLink="/school-admin/all-students" class="view-all-link">
+        View All Students
+        <i class="fas fa-arrow-right"></i>
       </a>
-
     </div>
 
-
     <!-- Students Table -->
-    <div
-      class="table-wrapper"
-      *ngIf="recentStudents.length > 0">
-
-      <table>
-
+    <div class="table-wrapper" *ngIf="recentStudents.length > 0">
+      <table class="students-table">
         <thead>
           <tr>
             <th>Student ID</th>
@@ -153,97 +116,92 @@
         </thead>
 
         <tbody>
-
           <tr *ngFor="let student of recentStudents">
-
             <td>
-              #{{ student.studentId }}
+              <span class="student-id">#{{ student.studentId }}</span>
             </td>
 
             <td>
-              {{ student.fullName }}
+              <div class="student-name">
+                <span class="student-avatar">
+                  <i class="fas fa-user-graduate"></i>
+                </span>
+                {{ student.fullName }}
+              </div>
             </td>
 
-            <td>
-              {{ student.email }}
-            </td>
+            <td>{{ student.email }}</td>
 
             <td>
-
-              <span
-                class="status"
-                [class.status-active]="student.isActive"
-                [class.status-inactive]="!student.isActive">
-
+              <span class="status" [class.status-active]="student.isActive" [class.status-inactive]="!student.isActive">
+                <span class="status-dot"></span>
                 {{ student.isActive ? 'Active' : 'Inactive' }}
-
               </span>
-
             </td>
-
           </tr>
-
         </tbody>
-
       </table>
-
     </div>
 
-
     <!-- Empty State -->
-    <div
-      class="empty-state"
-      *ngIf="recentStudents.length === 0">
-
-      No students found.
-
+    <div class="empty-state" *ngIf="recentStudents.length === 0">
+      <div class="empty-icon">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h3>No Students Found</h3>
+      <p>Recently registered students will appear here.</p>
     </div>
 
   </div>
 
-
   <!-- Quick Actions -->
-  <div class="quick-actions">
+  <div class="quick-actions" *ngIf="!loading">
 
-    <h2>Quick Actions</h2>
+    <div class="section-header quick-actions-header">
+      <div>
+        <span class="section-label">SHORTCUTS</span>
+        <h2>Quick Actions</h2>
+        <p>Quickly access your school management features.</p>
+      </div>
+    </div>
 
     <div class="action-grid">
 
       <!-- Teachers -->
-      <a
-        routerLink="/school-admin/all-teachers"
-        class="action-card">
+      <a routerLink="/school-admin/all-teachers" class="action-card teachers-action">
 
-        <span>👨‍🏫</span>
+        <span class="action-icon">
+          <i class="fas fa-chalkboard-teacher"></i>
+        </span>
 
-        <div>
+        <div class="action-content">
           <h3>Manage Teachers</h3>
           <p>View and manage teachers in your school.</p>
         </div>
 
-        <span class="arrow">→</span>
-
+        <span class="arrow">
+          <i class="fas fa-arrow-right"></i>
+        </span>
       </a>
 
-
       <!-- Students -->
-      <a
-        routerLink="/school-admin/all-students"
-        class="action-card">
+      <a routerLink="/school-admin/all-students" class="action-card students-action">
 
-        <span>🎓</span>
+        <span class="action-icon">
+          <i class="fas fa-user-graduate"></i>
+        </span>
 
-        <div>
+        <div class="action-content">
           <h3>Manage Students</h3>
           <p>View and manage students in your school.</p>
         </div>
 
-        <span class="arrow">→</span>
-
+        <span class="arrow">
+          <i class="fas fa-arrow-right"></i>
+        </span>
       </a>
 
     </div>
-
   </div>
 
 </div>

@@ -1,15 +1,275 @@
+/* Main Page */
+.my-classes-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(13, 110, 253, 0.07), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(214, 51, 132, 0.07), transparent 32%),
+    #f8f9fc;
+  font-family: Arial, sans-serif;
+}
 
-.class-card {
-  border-radius: 12px;
+/* Header */
+.classes-header {
+  padding: 27px 30px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(120deg, #0d6efd, #6610f2, #d63384);
+  box-shadow: 0 8px 25px rgba(102, 16, 242, 0.18);
+}
+
+.classes-header h3 {
+  font-size: 1.5rem;
+}
+
+.classes-header p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+}
+
+.classes-header-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 1.5rem;
+}
+
+/* Refresh Button */
+.classes-refresh-btn {
+  padding: 9px 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.classes-refresh-btn:hover:not(:disabled) {
+  color: #6610f2;
+  background: #fff;
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+.classes-refresh-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Section Heading */
+.classes-section-heading h5 {
+  color: #252b3b;
+  font-size: 1.1rem;
+}
+
+.classes-section-heading p {
+  font-size: 0.85rem;
+}
+
+/* Class Card */
+.enrolled-class-card {
+  position: relative;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #fff;
+  border: 1px solid #edf0f6;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(30, 40, 80, 0.05);
+  transition: all 0.25s ease;
 }
 
-.class-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+.enrolled-class-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(30, 40, 80, 0.1);
 }
 
-.class-card .card-header {
-  border-bottom: none;
+/* Card Header */
+.class-card-header {
+  padding: 22px;
+  color: #fff;
+  background: linear-gradient(120deg, #0d6efd, #6610f2, #8e44ad);
+}
+
+.class-card-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.2rem;
+}
+
+.class-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.status-active {
+  color: #fff;
+  background: rgba(25, 135, 84, 0.85);
+}
+
+.status-inactive {
+  color: #fff;
+  background: rgba(108, 117, 125, 0.85);
+}
+
+.class-grade-section {
+  margin-top: 22px;
+}
+
+.class-grade-section small {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.class-grade-section h4 {
+  margin: 6px 0 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Card Body */
+.class-card-body {
+  padding: 22px;
+}
+
+.class-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 19px;
+}
+
+.class-detail-item:last-child {
+  margin-bottom: 0;
+}
+
+.class-detail-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6610f2;
+  background: #f1eaff;
+  border-radius: 11px;
+  font-size: 1rem;
+}
+
+.class-detail-item small {
+  display: block;
+  color: #8991a3;
+  font-size: 0.76rem;
+  margin-bottom: 4px;
+}
+
+.class-detail-item h6 {
+  color: #343a49;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Card Footer */
+.class-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  background: #faf9ff;
+  border-top: 1px solid #f0eef7;
+  color: #8991a3;
+  font-size: 0.75rem;
+}
+
+.enrollment-label {
+  color: #6610f2;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Loading and Empty State */
+.classes-state-card {
+  background: #fff;
+  border: 1px solid #edf0f6;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(30, 40, 80, 0.04);
+}
+
+.empty-classes-icon {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border-radius: 18px;
+  color: #6610f2;
+  background: #f1eaff;
+  font-size: 1.7rem;
+}
+
+/* Bootstrap Alert */
+.my-classes-page .alert {
+  border: none;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 12px rgba(30, 40, 80, 0.04);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .classes-header {
+    padding: 20px 16px;
+  }
+
+  .classes-header h3 {
+    font-size: 1.2rem;
+  }
+
+  .classes-header-icon {
+    width: 43px;
+    height: 43px;
+    font-size: 1.2rem;
+  }
+
+  .classes-header>.d-flex {
+    align-items: flex-start !important;
+  }
+
+  .classes-refresh-btn {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .class-card-header,
+  .class-card-body {
+    padding: 19px;
+  }
+
+  .class-card-footer {
+    padding: 13px 17px;
+    font-size: 0.7rem;
+  }
 }

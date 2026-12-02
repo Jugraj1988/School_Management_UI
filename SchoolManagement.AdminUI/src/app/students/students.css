@@ -1,42 +1,275 @@
-
-:host {
-  display: block;
-  width: 100%;
-  min-width: 0;
+.students-page {
+  font-family: Arial, sans-serif;
+  color: #263248;
 }
 
-.search-box {
-  max-width: 320px;
+/* Page Header */
+.students-page h2 {
+  color: #202b46;
+  font-size: 1.7rem;
+  letter-spacing: -0.4px;
 }
 
-.table th {
-  white-space: nowrap;
-  font-size: 13px;
+.page-title-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  color: #fff;
+  font-size: 20px;
+  background: linear-gradient(135deg, #0d6efd, #6610f2, #d63384);
+  box-shadow: 0 5px 14px rgba(102, 16, 242, 0.2);
+}
+
+/* Buttons */
+.add-student-btn,
+.save-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  background: linear-gradient(110deg, #0d6efd, #6610f2);
+  box-shadow: 0 4px 12px rgba(102, 16, 242, 0.18);
+  transition: all 0.25s ease;
+}
+
+.add-student-btn:hover,
+.save-btn:hover:not(:disabled) {
+  background: linear-gradient(110deg, #0b5ed7, #520dc2);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(102, 16, 242, 0.25);
+}
+
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  border-radius: 10px;
+  padding: 10px 18px;
   font-weight: 600;
 }
 
-.table td {
-  font-size: 14px;
-  white-space: nowrap;
+/* Alerts */
+.custom-alert {
+  border: 0;
+  border-radius: 11px;
+  box-shadow: 0 4px 14px rgba(31, 45, 78, 0.05);
 }
 
-.table-responsive {
-  overflow-x: auto;
+/* Cards */
+.student-card {
+  border: 1px solid #edf0f7;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(31, 45, 78, 0.06);
 }
 
-.form-control:focus,
-.form-select:focus {
+.student-card-header {
+  padding: 18px 22px;
+  background: linear-gradient(110deg, #f3f6ff, #faf5ff);
+  border-bottom: 1px solid #edf0f7;
+}
+
+.student-card-header h5,
+.list-toolbar h5 {
+  color: #263452;
+  font-size: 1.05rem;
+}
+
+.student-card-header p {
+  color: #7b8498;
+  font-size: 0.84rem;
+}
+
+.section-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 19px;
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+}
+
+/* Form */
+.students-page .form-label {
+  margin-bottom: 7px;
+  color: #39445c;
+  font-size: 0.88rem;
+}
+
+.students-page .form-control,
+.students-page .form-select {
+  min-height: 43px;
+  border: 1px solid #dfe4ef;
+  border-radius: 9px;
+  color: #293650;
+  font-size: 0.9rem;
   box-shadow: none;
-  border-color: #86b7fe;
+  transition: all 0.2s ease;
 }
 
-textarea {
+.students-page textarea.form-control {
+  min-height: 72px;
   resize: vertical;
 }
 
-@media (max-width: 576px) {
+.students-page .form-control:focus,
+.students-page .form-select:focus {
+  border-color: #8b72ed;
+  box-shadow: 0 0 0 3px rgba(102, 16, 242, 0.1);
+}
+
+.students-page .form-control::placeholder {
+  color: #a0a8b8;
+}
+
+.validation-message {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.78rem;
+}
+
+.form-actions {
+  border-top: 1px solid #edf0f7;
+}
+
+/* List Toolbar */
+.list-toolbar {
+  background: #fff;
+  border-bottom: 1px solid #edf0f7;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 330px;
+}
+
+.search-box .input-group-text {
+  border: 1px solid #dfe4ef;
+  border-right: 0;
+  border-radius: 9px 0 0 9px;
+  background: #fff;
+  color: #7b8498;
+}
+
+.search-box .form-control {
+  border-left: 0;
+  border-radius: 0 9px 9px 0;
+}
+
+/* Table */
+.students-table {
+  min-width: 950px;
+}
+
+.students-table thead th {
+  padding: 15px 13px;
+  color: #59647a;
+  background: #f5f7fc;
+  border-bottom: 1px solid #e9edf5;
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+.students-table tbody td {
+  padding: 14px 13px;
+  color: #4b566d;
+  border-color: #f0f2f7;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.students-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.students-table tbody tr:hover {
+  background: #f8f9ff;
+}
+
+.students-table .student-name {
+  color: #263452;
+}
+
+.status-badge {
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.action-buttons .btn {
+  width: 31px;
+  height: 31px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 55px 20px !important;
+}
+
+.empty-state h5 {
+  color: #34415c;
+  font-weight: 700;
+}
+
+.empty-icon {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border-radius: 22px;
+  color: #6610f2;
+  background: linear-gradient(135deg, #eef3ff, #f8edff);
+  font-size: 32px;
+}
+
+/* Responsive */
+@media (max-width: 767.98px) {
+  .students-page h2 {
+    font-size: 1.45rem;
+  }
+
+  .student-card-header {
+    padding: 15px;
+  }
+
+  .student-card .card-body {
+    padding: 18px !important;
+  }
+
   .search-box {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .add-student-btn {
     width: 100%;
+  }
+
+  .form-actions .btn {
+    flex: 1;
+  }
+
+  .list-toolbar>div {
+    align-items: stretch !important;
   }
 }

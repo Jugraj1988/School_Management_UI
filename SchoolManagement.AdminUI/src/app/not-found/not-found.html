@@ -1,56 +1,63 @@
-<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light p-3">
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center error-page p-3">
 
-  <div class="card border-0 shadow-lg rounded-4 text-center"
-       style="max-width: 550px; width: 100%;">
+  <div class="card error-card border-0 text-center">
 
     <div class="card-body p-4 p-md-5">
 
+      <!-- Error Illustration -->
+      <div class="error-icon-wrapper mx-auto mb-4">
+        <div class="error-icon-circle">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <span class="error-floating-icon floating-icon-one">
+          <i class="fa-solid fa-circle-question"></i>
+        </span>
+
+        <span class="error-floating-icon floating-icon-two">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </span>
+      </div>
+
       <!-- Error Code -->
-      <h1 class="display-1 fw-bold text-primary mb-0">
+      <h1 class="error-code mb-2">
         404
       </h1>
 
-      <!-- Icon -->
-      <div class="my-3">
-        <i class="fa-solid fa-magnifying-glass text-secondary"
-           style="font-size: 65px;">
-        </i>
-      </div>
-
       <!-- Heading -->
-      <h2 class="fw-bold text-dark mb-3">
+      <h2 class="error-heading fw-bold mb-3">
         Page Not Found
       </h2>
 
       <!-- Description -->
-      <p class="text-secondary mb-4">
+      <p class="error-description mb-4">
         Sorry, the page you're looking for doesn't exist
         or may have been moved.
       </p>
 
       <!-- Buttons -->
-      <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+      <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
 
-        <button
-          class="btn btn-primary px-4"
-          type="button"
-          (click)="goToDashboard()">
+        <button class="btn error-home-btn px-4" type="button" (click)="goToDashboard()">
 
           <i class="fa-solid fa-house me-2"></i>
           Go to Dashboard
 
         </button>
 
-        <button
-          class="btn btn-outline-secondary px-4"
-          type="button"
-          (click)="goToLogin()">
+        <button class="btn error-back-btn px-4" type="button" (click)="goToLogin()">
 
           <i class="fa-solid fa-arrow-left me-2"></i>
           Back to Login
 
         </button>
 
+      </div>
+
+      <!-- Footer -->
+      <div class="error-footer mt-5">
+        <i class="fa-solid fa-school me-2"></i>
+        School Management System
       </div>
 
     </div>

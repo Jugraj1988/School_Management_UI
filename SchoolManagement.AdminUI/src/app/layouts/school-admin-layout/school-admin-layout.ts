@@ -1,72 +1,87 @@
 
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
-import { NavigationMenuService } from '../../core/services/navigation-menu.service';
 import { NavigationMenu } from '../../models/navigation-menu.model';
+import { NavigationMenuService } from '../../core/services/navigation-menu.service';
 
 @Component({
-  selector: 'school-admin-layout',
+  selector: 'app-school-admin-layout',
   standalone: false,
   templateUrl: './school-admin-layout.html',
-  styleUrls: ['./school-admin-layout.css']
+  styleUrl: './school-admin-layout.css'
 })
 export class SchoolAdminLayout implements OnInit {
+
   menus: NavigationMenu[] = [];
-  loading = true;
+
+  loading = false;
   errorMessage = '';
 
-  expandedMenus = new Set<number>();
+  expandedMenus: number[] = [];
+
+  // Mobile sidebar state
+  isSidebarExpanded = false;
 
   constructor(
     private navigationMenuService: NavigationMenuService,
     private router: Router,
-      private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     this.loadMenus();
   }
 
+  // Load navigation menus
   loadMenus(): void {
     this.loading = true;
     this.errorMessage = '';
 
     this.navigationMenuService.getMyMenu().subscribe({
-      next: (menus) => {
-        this.menus = menus;
+      next: (response) => {
+        this.menus = response;
         this.loading = false;
-         this.cdr.detectChanges();
+        this.cdr.detectChanges();
       },
       error: (error) => {
-        console.error('Failed to load navigation menus:', error);
-        this.errorMessage =
-          'Unable to load navigation menus. Please try again.';
+        console.error('Error loading navigation menu:', error);
+
+        this.errorMessage = 'Unable to load navigation menu.';
         this.loading = false;
-         this.cdr.detectChanges();
+
+        this.cdr.detectChanges();
       }
     });
   }
 
+  // Expand or collapse a parent menu
   toggleMenu(menuId: number): void {
-    if (this.expandedMenus.has(menuId)) {
-      this.expandedMenus.delete(menuId);
+    if (this.expandedMenus.includes(menuId)) {
+      this.expandedMenus = this.expandedMenus.filter(
+        id => id !== menuId
+      );
     } else {
-      this.expandedMenus.add(menuId);
+      this.expandedMenus.push(menuId);
     }
   }
 
+  // Check whether a parent menu is expanded
   isExpanded(menuId: number): boolean {
-    return this.expandedMenus.has(menuId);
+    return this.expandedMenus.includes(menuId);
   }
 
-  trackByMenuId(
-    index: number,
-    menu: NavigationMenu
-  ): number {
+  // Track menu items
+  trackByMenuId(index: number, menu: NavigationMenu): number {
     return menu.navigationMenuId;
   }
 
-   logout(): void {
+  // Expand or collapse sidebar
+  toggleSidebar(): void {
+    this.isSidebarExpanded = !this.isSidebarExpanded;
+  }
+
+  // Logout
+  logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('roleId');
     localStorage.removeItem('email');
@@ -75,6 +90,5 @@ export class SchoolAdminLayout implements OnInit {
     localStorage.removeItem('userName');
 
     this.router.navigate(['/login']);
-
   }
 }

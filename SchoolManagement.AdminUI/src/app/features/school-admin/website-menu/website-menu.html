@@ -1,259 +1,492 @@
-<div class="container-fluid py-4">
+<div class="container-fluid website-menu-page py-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+  <!-- Page Header -->
+  <div class="website-menu-header rounded-4 p-4 mb-4">
+
+    <div class="d-flex align-items-center gap-3">
+
+      <div class="page-header-icon">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+
+      <div>
+        <h3 class="fw-bold mb-1">Website Menu</h3>
+        <p class="mb-0">
+          Manage your school's public website navigation.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+    <i class="fa-solid fa-circle-check me-2"></i>
+    {{ successMessage }}
+
+    <button type="button" class="btn-close" aria-label="Close" (click)="successMessage = ''">
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+    <i class="fa-solid fa-circle-exclamation me-2"></i>
+    {{ errorMessage }}
+
+    <button type="button" class="btn-close" aria-label="Close" (click)="errorMessage = ''">
+    </button>
+  </div>
+
+
+  <!-- Add / Edit Menu -->
+  <div class="card menu-card border-0 mb-4">
+
+    <div class="card-header menu-card-header">
+
+      <div class="d-flex align-items-center gap-3">
+
+        <div class="section-icon">
+          <i [class]="isEditMode
+            ? 'fa-solid fa-pen-to-square'
+            : 'fa-solid fa-plus'">
+          </i>
+        </div>
+
         <div>
-            <h4 class="mb-1">Website Menu</h4>
-            <p class="text-muted mb-0">
-                Manage your school's public website navigation.
-            </p>
+          <h5 class="fw-bold mb-1">
+            {{ isEditMode ? 'Edit Menu' : 'Add Menu' }}
+          </h5>
+
+          <p class="text-muted small mb-0">
+            {{ isEditMode
+            ? 'Update your website navigation item.'
+            : 'Create a new item for your school website.' }}
+          </p>
         </div>
+
+      </div>
+
     </div>
 
-    <!-- Messages -->
-    <div *ngIf="successMessage" class="alert alert-success">
-        {{ successMessage }}
+
+    <div class="card-body p-4">
+
+      <form [formGroup]="menuForm">
+
+        <div class="row g-4">
+
+          <!-- Menu Title -->
+          <div class="col-12">
+
+            <label class="form-label">
+              <i class="fa-solid fa-heading text-primary me-2"></i>
+              Menu Title
+            </label>
+
+            <input type="text" class="form-control" formControlName="menuTitle" placeholder="Enter menu title"
+              [class.is-invalid]="
+                menuForm.get('menuTitle')?.touched &&
+                menuForm.get('menuTitle')?.invalid
+              ">
+
+            <div class="validation-message" *ngIf="
+                menuForm.get('menuTitle')?.touched &&
+                menuForm.get('menuTitle')?.invalid
+              ">
+
+              <i class="fa-solid fa-circle-exclamation me-1"></i>
+              Menu title is required.
+
+            </div>
+
+          </div>
+
+
+          <!-- School Page -->
+          <div class="col-12 col-md-6">
+
+            <label class="form-label">
+              <i class="fa-solid fa-file-lines text-primary me-2"></i>
+              School Page
+            </label>
+
+            <select class="form-select" formControlName="schoolPageId">
+
+              <option [ngValue]="null">
+                Select School Page
+              </option>
+
+              <option *ngFor="let page of schoolPages" [ngValue]="page.schoolPageId">
+
+                {{ page.title }}
+
+              </option>
+
+            </select>
+
+            <small class="form-hint">
+              <i class="fa-solid fa-circle-info me-1"></i>
+              Leave empty when creating a dropdown parent.
+            </small>
+
+          </div>
+
+
+          <!-- Parent Menu -->
+          <div class="col-12 col-md-6">
+
+            <label class="form-label">
+              <i class="fa-solid fa-sitemap text-purple me-2"></i>
+              Parent Menu
+            </label>
+
+            <select class="form-select" formControlName="parentId">
+
+              <option [ngValue]="null">
+                No Parent
+              </option>
+
+              <option *ngFor="let parent of parentMenus" [ngValue]="parent.schoolWebsiteMenuId">
+
+                {{ parent.menuTitle }}
+
+              </option>
+
+            </select>
+
+            <small class="form-hint">
+              <i class="fa-solid fa-circle-info me-1"></i>
+              Select a parent to place this item inside a dropdown.
+            </small>
+
+          </div>
+
+
+          <!-- Menu Order -->
+          <div class="col-12 col-md-6">
+
+            <label class="form-label">
+              <i class="fa-solid fa-arrow-down-1-9 text-primary me-2"></i>
+              Menu Order
+            </label>
+
+            <input type="number" class="form-control" formControlName="menuOrder" min="0"
+              placeholder="Enter display order">
+
+          </div>
+
+
+          <!-- Visibility -->
+          <div class="col-12 col-md-6">
+
+            <label class="form-label">
+              Visibility
+            </label>
+
+            <div class="visibility-option">
+
+              <div class="form-check form-switch mb-0">
+
+                <input type="checkbox" class="form-check-input" id="isVisible" formControlName="isVisible">
+
+                <label class="form-check-label fw-semibold" for="isVisible">
+
+                  Visible on website
+
+                </label>
+
+              </div>
+
+              <small class="form-hint d-block mt-1">
+                Control whether this menu appears on the public website.
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Form Actions -->
+        <div class="form-actions mt-4 pt-4">
+
+          <button type="button" class="btn menu-submit-btn" [disabled]="saving || menuForm.invalid"
+            (click)="saveMenu()">
+
+            <span *ngIf="!saving">
+              <i class="fa-solid me-2" [ngClass]="isEditMode
+                  ? 'fa-floppy-disk'
+                  : 'fa-plus'">
+              </i>
+
+              {{ isEditMode ? 'Update Menu' : 'Add Menu' }}
+            </span>
+
+            <span *ngIf="saving">
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Saving...
+            </span>
+
+          </button>
+
+          <button *ngIf="isEditMode" type="button" class="btn btn-light cancel-btn" (click)="cancelEdit()">
+
+            <i class="fa-solid fa-xmark me-2"></i>
+            Cancel
+
+          </button>
+
+        </div>
+
+      </form>
+
     </div>
 
-    <div *ngIf="errorMessage" class="alert alert-danger">
-        {{ errorMessage }}
-    </div>
+  </div>
 
-    <!-- Add / Edit Menu -->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header">
-            <h5 class="mb-0">
-                {{ isEditMode ? 'Edit Menu' : 'Add Menu' }}
+
+  <!-- Existing Website Menus -->
+  <div class="card menu-card border-0">
+
+    <!-- Header -->
+    <div class="card-header menu-card-header">
+
+      <div class="d-flex flex-wrap justify-content-between
+                  align-items-center gap-3">
+
+        <div class="d-flex align-items-center gap-3">
+
+          <div class="section-icon">
+            <i class="fa-solid fa-list"></i>
+          </div>
+
+          <div>
+            <h5 class="fw-bold mb-1">
+              Existing Website Menus
             </h5>
-        </div>
 
-        <div class="card-body">
-
-            <form [formGroup]="menuForm">
-
-                <!-- Menu Title -->
-                <div class="mb-3">
-                    <label class="form-label">Menu Title</label>
-
-                    <input type="text" class="form-control" formControlName="menuTitle" placeholder="Enter menu title">
-
-                    <div class="text-danger mt-1" *ngIf="menuForm.get('menuTitle')?.touched &&
-                   menuForm.get('menuTitle')?.invalid">
-
-                        Menu title is required.
-                    </div>
-                </div>
-
-                <!-- School Page -->
-                <div class="mb-3">
-                    <label class="form-label">School Page</label>
-
-                    <select class="form-select" formControlName="schoolPageId">
-
-                        <option [ngValue]="null">
-                            Select School Page
-                        </option>
-
-                        <option *ngFor="let page of schoolPages" [ngValue]="page.schoolPageId">
-
-                            {{ page.title }}
-                        </option>
-
-                    </select>
-
-                    <small class="text-muted">
-                        Leave empty when creating a dropdown parent.
-                    </small>
-                </div>
-
-                <!-- Parent Menu -->
-                <div class="mb-3">
-                    <label class="form-label">Parent Menu</label>
-
-                    <select class="form-select" formControlName="parentId">
-
-                        <option [ngValue]="null">
-                            No Parent
-                        </option>
-
-                        <option *ngFor="let parent of parentMenus" [ngValue]="parent.schoolWebsiteMenuId">
-
-                            {{ parent.menuTitle }}
-                        </option>
-
-                    </select>
-
-                    <small class="text-muted">
-                        Select a parent when this menu should appear inside a dropdown.
-                    </small>
-                </div>
-
-                <!-- Menu Order -->
-                <div class="mb-3">
-                    <label class="form-label">Menu Order</label>
-
-                    <input type="number" class="form-control" formControlName="menuOrder" min="0">
-                </div>
-
-                <!-- Visible -->
-                <div class="form-check mb-3">
-                    <input type="checkbox" class="form-check-input" id="isVisible" formControlName="isVisible">
-
-                    <label class="form-check-label" for="isVisible">
-
-                        Visible on website
-                    </label>
-                </div>
-
-                <!-- Buttons -->
-                <div class="d-flex gap-2">
-
-                    <button type="button" class="btn btn-primary" [disabled]="saving || menuForm.invalid"
-                        (click)="saveMenu()">
-
-                        {{ saving ? 'Saving...' : 'Add Menu' }}
-
-                    </button>
-
-                    <button *ngIf="isEditMode" type="button" class="btn btn-secondary">
-
-                        Cancel
-                    </button>
-
-                </div>
-
-            </form>
+            <p class="text-muted small mb-0">
+              View and manage your website navigation structure.
+            </p>
+          </div>
 
         </div>
+
+        <span class="menu-count">
+          <i class="fa-solid fa-bars me-1"></i>
+          {{ menus.length }} Menus
+        </span>
+
+      </div>
+
     </div>
 
-<!-- Existing Website Menus -->
-<div class="card shadow-sm mt-4">
 
-  <div class="card-header">
-    <h5 class="mb-0">Existing Website Menus</h5>
-  </div>
+    <div class="card-body p-0">
 
-  <div class="card-body">
+      <!-- Loading -->
+      <div *ngIf="loading" class="text-center py-5">
 
-    <div *ngIf="loading" class="text-center py-3">
-      <div class="spinner-border text-primary"></div>
-      <p class="text-muted mt-2">Loading menus...</p>
-    </div>
+        <div class="spinner-border text-primary"></div>
 
-    <div *ngIf="!loading && menus.length === 0"
-         class="alert alert-info mb-0">
-      No website menus have been created yet.
-    </div>
+        <p class="text-muted small mt-3 mb-0">
+          Loading menus...
+        </p>
 
-    <div class="table-responsive"
-         *ngIf="!loading && menus.length > 0">
+      </div>
 
-      <table class="table table-bordered table-hover align-middle">
 
-        <thead class="table-light">
-          <tr>
-            <th>Order</th>
-            <th>Menu Title</th>
-            <th>School Page</th>
-            <th>Type</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+      <!-- Empty State -->
+      <div *ngIf="!loading && menus.length === 0" class="menu-empty-state text-center py-5">
 
-        <tbody>
+        <div class="empty-icon mb-3">
+          <i class="fa-solid fa-bars"></i>
+        </div>
 
-          <ng-container *ngFor="let menu of mainMenus">
+        <h6 class="fw-bold mb-1">
+          No Website Menus Yet
+        </h6>
 
-            <!-- Main Menu -->
+        <p class="text-muted small mb-0">
+          Create your first menu item using the form above.
+        </p>
+
+      </div>
+
+
+      <!-- Menu Table -->
+      <div class="table-responsive" *ngIf="!loading && menus.length > 0">
+
+        <table class="table website-menu-table align-middle mb-0">
+
+          <thead>
             <tr>
-              <td>{{ menu.menuOrder }}</td>
-
-              <td>
-                <strong>{{ menu.menuTitle }}</strong>
-              </td>
-
-              <td>{{ menu.pageTitle || '-' }}</td>
-
-              <td>
-                <span *ngIf="menu.schoolPageId === null"
-                      class="badge bg-info">
-                  Dropdown Parent
-                </span>
-
-                <span *ngIf="menu.schoolPageId !== null"
-                      class="badge bg-secondary">
-                  Page Menu
-                </span>
-              </td>
-
-              <td>
-                <span class="badge"
-                      [ngClass]="menu.isVisible ? 'bg-success' : 'bg-danger'">
-                  {{ menu.isVisible ? 'Visible' : 'Hidden' }}
-                </span>
-              </td>
-
-              <td>
-                <button type="button"
-                        class="btn btn-sm btn-primary me-2"
-                        (click)="editMenu(menu)">
-                  <i class="fa-solid fa-pen"></i> Edit
-                </button>
-
-                <button type="button"
-                        class="btn btn-sm btn-danger"
-                        (click)="deleteMenu(menu.schoolWebsiteMenuId)">
-                  <i class="fa-solid fa-trash"></i> Delete
-                </button>
-              </td>
+              <th class="ps-4">Order</th>
+              <th>Menu Title</th>
+              <th>School Page</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th class="text-end pe-4">Actions</th>
             </tr>
+          </thead>
 
-            <!-- Child Menus -->
-            <tr *ngFor="let child of getChildMenus(menu.schoolWebsiteMenuId)">
+          <tbody>
 
-              <td>{{ child.menuOrder }}</td>
+            <ng-container *ngFor="let menu of mainMenus">
 
-              <td class="ps-5">
-                <i class="fa-solid fa-turn-up fa-rotate-90 me-2 text-muted"></i>
-                {{ child.menuTitle }}
-              </td>
+              <!-- Main Menu -->
+              <tr>
 
-              <td>{{ child.pageTitle || '-' }}</td>
+                <td class="ps-4">
+                  <span class="order-number">
+                    {{ menu.menuOrder }}
+                  </span>
+                </td>
 
-              <td>
-                <span class="badge bg-secondary">Child Menu</span>
-              </td>
+                <td>
+                  <div class="menu-title-cell">
+                    <i class="fa-solid fa-bars-staggered text-primary me-2"></i>
+                    <strong>{{ menu.menuTitle }}</strong>
+                  </div>
+                </td>
 
-              <td>
-                <span class="badge"
-                      [ngClass]="child.isVisible ? 'bg-success' : 'bg-danger'">
-                  {{ child.isVisible ? 'Visible' : 'Hidden' }}
-                </span>
-              </td>
+                <td>
+                  <span class="page-name">
+                    {{ menu.pageTitle || '-' }}
+                  </span>
+                </td>
 
-              <td>
-                <button type="button"
-                        class="btn btn-sm btn-primary me-2"
-                        (click)="editMenu(child)">
-                  <i class="fa-solid fa-pen"></i> Edit
-                </button>
+                <td>
+                  <span *ngIf="menu.schoolPageId === null" class="menu-type-badge dropdown-type">
 
-                <button type="button"
-                        class="btn btn-sm btn-danger"
-                        (click)="deleteMenu(child.schoolWebsiteMenuId)">
-                  <i class="fa-solid fa-trash"></i> Delete
-                </button>
-              </td>
+                    <i class="fa-solid fa-folder-open me-1"></i>
+                    Dropdown Parent
 
-            </tr>
+                  </span>
 
-          </ng-container>
+                  <span *ngIf="menu.schoolPageId !== null" class="menu-type-badge page-type">
 
-        </tbody>
-      </table>
+                    <i class="fa-solid fa-file-lines me-1"></i>
+                    Page Menu
+
+                  </span>
+                </td>
+
+                <td>
+                  <span class="menu-status-badge" [ngClass]="menu.isVisible
+                      ? 'visible-status'
+                      : 'hidden-status'">
+
+                    <span class="status-dot"></span>
+                    {{ menu.isVisible ? 'Visible' : 'Hidden' }}
+
+                  </span>
+                </td>
+
+                <td class="text-end pe-4">
+
+                  <div class="d-inline-flex gap-2">
+
+                    <button type="button" class="btn btn-sm action-edit-btn" (click)="editMenu(menu)" title="Edit menu">
+
+                      <i class="fa-solid fa-pen"></i>
+
+                    </button>
+
+                    <button type="button" class="btn btn-sm action-delete-btn"
+                      (click)="deleteMenu(menu.schoolWebsiteMenuId)" title="Delete menu">
+
+                      <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+
+              <!-- Child Menus -->
+              <tr class="child-menu-row" *ngFor="let child of getChildMenus(menu.schoolWebsiteMenuId)">
+
+                <td class="ps-4">
+                  <span class="order-number">
+                    {{ child.menuOrder }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="child-menu-title">
+
+                    <i class="fa-solid fa-turn-up fa-rotate-90 me-2"></i>
+
+                    <span>{{ child.menuTitle }}</span>
+
+                  </div>
+                </td>
+
+                <td>
+                  <span class="page-name">
+                    {{ child.pageTitle || '-' }}
+                  </span>
+                </td>
+
+                <td>
+                  <span class="menu-type-badge child-type">
+                    <i class="fa-solid fa-code-branch me-1"></i>
+                    Child Menu
+                  </span>
+                </td>
+
+                <td>
+                  <span class="menu-status-badge" [ngClass]="child.isVisible
+                      ? 'visible-status'
+                      : 'hidden-status'">
+
+                    <span class="status-dot"></span>
+                    {{ child.isVisible ? 'Visible' : 'Hidden' }}
+
+                  </span>
+                </td>
+
+                <td class="text-end pe-4">
+
+                  <div class="d-inline-flex gap-2">
+
+                    <button type="button" class="btn btn-sm action-edit-btn" (click)="editMenu(child)"
+                      title="Edit menu">
+
+                      <i class="fa-solid fa-pen"></i>
+
+                    </button>
+
+                    <button type="button" class="btn btn-sm action-delete-btn"
+                      (click)="deleteMenu(child.schoolWebsiteMenuId)" title="Delete menu">
+
+                      <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            </ng-container>
+
+          </tbody>
+
+        </table>
+
+      </div>
 
     </div>
+
   </div>
-</div>
+
 </div>

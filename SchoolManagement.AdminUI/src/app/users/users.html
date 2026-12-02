@@ -1,122 +1,161 @@
-<div class="users-page">
-  <div class="page-header">
+<div class="container-fluid users-container">
+
+  <!-- Page Header -->
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-      <h1>Users Management</h1>
-      <p>View and manage user accounts across all schools.</p>
+      <div class="page-title-icon mb-2">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <h2>Users Management</h2>
+      <p class="text-secondary mb-0">View and manage user accounts across all schools.</p>
     </div>
 
-    <button
-      type="button"
-      class="refresh-button"
-      [disabled]="loading"
-      (click)="loadUsers()"
-    >
-      Refresh
+    <button type="button" class="btn btn-primary refresh-btn" [disabled]="loading" (click)="loadUsers()">
+      <i class="fa-solid fa-rotate me-2"></i>
+      {{ loading ? 'Refreshing...' : 'Refresh' }}
     </button>
   </div>
 
-  <div class="users-card">
-    <div class="card-header">
-      <div>
-        <h2>All Users</h2>
-        <p>{{ filteredUsers.length }} users found</p>
+  <!-- Users Listing Card -->
+  <div class="card users-card border-0">
+
+    <!-- Card Header -->
+    <div class="card-header bg-white border-0 p-3 p-md-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="section-heading">
+          <div class="section-icon">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <div>
+            <h5 class="mb-1">All Users</h5>
+            <small class="text-secondary">Manage user accounts and access status</small>
+          </div>
+        </div>
+
+        <span class="users-count">
+          <i class="fa-solid fa-users me-2"></i>
+          {{ filteredUsers.length }} users found
+        </span>
       </div>
     </div>
 
-    <div class="filters">
-      <input
-        type="text"
-        placeholder="Search name, email, phone or address..."
-        [(ngModel)]="searchText"
-        (ngModelChange)="filterUsers()"
-      />
+    <div class="card-body p-3 p-md-4">
 
-      <select
-        [(ngModel)]="selectedStatus"
-        (ngModelChange)="filterUsers()"
-      >
-        <option value="">All statuses</option>
-        <option value="true">Active</option>
-        <option value="false">Inactive</option>
-      </select>
+      <!-- Filters -->
+      <div class="filters row g-3 align-items-end mb-4">
 
-      <button
-        type="button"
-        class="clear-button"
-        (click)="clearFilters()"
-      >
-        Clear
-      </button>
-    </div>
+        <div class="col-lg-6 col-md-5">
+          <label class="form-label">Search Users</label>
+          <div class="input-group search-input">
+            <span class="input-group-text">
+              <i class="fa-solid fa-search"></i>
+            </span>
+            <input type="text" class="form-control" placeholder="Search name, email, phone or address..."
+              [(ngModel)]="searchText" (ngModelChange)="filterUsers()">
+          </div>
+        </div>
 
-    <p *ngIf="successMessage" class="success" role="status">
-      {{ successMessage }}
-    </p>
+        <div class="col-lg-3 col-md-4">
+          <label class="form-label">Account Status</label>
+          <select class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="filterUsers()">
+            <option value="">All statuses</option>
+            <option value="true">Active</option>
+            <option value="false">Inactive</option>
+          </select>
+        </div>
 
-    <p *ngIf="errorMessage" class="error" role="alert">
-      {{ errorMessage }}
-    </p>
+        <div class="col-lg-3 col-md-3">
+          <button type="button" class="btn btn-outline-secondary clear-btn w-100" (click)="clearFilters()">
+            <i class="fa-solid fa-filter-circle-xmark me-2"></i>
+            Clear Filters
+          </button>
+        </div>
 
-    <div *ngIf="loading" class="loading">
-      Loading users...
-    </div>
+      </div>
 
-    <div
-      *ngIf="!loading && !errorMessage && filteredUsers.length === 0"
-      class="empty-state"
-    >
-      No users found.
-    </div>
+      <!-- Success Message -->
+      <div *ngIf="successMessage" class="alert alert-success" role="status">
+        <i class="fa-solid fa-circle-check me-2"></i>
+        {{ successMessage }}
+      </div>
 
-    <div
-      *ngIf="!loading && !errorMessage && filteredUsers.length > 0"
-      class="table-wrapper"
-    >
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Full Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Address</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+        <i class="fa-solid fa-circle-exclamation me-2"></i>
+        {{ errorMessage }}
+      </div>
 
-        <tbody>
-          <tr *ngFor="let user of filteredUsers">
-            <td>{{ user.userId }}</td>
-            <td>{{ user.fullName }}</td>
-            <td>{{ user.email }}</td>
-            <td>{{ user.phoneNumber || '—' }}</td>
-            <td>{{ user.address || '—' }}</td>
+      <!-- Loading -->
+      <div *ngIf="loading" class="loading-container">
+        <div class="spinner-border text-primary"></div>
+        <p class="text-secondary mt-3 mb-0">Loading users...</p>
+      </div>
 
-            <td>
-              <span
-                class="status"
-                [class.active]="user.isActive"
-                [class.inactive]="!user.isActive"
-              >
-                {{ user.isActive ? 'Active' : 'Inactive' }}
-              </span>
-            </td>
+      <!-- Empty State -->
+      <div *ngIf="!loading && !errorMessage && filteredUsers.length === 0" class="empty-state text-center py-5">
 
-            <td>
-              <button
-                type="button"
-                class="action-button"
-                [class.deactivate-button]="user.isActive"
-                [class.activate-button]="!user.isActive"
-                (click)="toggleUserStatus(user)"
-              >
-                {{ user.isActive ? 'Deactivate' : 'Activate' }}
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+        <div class="empty-state-icon">
+          <i class="fa-solid fa-users"></i>
+        </div>
+
+        <h5 class="mt-3">No users found</h5>
+        <p class="text-secondary mb-0">Try adjusting your search or status filters.</p>
+      </div>
+
+      <!-- Users Table -->
+      <div *ngIf="!loading && !errorMessage && filteredUsers.length > 0" class="table-responsive users-table-wrapper">
+
+        <table class="table table-hover align-middle mb-0 users-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Status</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let user of filteredUsers">
+              <td class="text-muted fw-semibold">{{ user.userId }}</td>
+
+              <td>
+                <div class="user-name">
+                  <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                  </div>
+                  <span>{{ user.fullName }}</span>
+                </div>
+              </td>
+
+              <td>{{ user.email }}</td>
+              <td>{{ user.phoneNumber || '—' }}</td>
+              <td class="address-cell">{{ user.address || '—' }}</td>
+
+              <td>
+                <span class="status-badge" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+                  <i class="fa-solid fa-circle"></i>
+                  {{ user.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+
+              <td class="text-center">
+                <button type="button" class="btn btn-sm action-button" [class.btn-outline-danger]="user.isActive"
+                  [class.btn-outline-success]="!user.isActive" (click)="toggleUserStatus(user)">
+                  <i class="fa-solid me-1" [class.fa-user-slash]="user.isActive" [class.fa-user-check]="!user.isActive">
+                  </i>
+                  {{ user.isActive ? 'Deactivate' : 'Activate' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
     </div>
   </div>
 </div>

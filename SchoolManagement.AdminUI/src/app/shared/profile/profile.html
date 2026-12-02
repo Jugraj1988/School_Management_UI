@@ -1,82 +1,97 @@
-<div class="container-fluid py-4">
+<div class="container-fluid profile-page py-4">
 
   <!-- Page Header -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
+      <div class="page-title-icon mb-2">
+        <i class="fas fa-user-circle"></i>
+      </div>
       <h3 class="fw-bold mb-1">My Profile</h3>
       <p class="text-muted mb-0">View your personal and professional information.</p>
     </div>
 
-    <button class="btn btn-outline-primary"
-            (click)="loadProfile()"
-            [disabled]="loading">
-      <i class="fas fa-sync-alt me-2"></i>
+    <button class="btn btn-refresh" (click)="loadProfile()" [disabled]="loading">
+      <i class="fas fa-sync-alt me-2" [class.fa-spin]="loading"></i>
       Refresh
     </button>
   </div>
 
   <!-- Loading -->
-  <div *ngIf="loading" class="text-center py-5">
+  <div *ngIf="loading" class="profile-card loading-card text-center py-5">
     <div class="spinner-border text-primary" role="status"></div>
-    <p class="text-muted mt-2">Loading profile...</p>
+    <p class="text-muted mt-3 mb-0">Loading profile...</p>
   </div>
 
   <!-- Error -->
-  <div *ngIf="!loading && errorMessage"
-       class="alert alert-danger">
+  <div *ngIf="!loading && errorMessage" class="alert alert-danger profile-alert">
+    <i class="fas fa-exclamation-circle me-2"></i>
     {{ errorMessage }}
   </div>
 
   <!-- Profile Content -->
   <div *ngIf="!loading && profile">
 
-    <!-- Common User Information -->
-    <div class="card shadow-sm border-0 mb-4">
+    <!-- Personal Information -->
+    <div class="profile-card mb-4">
 
-      <div class="card-header bg-primary text-white py-3">
-        <h5 class="mb-0">
-          <i class="fas fa-user-circle me-2"></i>
-          Personal Information
-        </h5>
+      <div class="section-header personal-header">
+        <div class="section-icon">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div>
+          <h5 class="mb-1">Personal Information</h5>
+          <p class="mb-0">Your basic account details</p>
+        </div>
       </div>
 
-      <div class="card-body">
-
+      <div class="card-body p-4">
         <div class="row g-4">
 
           <div class="col-md-6">
-            <label class="text-muted small">User ID</label>
-            <p class="fw-semibold">{{ profile.userId }}</p>
+            <div class="profile-field">
+              <label>User ID</label>
+              <p>{{ profile.userId }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Full Name</label>
-            <p class="fw-semibold">{{ profile.fullName }}</p>
+            <div class="profile-field">
+              <label>Full Name</label>
+              <p>{{ profile.fullName }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Email</label>
-            <p class="fw-semibold">{{ profile.email }}</p>
+            <div class="profile-field">
+              <label>Email</label>
+              <p><i class="fas fa-envelope field-icon"></i>{{ profile.email }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Phone Number</label>
-            <p class="fw-semibold">{{ profile.phoneNumber || 'Not provided' }}</p>
+            <div class="profile-field">
+              <label>Phone Number</label>
+              <p><i class="fas fa-phone field-icon"></i>{{ profile.phoneNumber || 'Not provided' }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Address</label>
-            <p class="fw-semibold">{{ profile.address || 'Not provided' }}</p>
+            <div class="profile-field">
+              <label>Address</label>
+              <p><i class="fas fa-map-marker-alt field-icon"></i>{{ profile.address || 'Not provided' }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Account Status</label>
-            <p>
-              <span class="badge"
-                    [ngClass]="profile.isActive ? 'bg-success' : 'bg-danger'">
-                {{ profile.isActive ? 'Active' : 'Inactive' }}
-              </span>
-            </p>
+            <div class="profile-field">
+              <label>Account Status</label>
+              <p>
+                <span class="badge status-badge" [ngClass]="profile.isActive ? 'bg-success' : 'bg-danger'">
+                  <i class="fas me-1" [ngClass]="profile.isActive ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                  {{ profile.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </p>
+            </div>
           </div>
 
         </div>
@@ -84,30 +99,33 @@
     </div>
 
     <!-- Teacher Information -->
-    <div *ngIf="profile.teacherInfo"
-         class="card shadow-sm border-0 mb-4">
+    <div *ngIf="profile.teacherInfo" class="profile-card mb-4">
 
-      <div class="card-header bg-success text-white py-3">
-        <h5 class="mb-0">
-          <i class="fas fa-chalkboard-teacher me-2"></i>
-          Teacher Information
-        </h5>
+      <div class="section-header teacher-header">
+        <div class="section-icon">
+          <i class="fas fa-chalkboard-teacher"></i>
+        </div>
+        <div>
+          <h5 class="mb-1">Teacher Information</h5>
+          <p class="mb-0">Your professional details</p>
+        </div>
       </div>
 
-      <div class="card-body">
-
+      <div class="card-body p-4">
         <div class="row g-4">
 
           <div class="col-md-6">
-            <label class="text-muted small">Teacher ID</label>
-            <p class="fw-semibold">{{ profile.teacherInfo.teacherId }}</p>
+            <div class="profile-field">
+              <label>Teacher ID</label>
+              <p>{{ profile.teacherInfo.teacherId }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Qualification</label>
-            <p class="fw-semibold">
-              {{ profile.teacherInfo.qualification || 'Not provided' }}
-            </p>
+            <div class="profile-field">
+              <label>Qualification</label>
+              <p>{{ profile.teacherInfo.qualification || 'Not provided' }}</p>
+            </div>
           </div>
 
         </div>
@@ -115,60 +133,65 @@
     </div>
 
     <!-- Student Information -->
-    <div *ngIf="profile.studentInfo"
-         class="card shadow-sm border-0 mb-4">
+    <div *ngIf="profile.studentInfo" class="profile-card mb-4">
 
-      <div class="card-header bg-info text-white py-3">
-        <h5 class="mb-0">
-          <i class="fas fa-user-graduate me-2"></i>
-          Student Information
-        </h5>
+      <div class="section-header student-header">
+        <div class="section-icon">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <div>
+          <h5 class="mb-1">Student Information</h5>
+          <p class="mb-0">Your admission and academic details</p>
+        </div>
       </div>
 
-      <div class="card-body">
-
+      <div class="card-body p-4">
         <div class="row g-4">
 
           <div class="col-md-6">
-            <label class="text-muted small">Student ID</label>
-            <p class="fw-semibold">{{ profile.studentInfo.studentId }}</p>
+            <div class="profile-field">
+              <label>Student ID</label>
+              <p>{{ profile.studentInfo.studentId }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Admission Number</label>
-            <p class="fw-semibold">
-              {{ profile.studentInfo.admissionNo || 'Not provided' }}
-            </p>
+            <div class="profile-field">
+              <label>Admission Number</label>
+              <p>{{ profile.studentInfo.admissionNo || 'Not provided' }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Date of Birth</label>
-            <p class="fw-semibold">
-              {{ profile.studentInfo.dateOfBirth
-                  ? (profile.studentInfo.dateOfBirth | date:'dd MMM yyyy')
-                  : 'Not provided' }}
-            </p>
+            <div class="profile-field">
+              <label>Date of Birth</label>
+              <p>
+                {{ profile.studentInfo.dateOfBirth
+                ? (profile.studentInfo.dateOfBirth | date:'dd MMM yyyy')
+                : 'Not provided' }}
+              </p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Gender</label>
-            <p class="fw-semibold">
-              {{ profile.studentInfo.gender || 'Not provided' }}
-            </p>
+            <div class="profile-field">
+              <label>Gender</label>
+              <p>{{ profile.studentInfo.gender || 'Not provided' }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Academic Year</label>
-            <p class="fw-semibold">
-              {{ profile.studentInfo.name || 'Not assigned' }}
-            </p>
+            <div class="profile-field">
+              <label>Academic Year</label>
+              <p><i class="fas fa-calendar-alt field-icon"></i>{{ profile.studentInfo.name || 'Not assigned' }}</p>
+            </div>
           </div>
 
           <div class="col-md-6">
-            <label class="text-muted small">Grade</label>
-            <p class="fw-semibold">
-              {{ profile.studentInfo.grade || 'Not assigned' }}
-            </p>
+            <div class="profile-field">
+              <label>Grade</label>
+              <p><i class="fas fa-graduation-cap field-icon"></i>{{ profile.studentInfo.grade || 'Not assigned' }}</p>
+            </div>
           </div>
 
         </div>

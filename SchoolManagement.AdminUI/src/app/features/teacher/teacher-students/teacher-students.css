@@ -1,0 +1,335 @@
+/* Main Page */
+.my-students-page {
+    min-height: 100%;
+    background: #f8f9fc;
+    font-family: Arial, sans-serif;
+    color: #252642;
+}
+
+/* Header */
+.students-header {
+    padding: 22px 24px;
+    border: 1px solid #edf0f6;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(214, 51, 132, 0.09), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(13, 110, 253, 0.09), transparent 35%),
+        #fff;
+}
+
+.students-header h2 {
+    color: #252642;
+    font-size: 1.5rem;
+}
+
+.students-header p {
+    font-size: 0.88rem;
+}
+
+.students-header-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #6610f2, #d63384);
+    font-size: 1.4rem;
+    box-shadow: 0 5px 14px rgba(102, 16, 242, 0.2);
+}
+
+/* Refresh Button */
+.refresh-btn {
+    padding: 10px 18px;
+    border: 1px solid #6610f2;
+    border-radius: 9px;
+    color: #6610f2;
+    background: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.refresh-btn:hover:not(:disabled) {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(100deg, #0d6efd, #6610f2, #d63384);
+    box-shadow: 0 4px 12px rgba(102, 16, 242, 0.2);
+}
+
+.refresh-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Summary Card */
+.student-summary-card {
+    border: 1px solid #edf0f6;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(30, 35, 70, 0.04);
+    transition: all 0.25s ease;
+}
+
+.student-summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(30, 35, 70, 0.09);
+}
+
+.student-summary-card .card-body {
+    padding: 22px;
+}
+
+.summary-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: #0d6efd;
+    background: #eaf2ff;
+    font-size: 1.45rem;
+}
+
+.summary-value {
+    color: #252642;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.summary-label {
+    display: block;
+    margin-top: 4px;
+    color: #85879a;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* Students List Card */
+.students-list-card {
+    border: 1px solid #edf0f6;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(30, 35, 70, 0.04);
+    overflow: hidden;
+}
+
+.students-list-card .card-header {
+    padding: 19px 22px;
+    border-bottom: 1px solid #f0f1f6;
+    background: #fff;
+}
+
+.students-list-card .card-body {
+    padding: 22px;
+}
+
+.students-list-card h5 {
+    color: #252642;
+    font-size: 1rem;
+}
+
+.list-header-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #6610f2, #d63384);
+    font-size: 1.1rem;
+}
+
+.student-count {
+    padding: 7px 13px;
+    border-radius: 20px;
+    color: #6610f2;
+    background: #f0eaff;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* Search */
+.search-label {
+    color: #45465e;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.student-search {
+    height: 44px;
+}
+
+.student-search .input-group-text {
+    padding-left: 14px;
+    padding-right: 10px;
+    border: 1px solid #e5e7ef;
+    border-right: none;
+    border-radius: 9px 0 0 9px;
+    color: #85879a;
+    background: #fff;
+}
+
+.student-search .form-control {
+    border: 1px solid #e5e7ef;
+    border-left: none;
+    border-radius: 0 9px 9px 0;
+    color: #252642;
+    font-size: 0.85rem;
+    box-shadow: none;
+}
+
+.student-search .form-control:focus {
+    border-color: #b9a3f5;
+}
+
+.student-search:focus-within .input-group-text {
+    border-color: #b9a3f5;
+}
+
+/* Table */
+.students-table {
+    white-space: nowrap;
+}
+
+.students-table thead th {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e9eaf2;
+    color: #777b91;
+    background: #f8f9fc;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.students-table tbody td {
+    padding: 15px;
+    border-bottom: 1px solid #f0f1f6;
+    color: #55576c;
+    font-size: 0.84rem;
+}
+
+.students-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.students-table tbody tr:hover {
+    background: #faf9ff;
+}
+
+.student-number {
+    display: inline-flex;
+    width: 29px;
+    height: 29px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: #6610f2;
+    background: #f0eaff;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.student-avatar {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #0d6efd;
+    background: #eaf2ff;
+    font-size: 0.85rem;
+}
+
+.student-name {
+    color: #30314f;
+    font-weight: 600;
+}
+
+.student-contact {
+    color: #777b91;
+    font-size: 0.82rem;
+}
+
+.student-contact i {
+    color: #a0a2b2;
+}
+
+/* Loading */
+.spinner-border {
+    width: 2rem;
+    height: 2rem;
+}
+
+/* Error Alert */
+.my-students-page .alert-danger {
+    border: none;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+/* Empty State */
+.empty-state-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    color: #6610f2;
+    background: #f0eaff;
+    font-size: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .students-header {
+        padding: 17px;
+    }
+
+    .students-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .students-header-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.15rem;
+    }
+
+    .refresh-btn {
+        width: 100%;
+    }
+
+    .student-summary-card .card-body {
+        padding: 18px;
+    }
+
+    .summary-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+    }
+
+    .summary-value {
+        font-size: 1.5rem;
+    }
+
+    .students-list-card .card-header,
+    .students-list-card .card-body {
+        padding: 16px;
+    }
+
+    .students-table thead th,
+    .students-table tbody td {
+        padding: 12px 10px;
+    }
+}

@@ -1,14 +1,33 @@
-
 .attendance-history-container {
-  padding: 25px;
-  animation: fadeIn 0.5s ease-in-out;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: #343a40;
 }
 
-/* Header */
+/* Page Header */
+.page-header {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.page-title-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0d6efd, #6610f2, #d63384);
+  color: #fff;
+  font-size: 21px;
+  box-shadow: 0 5px 14px rgba(102, 16, 242, 0.2);
+}
+
 .page-header h2 {
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 700;
-  color: #253047;
+  color: #252b36;
+  margin-bottom: 6px;
 }
 
 .page-header p {
@@ -16,254 +35,489 @@
 }
 
 .refresh-btn {
-  border-radius: 8px;
-  transition: all 0.3s ease;
-}
-
-.refresh-btn:hover {
-  transform: translateY(-3px);
-}
-
-/* Cards */
-.card {
-  border: none;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.card:hover {
-  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.08);
-}
-
-.card-header {
-  background: #fff;
-  padding: 17px 20px;
-  border-bottom: 1px solid #edf0f5;
-}
-
-.card-header h5 {
-  font-size: 16px;
-  font-weight: 650;
-  color: #253047;
-}
-
-.card-body {
-  padding: 20px;
-}
-
-/* Filters */
-.filter-card .form-label {
-  font-size: 13px;
+  border-radius: 10px;
+  padding: 10px 18px;
   font-weight: 600;
-  color: #4b5563;
+  border-width: 1.5px;
+  transition: all 0.2s ease;
 }
 
-.form-control,
-.form-select {
-  min-height: 42px;
-  border-radius: 8px;
-  border: 1px solid #dce2eb;
-  font-size: 14px;
-}
-
-.form-control:focus,
-.form-select:focus {
-  border-color: #647cf3;
-  box-shadow: 0 0 0 3px rgba(100, 124, 243, 0.12);
-}
-
-/* Summary cards */
-.summary-card {
-  border-radius: 12px;
+.refresh-btn:hover:not(:disabled) {
   color: #fff;
-  min-height: 115px;
-  animation: slideUp 0.5s ease both;
-}
-
-.summary-card .card-body {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.summary-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-}
-
-.summary-card h3 {
-  font-size: 25px;
-  font-weight: 700;
-  margin: 0;
-}
-
-.summary-card p {
-  font-size: 12px;
-  margin: 4px 0 0;
-  opacity: 0.9;
-}
-
-.total-card {
-  background: linear-gradient(135deg, #4776e6, #3154bd);
-}
-
-.present-card {
-  background: linear-gradient(135deg, #20a779, #13865e);
-}
-
-.absent-card {
-  background: linear-gradient(135deg, #ed626e, #d83c50);
-}
-
-.percentage-card {
-  background: linear-gradient(135deg, #8865df, #6845c0);
-}
-
-/* Tables */
-.table {
-  font-size: 13px;
-}
-
-.table thead th {
-  background: #f7f8fc;
-  color: #596579;
-  font-weight: 650;
-  padding: 15px;
-  white-space: nowrap;
-  border-bottom: 1px solid #e9edf3;
-}
-
-.table tbody td {
-  padding: 14px 15px;
-  color: #465166;
-}
-
-.table tbody tr {
-  transition: background-color 0.2s ease;
-}
-
-.table tbody tr:hover {
-  background: #f8faff;
-}
-
-/* Progress */
-.percentage-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 120px;
-}
-
-.percentage-wrapper .progress {
-  height: 7px;
-  flex: 1;
-  border-radius: 10px;
-  background: #edf0f5;
-}
-
-.progress-bar {
-  border-radius: 10px;
-  transition: width 0.5s ease;
-}
-
-.percentage-wrapper span {
-  font-size: 12px;
-  font-weight: 600;
-  min-width: 45px;
-}
-
-/* Badges */
-.badge {
-  padding: 7px 10px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 11px;
-}
-
-/* Buttons */
-.btn {
-  border-radius: 7px;
-  transition: all 0.25s ease;
-}
-
-.btn:hover:not(:disabled) {
+  background: #0d6efd;
   transform: translateY(-2px);
-}
-
-/* Student history */
-.student-history-card {
-  border: 1px solid #dce5ff;
-  animation: slideUp 0.4s ease;
-}
-
-.student-history-card .card-header {
-  background: #f5f7ff;
+  box-shadow: 0 5px 12px rgba(13, 110, 253, 0.2);
 }
 
 /* Alerts */
 .alert {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Cards */
+.attendance-history-container .card {
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(33, 37, 41, 0.045);
+  overflow: hidden;
+}
+
+.attendance-history-container .card-header {
+  background: #fff;
+  border-bottom: 1px solid #edf0f5;
+  padding: 18px 22px;
+}
+
+/* Section Headings */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.section-heading h5 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #252b36;
+}
+
+.section-heading small {
+  display: block;
+  margin-top: 4px;
+  color: #8a94a6;
+  font-size: 12px;
+}
+
+.section-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  font-size: 17px;
+}
+
+.report-icon {
+  background: linear-gradient(135deg, #6610f2, #9b59d0);
+}
+
+.history-icon {
+  background: linear-gradient(135deg, #0d6efd, #20a4d8);
+}
+
+.student-history-icon {
+  background: linear-gradient(135deg, #d63384, #6610f2);
+}
+
+/* Filters */
+.filter-card {
+  background: linear-gradient(135deg, #fff 0%, #faf9ff 100%);
+}
+
+.filter-card .card-body {
+  padding: 22px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+.form-label i {
+  color: #6610f2;
+}
+
+.form-control,
+.form-select {
+  min-height: 43px;
+  border: 1px solid #dfe3eb;
   border-radius: 9px;
-  animation: fadeIn 0.3s ease;
+  font-size: 14px;
+  color: #343a40;
+  box-shadow: none;
+  transition: all 0.2s ease;
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.form-control:focus,
+.form-select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(102, 16, 242, 0.1);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.apply-filter-btn {
+  min-height: 43px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.apply-filter-btn:hover {
+  background: linear-gradient(135deg, #0958ca, #520dc2);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(102, 16, 242, 0.2);
+}
+
+/* Summary Cards */
+.summary-card {
+  position: relative;
+  border: none !important;
+  transition: all 0.25s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(33, 37, 41, 0.09) !important;
+}
+
+.summary-card .card-body {
+  min-height: 125px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+}
+
+.summary-icon {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  font-size: 23px;
+}
+
+.summary-content h3 {
+  margin: 0 0 5px;
+  font-size: 27px;
+  font-weight: 700;
+  color: #252b36;
+}
+
+.summary-content p {
+  margin: 0;
+  color: #7b8494;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.total-card {
+  background: linear-gradient(135deg, #f0f5ff, #fff) !important;
+}
+
+.total-card .summary-icon {
+  background: #dce9ff;
+  color: #0d6efd;
+}
+
+.present-card {
+  background: linear-gradient(135deg, #edfff5, #fff) !important;
+}
+
+.present-card .summary-icon {
+  background: #d6f7e5;
+  color: #198754;
+}
+
+.absent-card {
+  background: linear-gradient(135deg, #fff1f1, #fff) !important;
+}
+
+.absent-card .summary-icon {
+  background: #ffe0e0;
+  color: #dc3545;
+}
+
+.percentage-card {
+  background: linear-gradient(135deg, #f7efff, #fff) !important;
+}
+
+.percentage-card .summary-icon {
+  background: #eadcff;
+  color: #6610f2;
+}
+
+/* Loading */
+.loading-container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.loading-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+  color: #6610f2;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f8f5ff;
+  border-radius: 10px;
+}
+
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Table */
+.table-responsive {
+  width: 100%;
+}
+
+.attendance-history-container .table {
+  min-width: 650px;
+  font-size: 13px;
+}
+
+.attendance-history-container .table thead th {
+  padding: 15px 16px;
+  background: #f7f8fc;
+  color: #596273;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  border-bottom: 1px solid #e9edf4;
+  white-space: nowrap;
+}
+
+.attendance-history-container .table tbody td {
+  padding: 14px 16px;
+  color: #525c6c;
+  border-color: #edf0f5;
+  vertical-align: middle;
+}
+
+.attendance-history-container .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.attendance-history-container .table-hover tbody tr:hover {
+  background: #faf9ff;
+}
+
+.student-name {
+  color: #343a40 !important;
+}
+
+.student-name i {
+  color: #8b5cf6;
+}
+
+.date-value {
+  white-space: nowrap;
+  color: #596273;
+}
+
+/* Badges */
+.student-count-badge {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #0d6efd, #6610f2) !important;
+}
+
+.status-badge {
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Percentage */
+.percentage-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 145px;
+}
+
+.percentage-wrapper .progress {
+  flex: 1;
+  height: 8px;
+  min-width: 65px;
+  background: #edf0f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.percentage-wrapper .progress-bar {
+  border-radius: 20px;
+}
+
+.percentage-value {
+  min-width: 48px;
+  color: #495057;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Buttons */
+.view-history-btn {
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.view-history-btn:hover {
+  color: #fff;
+  background: #6610f2;
+  border-color: #6610f2;
+  transform: translateY(-1px);
+}
+
+.close-history-btn {
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 600;
+}
+
+/* Student History */
+.student-history-card {
+  border-top: 3px solid #d63384 !important;
+}
+
+.student-history-card .card-body {
+  padding: 22px;
+}
+
+.student-history-card .table {
+  min-width: 400px;
+}
+
+.student-history-card .table-bordered {
+  border-color: #edf0f5;
+}
+
+.student-history-card .table thead th {
+  background: #faf7ff;
+}
+
+/* Empty States */
+.empty-icon {
+  display: block;
+  color: #b5a6d8;
+  font-size: 27px;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .attendance-history-container {
-    padding: 12px;
+    padding: 16px;
   }
 
   .page-header {
     align-items: flex-start !important;
+  }
+
+  .page-header h2 {
+    font-size: 21px;
+  }
+
+  .refresh-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .filter-card .card-body {
+    padding: 16px;
+  }
+
+  .summary-card .card-body {
+    min-height: 105px;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .summary-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    font-size: 19px;
+  }
+
+  .summary-content h3 {
+    font-size: 23px;
+  }
+
+  .summary-content p {
+    font-size: 12px;
+  }
+
+  .attendance-history-container .card-header {
+    padding: 15px;
+  }
+
+  .section-heading {
+    gap: 10px;
+  }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 15px;
+  }
+
+  .section-heading h5 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .attendance-history-container {
+    padding: 12px;
+  }
+
+  .page-header {
     gap: 12px;
   }
 
   .page-header h2 {
-    font-size: 20px;
+    font-size: 19px;
   }
 
-  .summary-card {
+  .page-header p {
+    font-size: 12px;
+  }
+
+  .refresh-btn {
+    width: 100%;
+  }
+
+  .summary-card .card-body {
     min-height: 95px;
   }
 
-  .summary-card h3 {
-    font-size: 21px;
+  .student-count-badge {
+    font-size: 10px;
+    padding: 6px 8px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .close-history-btn {
+    font-size: 11px;
+    padding: 6px 9px;
   }
 }

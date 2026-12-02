@@ -1,162 +1,121 @@
+<div class="student-dashboard-page">
 
-<div class="container-fluid py-4">
+  <div class="container-fluid py-4">
 
-  <!-- Page Header -->
-  <div class="mb-4">
-    <h3 class="fw-bold mb-1">Student Dashboard</h3>
-    <p class="text-muted mb-0">
-      Welcome to your student dashboard. Here's your academic overview.
-    </p>
-  </div>
-
-  <!-- ===================================== -->
-  <!-- MY CLASSES / ENROLLMENT SECTION       -->
-  <!-- ===================================== -->
-
-  <div class="mb-5">
-
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h4 class="fw-bold mb-0">My Classes</h4>
-
-      <button
-        type="button"
-        class="btn btn-outline-primary btn-sm"
-        (click)="loadMyEnrollments()"
-        [disabled]="loading">
-
-        <i class="fas fa-sync-alt me-2"></i>
-        Refresh
-      </button>
-    </div>
-
-    <!-- Enrollment Loading -->
-    <div *ngIf="loading" class="text-center py-4">
-      <div class="spinner-border text-primary"></div>
-      <p class="text-muted mt-2 mb-0">
-        Loading your enrollments...
-      </p>
-    </div>
-
-    <!-- Enrollment Error -->
-    <div *ngIf="errorMessage" class="alert alert-danger">
-      {{ errorMessage }}
-    </div>
-
-    <!-- No Enrollments -->
-    <div
-      *ngIf="!loading && !errorMessage && enrollments.length === 0"
-      class="alert alert-info">
-
-      No enrollments found.
-    </div>
-
-    <!-- Enrollment Cards -->
-    <div
-      *ngIf="!loading && !errorMessage && enrollments.length > 0"
-      class="row g-3">
-
-      <div
-        class="col-md-6 col-lg-4"
-        *ngFor="let enrollment of enrollments">
-
-        <div class="card shadow-sm border-0 h-100">
-
-          <div class="card-body">
-
-            <h4 class="fw-bold text-primary mb-3">
-              {{ enrollment.grade }}
-            </h4>
-
-            <p class="mb-2">
-              <strong>Academic Year:</strong>
-              {{ enrollment.academicYearName }}
-            </p>
-
-            <p class="mb-3">
-              <strong>Enrollment Date:</strong>
-              {{ enrollment.enrolledOn | date:'dd MMM yyyy' }}
-            </p>
-
-            <span
-              class="badge"
-              [ngClass]="enrollment.isActive ? 'bg-success' : 'bg-secondary'">
-
-              {{ enrollment.isActive ? 'Active' : 'Inactive' }}
-
-            </span>
-
-          </div>
-
+    <!-- Page Header -->
+    <div class="dashboard-header mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="dashboard-header-icon">
+          <i class="fas fa-graduation-cap"></i>
         </div>
 
+        <div>
+          <h3 class="fw-bold mb-1">Student Dashboard</h3>
+          <p class="mb-0">
+            Welcome to your student dashboard. Here's your academic overview.
+          </p>
+        </div>
       </div>
-
     </div>
 
-  </div>
+    <!-- MY CLASSES -->
+    <div class="dashboard-section mb-5">
 
-  <!-- ===================================== -->
-  <!-- ATTENDANCE SUMMARY SECTION            -->
-  <!-- ===================================== -->
+      <div class="section-heading d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1">
+            <i class="fas fa-book-open me-2"></i>
+            My Classes
+          </h4>
+          <p class="text-muted mb-0">
+            View your enrolled classes and academic details.
+          </p>
+        </div>
 
-  <div class="mb-4">
+        <button type="button" class="btn dashboard-refresh-btn" (click)="loadMyEnrollments()" [disabled]="loading">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
+          <i class="fas fa-sync-alt me-2" [class.fa-spin]="loading"></i>
+          Refresh
+        </button>
+      </div>
 
-      <div>
-        <h4 class="fw-bold mb-1">Attendance Summary</h4>
-        <p class="text-muted mb-0">
-          Your attendance for the current month.
+      <!-- Enrollment Loading -->
+      <div *ngIf="loading" class="dashboard-state-card text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="text-muted mt-3 mb-0">
+          Loading your enrollments...
         </p>
       </div>
 
-      <button
-        type="button"
-        class="btn btn-outline-primary btn-sm"
-        (click)="loadAttendanceSummary()"
-        [disabled]="attendanceLoading">
+      <!-- Enrollment Error -->
+      <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i>
+        {{ errorMessage }}
 
-        <i class="fas fa-sync-alt me-2"></i>
-        Refresh
-      </button>
+        <button type="button" class="btn-close" aria-label="Close" (click)="errorMessage = ''">
+        </button>
+      </div>
 
-    </div>
+      <!-- No Enrollments -->
+      <div *ngIf="!loading && !errorMessage && enrollments.length === 0" class="dashboard-state-card text-center py-5">
 
-    <!-- Attendance Loading -->
-    <div *ngIf="attendanceLoading" class="text-center py-4">
+        <div class="empty-state-icon">
+          <i class="fas fa-book"></i>
+        </div>
 
-      <div class="spinner-border text-primary"></div>
+        <h5 class="fw-bold mt-3">No Classes Found</h5>
+        <p class="text-muted mb-0">
+          You don't have any enrollments yet.
+        </p>
+      </div>
 
-      <p class="text-muted mt-2 mb-0">
-        Loading attendance summary...
-      </p>
+      <!-- Enrollment Cards -->
+      <div *ngIf="!loading && !errorMessage && enrollments.length > 0" class="row g-4">
 
-    </div>
+        <div class="col-md-6 col-lg-4" *ngFor="let enrollment of enrollments">
 
-    <!-- Attendance Error -->
-    <div *ngIf="attendanceError" class="alert alert-danger">
-      {{ attendanceError }}
-    </div>
+          <div class="enrollment-card h-100">
 
-    <!-- Attendance Summary Cards -->
-    <div
-      *ngIf="!attendanceLoading && !attendanceError"
-      class="row g-3">
+            <div class="enrollment-card-top">
+              <div class="class-icon">
+                <i class="fas fa-chalkboard"></i>
+              </div>
 
-      <!-- Total Attendance -->
-      <div class="col-md-6 col-xl-3">
+              <span class="badge enrollment-status" [ngClass]="enrollment.isActive ? 'bg-success' : 'bg-secondary'">
 
-        <div class="card shadow-sm border-0 h-100">
+                {{ enrollment.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </div>
 
-          <div class="card-body">
+            <h4 class="class-grade">
+              {{ enrollment.grade }}
+            </h4>
 
-            <p class="text-muted mb-2">
-              Total Attendance
-            </p>
+            <div class="enrollment-details">
 
-            <h3 class="fw-bold mb-0">
-              {{ totalAttendance }}
-            </h3>
+              <div class="detail-item">
+                <div class="detail-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+
+                <div>
+                  <small>Academic Year</small>
+                  <p>{{ enrollment.academicYearName }}</p>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon">
+                  <i class="fas fa-calendar-check"></i>
+                </div>
+
+                <div>
+                  <small>Enrollment Date</small>
+                  <p>{{ enrollment.enrolledOn | date:'dd MMM yyyy' }}</p>
+                </div>
+              </div>
+
+            </div>
 
           </div>
 
@@ -164,65 +123,103 @@
 
       </div>
 
-      <!-- Present Days -->
-      <div class="col-md-6 col-xl-3">
+    </div>
 
-        <div class="card shadow-sm border-0 h-100">
+    <!-- ATTENDANCE SUMMARY -->
+    <div class="dashboard-section">
 
-          <div class="card-body">
-
-            <p class="text-muted mb-2">
-              Present Days
-            </p>
-
-            <h3 class="fw-bold text-success mb-0">
-              {{ presentCount }}
-            </h3>
-
-          </div>
-
+      <div class="section-heading d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1">
+            <i class="fas fa-chart-pie me-2"></i>
+            Attendance Summary
+          </h4>
+          <p class="text-muted mb-0">
+            Your attendance for the current month.
+          </p>
         </div>
 
+        <button type="button" class="btn dashboard-refresh-btn" (click)="loadAttendanceSummary()"
+          [disabled]="attendanceLoading">
+
+          <i class="fas fa-sync-alt me-2" [class.fa-spin]="attendanceLoading"></i>
+          Refresh
+        </button>
       </div>
 
-      <!-- Absent Days -->
-      <div class="col-md-6 col-xl-3">
+      <!-- Attendance Loading -->
+      <div *ngIf="attendanceLoading" class="dashboard-state-card text-center py-5">
 
-        <div class="card shadow-sm border-0 h-100">
+        <div class="spinner-border text-primary"></div>
 
-          <div class="card-body">
+        <p class="text-muted mt-3 mb-0">
+          Loading attendance summary...
+        </p>
+      </div>
 
-            <p class="text-muted mb-2">
-              Absent Days
-            </p>
+      <!-- Attendance Error -->
+      <div *ngIf="attendanceError" class="alert alert-danger alert-dismissible fade show" role="alert">
 
-            <h3 class="fw-bold text-danger mb-0">
-              {{ absentCount }}
-            </h3>
+        <i class="fas fa-exclamation-circle me-2"></i>
+        {{ attendanceError }}
 
+        <button type="button" class="btn-close" aria-label="Close" (click)="attendanceError = ''">
+        </button>
+      </div>
+
+      <!-- Attendance Summary Cards -->
+      <div *ngIf="!attendanceLoading && !attendanceError" class="row g-4">
+
+        <!-- Total Attendance -->
+        <div class="col-md-6 col-xl-3">
+          <div class="attendance-card attendance-total h-100">
+            <div class="attendance-card-icon">
+              <i class="fas fa-calendar-days"></i>
+            </div>
+
+            <p>Total Attendance</p>
+            <h3>{{ totalAttendance }}</h3>
+            <small>Recorded attendance days</small>
           </div>
-
         </div>
 
-      </div>
+        <!-- Present Days -->
+        <div class="col-md-6 col-xl-3">
+          <div class="attendance-card attendance-present h-100">
+            <div class="attendance-card-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
 
-      <!-- Attendance Percentage -->
-      <div class="col-md-6 col-xl-3">
-
-        <div class="card shadow-sm border-0 h-100">
-
-          <div class="card-body">
-
-            <p class="text-muted mb-2">
-              Attendance Percentage
-            </p>
-
-            <h3 class="fw-bold text-primary mb-0">
-              {{ attendancePercentage }}%
-            </h3>
-
+            <p>Present Days</p>
+            <h3>{{ presentCount }}</h3>
+            <small>Days present</small>
           </div>
+        </div>
 
+        <!-- Absent Days -->
+        <div class="col-md-6 col-xl-3">
+          <div class="attendance-card attendance-absent h-100">
+            <div class="attendance-card-icon">
+              <i class="fas fa-calendar-xmark"></i>
+            </div>
+
+            <p>Absent Days</p>
+            <h3>{{ absentCount }}</h3>
+            <small>Days absent</small>
+          </div>
+        </div>
+
+        <!-- Attendance Percentage -->
+        <div class="col-md-6 col-xl-3">
+          <div class="attendance-card attendance-percentage h-100">
+            <div class="attendance-card-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+
+            <p>Attendance Percentage</p>
+            <h3>{{ attendancePercentage }}%</h3>
+            <small>Overall attendance rate</small>
+          </div>
         </div>
 
       </div>

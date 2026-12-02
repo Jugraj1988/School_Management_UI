@@ -1,45 +1,67 @@
+<div class="my-attendance-page">
 
-<div class="container-fluid py-4">
+  <div class="container-fluid py-4">
 
-  <!-- Page Header -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h2 class="fw-bold mb-1">My Attendance</h2>
-      <p class="text-muted mb-0">
-        View your attendance records and track your attendance.
-      </p>
+    <!-- Page Header -->
+    <div class="attendance-header mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="attendance-header-icon">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+
+        <div>
+          <h3 class="fw-bold mb-1">My Attendance</h3>
+          <p class="mb-0">
+            View your attendance records and track your attendance.
+          </p>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <!-- Date Filters -->
-  <div class="card shadow-sm border-0 mb-4">
-    <div class="card-body">
+    <!-- Date Filters -->
+    <div class="filter-card mb-4">
+
+      <div class="filter-card-heading">
+        <div class="filter-heading-icon">
+          <i class="fas fa-filter"></i>
+        </div>
+
+        <div>
+          <h5 class="fw-bold mb-1">Filter Attendance</h5>
+          <p class="text-muted mb-0">
+            Select a date range to view your attendance records.
+          </p>
+        </div>
+      </div>
+
       <div class="row g-3 align-items-end">
 
         <div class="col-md-4">
-          <label class="form-label fw-semibold">From Date</label>
-          <input
-            type="date"
-            class="form-control"
-            [(ngModel)]="fromDate">
+          <label class="form-label fw-semibold">
+            <i class="far fa-calendar-alt me-2"></i>
+            From Date
+          </label>
+
+          <input type="date" class="form-control attendance-input" [(ngModel)]="fromDate">
         </div>
 
         <div class="col-md-4">
-          <label class="form-label fw-semibold">To Date</label>
-          <input
-            type="date"
-            class="form-control"
-            [(ngModel)]="toDate">
+          <label class="form-label fw-semibold">
+            <i class="far fa-calendar-alt me-2"></i>
+            To Date
+          </label>
+
+          <input type="date" class="form-control attendance-input" [(ngModel)]="toDate">
         </div>
 
         <div class="col-md-4">
-          <button
-            type="button"
-            class="btn btn-primary w-100"
-            (click)="loadAttendance()"
-            [disabled]="loading">
+          <button type="button" class="btn attendance-filter-btn w-100" (click)="loadAttendance()" [disabled]="loading">
 
-            <span *ngIf="!loading">View Attendance</span>
+            <span *ngIf="!loading">
+              <i class="fas fa-search me-2"></i>
+              View Attendance
+            </span>
+
             <span *ngIf="loading">
               <span class="spinner-border spinner-border-sm me-2"></span>
               Loading...
@@ -50,124 +72,207 @@
 
       </div>
     </div>
-  </div>
 
-  <!-- Error Message -->
-  <div *ngIf="errorMessage" class="alert alert-danger">
-    {{ errorMessage }}
-  </div>
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
 
-  <!-- Attendance Summary -->
-  <div class="row g-3 mb-4">
+      <i class="fas fa-exclamation-circle me-2"></i>
+      {{ errorMessage }}
 
-    <div class="col-md-4">
-      <div class="card shadow-sm border-0 h-100">
-        <div class="card-body">
-          <p class="text-muted mb-1">Total Attendance</p>
-          <h3 class="fw-bold">{{ attendanceRecords.length }}</h3>
-        </div>
-      </div>
+      <button type="button" class="btn-close" aria-label="Close" (click)="errorMessage = ''">
+      </button>
     </div>
 
-    <div class="col-md-4">
-      <div class="card shadow-sm border-0 h-100">
-        <div class="card-body">
-          <p class="text-muted mb-1">Present</p>
-          <h3 class="fw-bold text-success">
-            {{ attendanceRecords.filter(a => a.isPresent).length }}
-          </h3>
-        </div>
-      </div>
-    </div>
+    <!-- Attendance Summary -->
+    <div class="mb-4">
 
-    <div class="col-md-4">
-      <div class="card shadow-sm border-0 h-100">
-        <div class="card-body">
-          <p class="text-muted mb-1">Absent</p>
-          <h3 class="fw-bold text-danger">
-            {{ attendanceRecords.filter(a => !a.isPresent).length }}
-          </h3>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Attendance History -->
-  <div class="card shadow-sm border-0">
-
-    <div class="card-header bg-white py-3">
-      <h5 class="fw-bold mb-0">Attendance History</h5>
-    </div>
-
-    <div class="card-body p-0">
-
-      <!-- Loading -->
-      <div *ngIf="loading" class="text-center py-5">
-        <div class="spinner-border text-primary"></div>
-        <p class="text-muted mt-2 mb-0">Loading attendance records...</p>
-      </div>
-
-      <!-- Empty State -->
-      <div
-        *ngIf="!loading && attendanceRecords.length === 0 && !errorMessage"
-        class="text-center py-5">
-
-        <h6 class="text-muted">No attendance records found.</h6>
+      <div class="mb-3">
+        <h5 class="fw-bold mb-1">Attendance Overview</h5>
         <p class="text-muted mb-0">
-          Try selecting a different date range.
+          A quick summary of your attendance records.
         </p>
-
       </div>
 
-      <!-- Table -->
-      <div
-        *ngIf="!loading && attendanceRecords.length > 0"
-        class="table-responsive">
+      <div class="row g-3">
 
-        <table class="table table-hover align-middle mb-0">
+        <!-- Total Attendance -->
+        <div class="col-md-4">
+          <div class="summary-card summary-total h-100">
 
-          <thead class="table-light">
-            <tr>
-              <th class="ps-4">#</th>
-              <th>Date</th>
-              <th>Student Name</th>
-              <th>Enrollment ID</th>
-              <th>Status</th>
-            </tr>
-          </thead>
+            <div class="summary-card-icon">
+              <i class="fas fa-calendar-days"></i>
+            </div>
 
-          <tbody>
-            <tr *ngFor="let record of attendanceRecords; let i = index">
+            <div>
+              <p>Total Attendance</p>
+              <h3>{{ attendanceRecords.length }}</h3>
+              <small>Recorded days</small>
+            </div>
 
-              <td class="ps-4">{{ i + 1 }}</td>
+          </div>
+        </div>
 
-              <td>
-                {{ record.date | date:'dd MMM yyyy' }}
-              </td>
+        <!-- Present -->
+        <div class="col-md-4">
+          <div class="summary-card summary-present h-100">
 
-              <td>{{ record.studentName }}</td>
+            <div class="summary-card-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
 
-              <td>{{ record.enrollmentId }}</td>
+            <div>
+              <p>Present</p>
+              <h3>
+                {{ attendanceRecords.filter(a => a.isPresent).length }}
+              </h3>
+              <small>Days present</small>
+            </div>
 
-              <td>
-                <span
-                  class="badge"
-                  [ngClass]="record.isPresent ? 'bg-success' : 'bg-danger'">
+          </div>
+        </div>
 
-                  {{ record.isPresent ? 'Present' : 'Absent' }}
+        <!-- Absent -->
+        <div class="col-md-4">
+          <div class="summary-card summary-absent h-100">
 
-                </span>
-              </td>
+            <div class="summary-card-icon">
+              <i class="fas fa-calendar-xmark"></i>
+            </div>
 
-            </tr>
-          </tbody>
+            <div>
+              <p>Absent</p>
+              <h3>
+                {{ attendanceRecords.filter(a => !a.isPresent).length }}
+              </h3>
+              <small>Days absent</small>
+            </div>
 
-        </table>
+          </div>
+        </div>
 
       </div>
-
     </div>
+
+    <!-- Attendance History -->
+    <div class="attendance-history-card">
+
+      <div class="history-card-header">
+        <div class="d-flex align-items-center gap-3">
+
+          <div class="history-icon">
+            <i class="fas fa-history"></i>
+          </div>
+
+          <div>
+            <h5 class="fw-bold mb-1">Attendance History</h5>
+            <p class="text-muted mb-0">
+              Detailed list of your attendance records.
+            </p>
+          </div>
+
+        </div>
+
+        <span class="record-count">
+          {{ attendanceRecords.length }} Records
+        </span>
+      </div>
+
+      <div class="history-card-body">
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="text-center py-5">
+
+          <div class="spinner-border text-primary"></div>
+
+          <p class="text-muted mt-3 mb-0">
+            Loading attendance records...
+          </p>
+
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && attendanceRecords.length === 0 && !errorMessage"
+          class="empty-attendance-state text-center py-5">
+
+          <div class="empty-attendance-icon">
+            <i class="fas fa-calendar-times"></i>
+          </div>
+
+          <h6 class="fw-bold mt-3">No Attendance Records Found</h6>
+
+          <p class="text-muted mb-0">
+            Try selecting a different date range.
+          </p>
+
+        </div>
+
+        <!-- Table -->
+        <div *ngIf="!loading && attendanceRecords.length > 0" class="table-responsive">
+
+          <table class="table attendance-table align-middle mb-0">
+
+            <thead>
+              <tr>
+                <th class="ps-4">#</th>
+                <th>Date</th>
+                <th>Student Name</th>
+                <th>Enrollment ID</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let record of attendanceRecords; let i = index">
+
+                <td class="ps-4">
+                  <span class="row-number">{{ i + 1 }}</span>
+                </td>
+
+                <td>
+                  <div class="date-cell">
+                    <i class="far fa-calendar-alt me-2"></i>
+                    {{ record.date | date:'dd MMM yyyy' }}
+                  </div>
+                </td>
+
+                <td>
+                  <div class="student-name-cell">
+                    <div class="student-avatar">
+                      <i class="fas fa-user-graduate"></i>
+                    </div>
+                    {{ record.studentName }}
+                  </div>
+                </td>
+
+                <td>
+                  <span class="enrollment-id">
+                    #{{ record.enrollmentId }}
+                  </span>
+                </td>
+
+                <td>
+                  <span class="attendance-status" [ngClass]="record.isPresent ? 'status-present' : 'status-absent'">
+
+                    <i class="fas" [ngClass]="record.isPresent ? 'fa-check-circle' : 'fa-times-circle'">
+                    </i>
+
+                    {{ record.isPresent ? 'Present' : 'Absent' }}
+
+                  </span>
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+    </div>
+
   </div>
 
 </div>

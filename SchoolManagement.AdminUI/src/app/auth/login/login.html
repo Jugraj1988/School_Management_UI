@@ -1,154 +1,170 @@
-<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-4">
+<div class="login-page">
 
-  <div class="card border-0 shadow-lg rounded-4"
-       style="width: 100%; max-width: 430px;">
+  <div class="login-container">
 
-    <div class="card-body p-4 p-md-5">
+    <!-- Login Card -->
+    <div class="card login-card border-0 shadow-lg rounded-4 overflow-hidden">
 
-      <!-- Header -->
-      <div class="text-center mb-4">
+      <!-- Gradient Top Border -->
+      <div class="login-top-border"></div>
 
-        <div class="mb-3">
-          <i class="fa-solid fa-school text-primary"
-             style="font-size: 48px;">
-          </i>
+      <div class="card-body p-4 p-md-5">
+
+        <!-- Header -->
+        <div class="text-center login-header mb-4">
+
+          <div class="login-icon-wrapper mb-3">
+            <i class="fa-solid fa-school"></i>
+          </div>
+
+          <h2 class="fw-bold mb-2">
+            School Management
+          </h2>
+
+          <p class="mb-0">
+            Sign in to your account
+          </p>
+
         </div>
 
-        <h2 class="fw-bold text-dark mb-2">
-          School Management
-        </h2>
 
-        <!-- <p class="text-secondary mb-0">
-          Super Admin Portal
-        </p> -->
-
-      </div>
+        <!-- Login Form -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
 
 
-      <!-- Login Form -->
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <!-- Email -->
+          <div class="mb-4">
 
-        <!-- Email -->
-        <div class="mb-3">
+            <label for="email" class="form-label fw-semibold">
 
-          <label for="email" class="form-label fw-semibold">
-            Email Address
-          </label>
+              <i class="fa-solid fa-envelope text-primary me-2"></i>
+              Email Address
 
-          <div class="input-group">
+            </label>
 
-            <span class="input-group-text bg-light">
-              <i class="fa-solid fa-envelope text-secondary"></i>
-            </span>
+            <div class="input-group">
 
-            <input
-              id="email"
-              type="email"
-              class="form-control"
-              formControlName="email"
-              placeholder="Enter your email"
-              [class.is-invalid]="loginForm.controls.email.touched && loginForm.controls.email.invalid"
-            />
+              <span class="input-group-text login-input-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </span>
+
+              <input id="email" type="email" class="form-control" formControlName="email" placeholder="Enter your email"
+                [class.is-invalid]="
+                  loginForm.controls.email.touched &&
+                  loginForm.controls.email.invalid
+                " />
+
+            </div>
+
+            <div class="validation-message" *ngIf="
+                loginForm.controls.email.touched &&
+                loginForm.controls.email.invalid
+              ">
+
+              <i class="fa-solid fa-circle-exclamation me-1"></i>
+              Please enter a valid email address.
+
+            </div>
 
           </div>
 
-          <div
-            class="invalid-feedback d-block"
-            *ngIf="loginForm.controls.email.touched && loginForm.controls.email.invalid">
 
-            Please enter a valid email address.
+          <!-- Password -->
+          <div class="mb-4">
 
-          </div>
+            <label for="password" class="form-label fw-semibold">
 
-        </div>
+              <i class="fa-solid fa-lock text-purple me-2"></i>
+              Password
 
+            </label>
 
-        <!-- Password -->
-        <div class="mb-3">
+            <div class="input-group">
 
-          <label for="password" class="form-label fw-semibold">
-            Password
-          </label>
+              <span class="input-group-text login-input-icon">
+                <i class="fa-solid fa-lock"></i>
+              </span>
 
-          <div class="input-group">
+              <input id="password" type="password" class="form-control" formControlName="password"
+                placeholder="Enter your password" [class.is-invalid]="
+                  loginForm.controls.password.touched &&
+                  loginForm.controls.password.invalid
+                " />
 
-            <span class="input-group-text bg-light">
-              <i class="fa-solid fa-lock text-secondary"></i>
-            </span>
+            </div>
 
-            <input
-              id="password"
-              type="password"
-              class="form-control"
-              formControlName="password"
-              placeholder="Enter your password"
-              [class.is-invalid]="loginForm.controls.password.touched && loginForm.controls.password.invalid"
-            />
+            <div class="validation-message" *ngIf="
+                loginForm.controls.password.touched &&
+                loginForm.controls.password.invalid
+              ">
 
-          </div>
+              <i class="fa-solid fa-circle-exclamation me-1"></i>
+              Password is required.
 
-          <div
-            class="invalid-feedback d-block"
-            *ngIf="loginForm.controls.password.touched && loginForm.controls.password.invalid">
-
-            Password is required.
+            </div>
 
           </div>
 
+
+          <!-- Error Message -->
+          <div class="alert login-alert login-alert-danger" role="alert" *ngIf="errorMessage">
+
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+            <span>{{ errorMessage }}</span>
+
+          </div>
+
+
+          <!-- Success Message -->
+          <div class="alert login-alert login-alert-success" *ngIf="successMessage">
+
+            <i class="fa-solid fa-circle-check me-2"></i>
+
+            <span>{{ successMessage }}</span>
+
+          </div>
+
+
+          <!-- Login Button -->
+          <div class="d-grid mt-4">
+
+            <button type="submit" class="btn login-button btn-lg fw-semibold" [disabled]="loading">
+
+              <ng-container *ngIf="!loading">
+
+                <i class="fa-solid fa-right-to-bracket me-2"></i>
+                Login
+
+              </ng-container>
+
+              <ng-container *ngIf="loading">
+
+                <span class="spinner-border spinner-border-sm me-2">
+                </span>
+
+                Signing in...
+
+              </ng-container>
+
+            </button>
+
+          </div>
+
+        </form>
+
+
+        <!-- Footer -->
+        <div class="login-footer text-center mt-4">
+
+          <div class="footer-line mb-3"></div>
+
+          <small>
+            <i class="fa-solid fa-shield-halved me-1"></i>
+            School Management System
+          </small>
+
         </div>
-
-
-        <!-- Error Message -->
-        <div
-          class="alert alert-danger py-2"
-          role="alert"
-          *ngIf="errorMessage">
-
-          <i class="fa-solid fa-circle-exclamation me-2"></i>
-          {{ errorMessage }}
-
-        </div>
-
-
-        <!-- Success Message -->
-        <div
-          class="alert alert-success py-2"
-          *ngIf="successMessage">
-
-          <i class="fa-solid fa-circle-check me-2"></i>
-          {{ successMessage }}
-
-        </div>
-
-
-        <!-- Login Button -->
-        <div class="d-grid mt-4">
-
-          <button
-            type="submit"
-            class="btn btn-primary btn-lg fw-semibold"
-            [disabled]="loading">
-
-            <span
-              *ngIf="loading"
-              class="spinner-border spinner-border-sm me-2">
-            </span>
-
-            {{ loading ? 'Signing in...' : 'Login' }}
-
-          </button>
-
-        </div>
-
-      </form>
-
-
-      <!-- Footer -->
-      <div class="text-center mt-4">
-
-        <small class="text-secondary">
-          School Management System
-        </small>
 
       </div>
 

@@ -1,9 +1,11 @@
-
-<div class="container-fluid p-3 p-md-4">
+<div class="container-fluid my-classes-container">
 
   <!-- Page Header -->
-  <div class="mb-4">
-    <h2 class="fw-bold mb-1">My Classes</h2>
+  <div class="page-header mb-4">
+    <div class="page-title-icon mb-3">
+      <i class="fa-solid fa-chalkboard-user"></i>
+    </div>
+    <h2>My Classes</h2>
     <p class="text-secondary mb-0">
       View all classes assigned to you
     </p>
@@ -16,40 +18,52 @@
   </div>
 
   <!-- Loading -->
-  <div class="text-center py-5" *ngIf="loading">
+  <div class="loading-container" *ngIf="loading">
     <div class="spinner-border text-primary"></div>
-    <p class="text-secondary mt-2">Loading your classes...</p>
+    <p class="text-secondary mt-3 mb-0">Loading your classes...</p>
   </div>
 
   <!-- Class Cards -->
   <div class="row g-4" *ngIf="!loading && classes.length > 0">
 
-    <div class="col-sm-6 col-lg-4 col-xl-3"
-         *ngFor="let schoolClass of classes">
+    <div class="col-sm-6 col-lg-4 col-xl-3" *ngFor="let schoolClass of classes">
 
-      <div class="card border-0 shadow-sm h-100">
+      <div class="card class-card h-100">
 
-        <div class="card-body p-4">
+        <div class="card-body">
 
-          <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-4">
 
-            <div class="bg-primary bg-opacity-10 rounded p-3">
-              <i class="fa-solid fa-school text-primary fs-4"></i>
+            <div class="class-icon">
+              <i class="fa-solid fa-school"></i>
             </div>
 
-            <span class="badge text-bg-success">
+            <span class="badge assigned-badge">
+              <i class="fa-solid fa-circle-check me-1"></i>
               Assigned
             </span>
 
           </div>
 
-          <h5 class="fw-bold mb-2">
-            {{ schoolClass.grade }}
-          </h5>
+          <div class="class-details">
+            <span class="class-label">CLASS</span>
 
-          <p class="text-secondary mb-0">
-            Section: {{ schoolClass.section }}
-          </p>
+            <h5 class="class-grade">
+              {{ schoolClass.grade }}
+            </h5>
+
+            <div class="section-info">
+              <i class="fa-solid fa-layer-group me-2"></i>
+              Section: {{ schoolClass.section }}
+            </div>
+          </div>
+
+          <div class="class-card-footer">
+            <span>
+              <i class="fa-solid fa-user-tie me-2"></i>
+              Assigned to you
+            </span>
+          </div>
 
         </div>
 
@@ -60,14 +74,15 @@
   </div>
 
   <!-- Empty State -->
-  <div class="card border-0 shadow-sm"
-       *ngIf="!loading && !errorMessage && classes.length === 0">
+  <div class="card empty-state-card" *ngIf="!loading && !errorMessage && classes.length === 0">
 
-    <div class="card-body text-center py-5">
+    <div class="card-body text-center">
 
-      <i class="fa-solid fa-school fs-1 text-secondary"></i>
+      <div class="empty-state-icon">
+        <i class="fa-solid fa-school"></i>
+      </div>
 
-      <h5 class="fw-bold mt-3">No Classes Assigned</h5>
+      <h5>No Classes Assigned</h5>
 
       <p class="text-secondary mb-0">
         No classes have been assigned to you yet.

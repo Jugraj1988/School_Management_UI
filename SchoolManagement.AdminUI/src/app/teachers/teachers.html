@@ -1,18 +1,17 @@
-
-<div class="container-fluid p-3 p-md-4">
+<div class="container-fluid teachers-container">
 
   <!-- Page Header -->
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
     <div>
-      <h2 class="fw-bold mb-1">Teachers</h2>
+      <div class="page-title-icon mb-2">
+        <i class="fa-solid fa-chalkboard-user"></i>
+      </div>
+      <h2>Teachers</h2>
       <p class="text-secondary mb-0">Manage your school teachers</p>
     </div>
 
-    <button
-      type="button"
-      class="btn btn-primary"
-      *ngIf="!showForm && !showAssignmentPanel"
+    <button type="button" class="btn btn-primary add-teacher-btn" *ngIf="!showForm && !showAssignmentPanel"
       (click)="openAddForm()">
       <i class="fa-solid fa-plus me-2"></i>
       Add Teacher
@@ -32,26 +31,24 @@
     {{ errorMessage }}
   </div>
 
-  <!-- ====================================== -->
   <!-- ADD / EDIT TEACHER FORM -->
-  <!-- ====================================== -->
+  <div class="card form-card mb-4" *ngIf="showForm">
 
-  <div class="card border-0 shadow-sm mb-4" *ngIf="showForm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <div class="section-heading">
+        <div class="section-icon">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <div>
+          <h5 class="mb-0">
+            {{ isEditMode ? 'Update Teacher' : 'Add New Teacher' }}
+          </h5>
+          <small>Enter the teacher's details below</small>
+        </div>
+      </div>
 
-    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-
-      <h5 class="fw-bold mb-0">
-        <i class="fa-solid fa-chalkboard-user text-primary me-2"></i>
-        {{ isEditMode ? 'Update Teacher' : 'Add New Teacher' }}
-      </h5>
-
-      <button
-        type="button"
-        class="btn-close"
-        aria-label="Close"
-        (click)="closeForm()">
+      <button type="button" class="btn-close" aria-label="Close" (click)="closeForm()">
       </button>
-
     </div>
 
     <div class="card-body p-3 p-md-4">
@@ -62,155 +59,95 @@
 
           <!-- Full Name -->
           <div class="col-md-6">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" formControlName="fullName" placeholder="Enter full name">
 
-            <label class="form-label fw-semibold">Full Name *</label>
-
-            <input
-              type="text"
-              class="form-control"
-              formControlName="fullName"
-              placeholder="Enter full name">
-
-            <small class="text-danger"
-              *ngIf="f['fullName'].touched && f['fullName'].errors?.['required']">
+            <small class="text-danger" *ngIf="f['fullName'].touched && f['fullName'].errors?.['required']">
               Full name is required.
             </small>
 
-            <small class="text-danger"
-              *ngIf="f['fullName'].touched && f['fullName'].errors?.['minlength']">
+            <small class="text-danger" *ngIf="f['fullName'].touched && f['fullName'].errors?.['minlength']">
               Name must be at least 4 characters.
             </small>
 
-            <small class="text-danger"
-              *ngIf="f['fullName'].touched && f['fullName'].errors?.['pattern']">
+            <small class="text-danger" *ngIf="f['fullName'].touched && f['fullName'].errors?.['pattern']">
               Enter at least two words using letters.
             </small>
-
           </div>
 
           <!-- Email -->
           <div class="col-md-6">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-control" formControlName="email" placeholder="Enter email">
 
-            <label class="form-label fw-semibold">Email *</label>
-
-            <input
-              type="email"
-              class="form-control"
-              formControlName="email"
-              placeholder="Enter email">
-
-            <small class="text-danger"
-              *ngIf="f['email'].touched && f['email'].errors?.['required']">
+            <small class="text-danger" *ngIf="f['email'].touched && f['email'].errors?.['required']">
               Email is required.
             </small>
 
-            <small class="text-danger"
-              *ngIf="f['email'].touched && f['email'].errors?.['email']">
+            <small class="text-danger" *ngIf="f['email'].touched && f['email'].errors?.['email']">
               Enter a valid email address.
             </small>
-
           </div>
 
           <!-- Phone -->
           <div class="col-md-6">
-
-            <label class="form-label fw-semibold">Phone Number *</label>
-
-            <input
-              type="text"
-              class="form-control"
-              formControlName="phoneNumber"
-              maxlength="12"
+            <label class="form-label">Phone Number *</label>
+            <input type="text" class="form-control" formControlName="phoneNumber" maxlength="12"
               placeholder="Enter phone number">
 
-            <small class="text-danger"
-              *ngIf="f['phoneNumber'].touched && f['phoneNumber'].errors?.['required']">
+            <small class="text-danger" *ngIf="f['phoneNumber'].touched && f['phoneNumber'].errors?.['required']">
               Phone number is required.
             </small>
 
-            <small class="text-danger"
-              *ngIf="f['phoneNumber'].touched && f['phoneNumber'].errors?.['pattern']">
+            <small class="text-danger" *ngIf="f['phoneNumber'].touched && f['phoneNumber'].errors?.['pattern']">
               Enter a valid 10–12 digit phone number.
             </small>
-
           </div>
 
           <!-- Address -->
           <div class="col-md-6">
-
-            <label class="form-label fw-semibold">Address</label>
-
-            <input
-              type="text"
-              class="form-control"
-              formControlName="address"
-              maxlength="100"
+            <label class="form-label">Address</label>
+            <input type="text" class="form-control" formControlName="address" maxlength="100"
               placeholder="Enter address">
-
           </div>
 
           <!-- Qualification -->
           <div class="col-md-6">
-
-            <label class="form-label fw-semibold">Qualification</label>
-
-            <input
-              type="text"
-              class="form-control"
-              formControlName="qualification"
-              placeholder="e.g. M.Sc, B.Ed">
-
+            <label class="form-label">Qualification</label>
+            <input type="text" class="form-control" formControlName="qualification" placeholder="e.g. M.Sc, B.Ed">
           </div>
 
           <!-- Password -->
           <div class="col-md-6" *ngIf="!isEditMode">
-
-            <label class="form-label fw-semibold">Password *</label>
-
-            <input
-              type="password"
-              class="form-control"
-              formControlName="password"
-              maxlength="12"
+            <label class="form-label">Password *</label>
+            <input type="password" class="form-control" formControlName="password" maxlength="12"
               placeholder="Enter password">
 
-            <small class="text-danger"
-              *ngIf="f['password'].touched && f['password'].errors?.['required']">
+            <small class="text-danger" *ngIf="f['password'].touched && f['password'].errors?.['required']">
               Password is required.
             </small>
 
-            <small class="text-danger"
-              *ngIf="f['password'].touched && f['password'].errors?.['maxlength']">
+            <small class="text-danger" *ngIf="f['password'].touched && f['password'].errors?.['maxlength']">
               Password cannot exceed 12 characters.
             </small>
-
           </div>
 
         </div>
 
         <!-- Form Buttons -->
-        <div class="d-flex flex-wrap gap-2 mt-4">
+        <div class="form-actions d-flex flex-wrap gap-2 mt-4">
 
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            (click)="closeForm()">
+          <button type="button" class="btn btn-outline-secondary" (click)="closeForm()">
+            <i class="fa-solid fa-xmark me-2"></i>
             Cancel
           </button>
 
-          <button
-            type="submit"
-            class="btn btn-primary"
-            [disabled]="teacherForm.invalid || saving">
+          <button type="submit" class="btn btn-primary" [disabled]="teacherForm.invalid || saving">
 
-            <span
-              *ngIf="saving"
-              class="spinner-border spinner-border-sm me-2">
+            <span *ngIf="saving" class="spinner-border spinner-border-sm me-2">
             </span>
 
-            <i
-              *ngIf="!saving"
-              class="fa-solid fa-floppy-disk me-2">
+            <i *ngIf="!saving" class="fa-solid fa-floppy-disk me-2">
             </i>
 
             {{ saving ? 'Saving...' : (isEditMode ? 'Update Teacher' : 'Save Teacher') }}
@@ -224,34 +161,23 @@
     </div>
   </div>
 
-
-  <!-- ====================================== -->
   <!-- TEACHER CLASS ASSIGNMENT PANEL -->
-  <!-- ====================================== -->
-
-  <div class="card border-0 shadow-sm mb-4" *ngIf="showAssignmentPanel">
+  <div class="card assignment-card mb-4" *ngIf="showAssignmentPanel">
 
     <!-- Assignment Header -->
-    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+    <div class="card-header d-flex justify-content-between align-items-center">
 
-      <div>
-
-        <h5 class="fw-bold mb-1">
-          <i class="fa-solid fa-book-open text-primary me-2"></i>
-          Assign Classes
-        </h5>
-
-        <small class="text-secondary">
-          Teacher: {{ selectedTeacher?.fullName }}
-        </small>
-
+      <div class="section-heading">
+        <div class="section-icon assignment-icon">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div>
+          <h5 class="mb-1">Assign Classes</h5>
+          <small>Teacher: {{ selectedTeacher?.fullName }}</small>
+        </div>
       </div>
 
-      <button
-        type="button"
-        class="btn-close"
-        aria-label="Close"
-        (click)="closeAssignmentPanel()">
+      <button type="button" class="btn-close" aria-label="Close" (click)="closeAssignmentPanel()">
       </button>
 
     </div>
@@ -259,49 +185,35 @@
     <div class="card-body p-3 p-md-4">
 
       <!-- Assignment Loading -->
-      <div *ngIf="assignmentLoading" class="text-center py-4">
-
+      <div *ngIf="assignmentLoading" class="loading-container">
         <div class="spinner-border text-primary"></div>
-
-        <p class="text-secondary mt-2 mb-0">
-          Loading classes...
-        </p>
-
+        <p class="text-secondary mt-3 mb-0">Loading classes...</p>
       </div>
 
       <div *ngIf="!assignmentLoading">
 
         <!-- Available Classes -->
-        <div class="mb-4">
+        <div class="available-classes-section mb-4">
 
-          <h6 class="fw-bold mb-3">
-            <i class="fa-solid fa-list-check me-2 text-primary"></i>
-            Available Classes
-          </h6>
+          <div class="subsection-heading mb-3">
+            <i class="fa-solid fa-list-check"></i>
+            <h6 class="mb-0">Available Classes</h6>
+          </div>
 
-          <div
-            class="row g-3"
-            *ngIf="availableClasses.length > 0; else noClasses">
+          <div class="row g-3" *ngIf="availableClasses.length > 0; else noClasses">
 
-            <div
-              class="col-sm-6 col-md-4 col-lg-3"
-              *ngFor="let schoolClass of availableClasses">
+            <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let schoolClass of availableClasses">
 
-              <label
-                class="border rounded p-3 d-flex align-items-center gap-2 h-100"
-                [class.bg-light]="isClassAssigned(schoolClass.id)">
+              <label class="class-selection-card h-100" [class.bg-light]="isClassAssigned(schoolClass.id)">
 
-                <input
-                  type="checkbox"
-                  class="form-check-input mt-0 flex-shrink-0"
-                  [checked]="selectedClassIds.includes(schoolClass.id)"
-                  [disabled]="isClassAssigned(schoolClass.id)"
+                <input type="checkbox" class="form-check-input mt-0 flex-shrink-0"
+                  [checked]="selectedClassIds.includes(schoolClass.id)" [disabled]="isClassAssigned(schoolClass.id)"
                   (change)="toggleClassSelection(
                     schoolClass.id,
                     $any($event.target).checked
                   )">
 
-                <span>
+                <span class="class-selection-details">
 
                   <span class="fw-semibold d-block">
                     {{ schoolClass.grade }}
@@ -311,9 +223,7 @@
                     Section {{ schoolClass.section }}
                   </small>
 
-                  <small
-                    class="text-success d-block"
-                    *ngIf="isClassAssigned(schoolClass.id)">
+                  <small class="text-success d-block mt-1" *ngIf="isClassAssigned(schoolClass.id)">
                     <i class="fa-solid fa-check-circle me-1"></i>
                     Already Assigned
                   </small>
@@ -327,12 +237,10 @@
           </div>
 
           <ng-template #noClasses>
-
             <div class="alert alert-warning mb-0">
               <i class="fa-solid fa-circle-info me-2"></i>
               No classes available in your school.
             </div>
-
           </ng-template>
 
         </div>
@@ -340,112 +248,106 @@
         <!-- Save Assignment -->
         <div class="d-flex flex-wrap gap-2 mb-4">
 
-          <button
-            type="button"
-            class="btn btn-primary"
-            [disabled]="
+          <button type="button" class="btn btn-primary" [disabled]="
               assignmentSaving ||
               selectedClassIds.length === 0 ||
               availableClasses.length === 0
-            "
-            (click)="saveClassAssignments()">
+            " (click)="saveClassAssignments()">
 
-            <span
-              *ngIf="assignmentSaving"
-              class="spinner-border spinner-border-sm me-2">
+            <span *ngIf="assignmentSaving" class="spinner-border spinner-border-sm me-2">
             </span>
 
-            <i
-              *ngIf="!assignmentSaving"
-              class="fa-solid fa-floppy-disk me-2">
+            <i *ngIf="!assignmentSaving" class="fa-solid fa-floppy-disk me-2">
             </i>
 
             {{ assignmentSaving ? 'Saving...' : 'Save Assignment' }}
 
           </button>
 
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            (click)="closeAssignmentPanel()">
+          <button type="button" class="btn btn-outline-secondary" (click)="closeAssignmentPanel()">
+            <i class="fa-solid fa-xmark me-2"></i>
             Close
           </button>
 
         </div>
 
-        <hr>
+        <hr class="section-divider">
 
         <!-- Existing Assignments -->
-      <h6 class="mt-4 mb-3">Assigned Classes</h6>
+        <div class="assigned-classes-section mt-4">
 
-<div class="table-responsive">
-  <table class="table table-bordered table-hover align-middle">
-    <thead class="table-light">
-      <tr>
-        <th>Grade</th>
-        <th>Section</th>
-        <th style="width: 120px;">Action</th>
-      </tr>
-    </thead>
+          <div class="subsection-heading mb-3">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <h6 class="mb-0">Assigned Classes</h6>
+          </div>
 
-    <tbody>
-      <tr *ngFor="let assignment of assignedClasses">
-        <td>{{ assignment.grade }}</td>
-        <td>{{ assignment.section }}</td>
-        <td>
-          <button
-            type="button"
-            class="btn btn-sm btn-danger"
-            (click)="removeClassAssignment(assignment.id)">
-            <i class="fas fa-trash"></i> Remove
-          </button>
-        </td>
-      </tr>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 assignment-table">
 
-      <tr *ngIf="assignedClasses.length === 0">
-        <td colspan="3" class="text-center text-muted">
-          No classes assigned yet.
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+              <thead>
+                <tr>
+                  <th>Grade</th>
+                  <th>Section</th>
+                  <th style="width: 120px;">Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngFor="let assignment of assignedClasses">
+                  <td class="fw-semibold">{{ assignment.grade }}</td>
+                  <td>{{ assignment.section }}</td>
+                  <td>
+                    <button type="button" class="btn btn-sm btn-outline-danger remove-btn"
+                      (click)="removeClassAssignment(assignment.id)">
+                      <i class="fas fa-trash me-1"></i>
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+
+                <tr *ngIf="assignedClasses.length === 0">
+                  <td colspan="3" class="text-center text-muted py-4">
+                    <i class="fa-solid fa-folder-open empty-icon"></i>
+                    <p class="mb-0 mt-2">No classes assigned yet.</p>
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+
+        </div>
 
       </div>
 
     </div>
-
   </div>
 
-
-  <!-- ====================================== -->
   <!-- TEACHER LISTING -->
-  <!-- ====================================== -->
-
-  <div
-    class="card border-0 shadow-sm"
-    *ngIf="!showForm && !showAssignmentPanel">
+  <div class="card teacher-list-card" *ngIf="!showForm && !showAssignmentPanel">
 
     <!-- Toolbar -->
-    <div class="card-header bg-white p-3">
+    <div class="card-header teacher-toolbar">
 
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
 
-        <h5 class="fw-bold mb-0">
-          All Teachers
-        </h5>
+        <div class="section-heading">
+          <div class="section-icon listing-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div>
+            <h5 class="mb-0">All Teachers</h5>
+            <small>Manage teacher information and assignments</small>
+          </div>
+        </div>
 
         <div class="input-group search-box">
 
-          <span class="input-group-text bg-white">
-            <i class="fa-solid fa-search text-secondary"></i>
+          <span class="input-group-text">
+            <i class="fa-solid fa-search"></i>
           </span>
 
-          <input
-            type="search"
-            class="form-control"
-            [(ngModel)]="searchText"
-            (input)="searchTeachers()"
+          <input type="search" class="form-control" [(ngModel)]="searchText" (input)="searchTeachers()"
             placeholder="Search teachers...">
 
         </div>
@@ -455,25 +357,18 @@
     </div>
 
     <!-- Loading -->
-    <div *ngIf="loading" class="text-center py-5">
-
+    <div *ngIf="loading" class="loading-container">
       <div class="spinner-border text-primary"></div>
-
-      <p class="text-secondary mt-2 mb-0">
-        Loading teachers...
-      </p>
-
+      <p class="text-secondary mt-3 mb-0">Loading teachers...</p>
     </div>
 
     <!-- Teacher Table -->
     <div class="table-responsive" *ngIf="!loading">
 
-      <table
-        class="table table-hover align-middle mb-0"
+      <table class="table table-hover align-middle mb-0 teacher-table"
         *ngIf="filteredTeachers.length > 0; else noTeachers">
 
-        <thead class="table-light">
-
+        <thead>
           <tr>
             <th>#</th>
             <th>Teacher Name</th>
@@ -483,16 +378,16 @@
             <th>Status</th>
             <th>Actions</th>
           </tr>
-
         </thead>
 
         <tbody>
 
           <tr *ngFor="let teacher of filteredTeachers; let i = index">
 
-            <td>{{ i + 1 }}</td>
+            <td class="text-muted">{{ i + 1 }}</td>
 
-            <td class="fw-semibold">
+            <td class="fw-semibold teacher-name">
+              <i class="fa-solid fa-user-circle me-2"></i>
               {{ teacher.fullName }}
             </td>
 
@@ -503,69 +398,39 @@
             <td>{{ teacher.qualification || '-' }}</td>
 
             <td>
-
-              <span
-                class="badge"
-                [ngClass]="teacher.isActive ? 'text-bg-success' : 'text-bg-danger'">
-
+              <span class="badge status-badge" [ngClass]="teacher.isActive ? 'text-bg-success' : 'text-bg-danger'">
                 {{ teacher.isActive ? 'Active' : 'Inactive' }}
-
               </span>
-
             </td>
 
             <td>
-
-              <div class="d-flex gap-1">
+              <div class="d-flex gap-1 action-buttons">
 
                 <!-- Edit -->
-                <button
-                  type="button"
-                  class="btn btn-sm btn-outline-primary"
-                  title="Edit Teacher"
+                <button type="button" class="btn btn-sm btn-outline-primary" title="Edit Teacher"
                   (click)="editTeacher(teacher)">
-
                   <i class="fa-solid fa-pen"></i>
-
                 </button>
 
                 <!-- Assign Classes -->
-                <button
-                  type="button"
-                  class="btn btn-sm btn-outline-primary"
-                  title="Assign Classes"
+                <button type="button" class="btn btn-sm btn-outline-primary" title="Assign Classes"
                   (click)="openAssignmentPanel(teacher)">
-
                   <i class="fa-solid fa-book-open"></i>
-
                 </button>
 
                 <!-- Deactivate -->
-                <button
-                  type="button"
-                  *ngIf="teacher.isActive"
-                  class="btn btn-sm btn-outline-danger"
-                  title="Deactivate Teacher"
-                  (click)="deactivateTeacher(teacher.teacherId)">
-
+                <button type="button" *ngIf="teacher.isActive" class="btn btn-sm btn-outline-danger"
+                  title="Deactivate Teacher" (click)="deactivateTeacher(teacher.teacherId)">
                   <i class="fa-solid fa-user-slash"></i>
-
                 </button>
 
                 <!-- Activate -->
-                <button
-                  type="button"
-                  *ngIf="!teacher.isActive"
-                  class="btn btn-sm btn-outline-success"
-                  title="Activate Teacher"
-                  (click)="activateTeacher(teacher.teacherId)">
-
+                <button type="button" *ngIf="!teacher.isActive" class="btn btn-sm btn-outline-success"
+                  title="Activate Teacher" (click)="activateTeacher(teacher.teacherId)">
                   <i class="fa-solid fa-user-check"></i>
-
                 </button>
 
               </div>
-
             </td>
 
           </tr>
@@ -576,21 +441,19 @@
 
       <!-- Empty State -->
       <ng-template #noTeachers>
+        <div class="empty-state text-center py-5">
 
-        <div class="text-center py-5">
+          <div class="empty-state-icon">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
 
-          <i class="fa-solid fa-chalkboard-user fs-1 text-secondary"></i>
-
-          <h5 class="mt-3">
-            No teachers found
-          </h5>
+          <h5 class="mt-3">No teachers found</h5>
 
           <p class="text-secondary mb-0">
             There are no teachers matching your search.
           </p>
 
         </div>
-
       </ng-template>
 
     </div>

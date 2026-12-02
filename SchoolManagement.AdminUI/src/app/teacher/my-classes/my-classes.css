@@ -1,0 +1,241 @@
+.my-classes-container {
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #343a40;
+}
+
+/* Page Header */
+.page-header {
+    position: relative;
+}
+
+.page-title-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: #fff;
+    font-size: 22px;
+    background: linear-gradient(135deg, #0d6efd, #6610f2, #d63384);
+    box-shadow: 0 5px 14px rgba(102, 16, 242, 0.2);
+}
+
+.page-header h2 {
+    color: #252b36;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.page-header p {
+    font-size: 14px;
+}
+
+/* Error Alert */
+.my-classes-container .alert {
+    padding: 14px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Loading */
+.loading-container {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.loading-container .spinner-border {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-width: 3px;
+}
+
+.loading-container p {
+    font-size: 14px;
+}
+
+/* Class Cards */
+.class-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #edf0f5;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(33, 37, 41, 0.05);
+    transition: all 0.25s ease;
+}
+
+.class-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #0d6efd, #6610f2, #d63384);
+}
+
+.class-card:hover {
+    transform: translateY(-5px);
+    border-color: #dcd3ff;
+    box-shadow: 0 12px 28px rgba(102, 16, 242, 0.11);
+}
+
+.class-card .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+/* Class Icon */
+.class-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #e8f0ff, #f0e9ff);
+    color: #6610f2;
+    font-size: 23px;
+    transition: all 0.25s ease;
+}
+
+.class-card:hover .class-icon {
+    color: #fff;
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    transform: scale(1.05);
+}
+
+/* Assigned Badge */
+.assigned-badge {
+    padding: 8px 11px;
+    border-radius: 20px;
+    color: #198754;
+    background: #e7f8ef;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Class Details */
+.class-label {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #939bab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.class-grade {
+    margin-bottom: 12px;
+    color: #252b36;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.section-info {
+    display: flex;
+    align-items: center;
+    color: #697386;
+    font-size: 13px;
+}
+
+.section-info i {
+    color: #6610f2;
+}
+
+/* Card Footer */
+.class-card-footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid #edf0f5;
+    color: #8a94a6;
+    font-size: 12px;
+}
+
+.class-card-footer i {
+    color: #0d6efd;
+}
+
+/* Empty State */
+.empty-state-card {
+    border: 1px solid #edf0f5;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #fff, #faf9ff);
+    box-shadow: 0 5px 20px rgba(33, 37, 41, 0.045);
+}
+
+.empty-state-card .card-body {
+    padding: 55px 20px;
+}
+
+.empty-state-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 22px;
+    color: #6610f2;
+    background: linear-gradient(135deg, #e8f0ff, #f0e9ff);
+    font-size: 31px;
+}
+
+.empty-state-card h5 {
+    color: #252b36;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.empty-state-card p {
+    max-width: 430px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .my-classes-container {
+        padding: 18px;
+    }
+
+    .page-header h2 {
+        font-size: 23px;
+    }
+
+    .class-card .card-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .my-classes-container {
+        padding: 14px;
+    }
+
+    .page-title-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+    }
+
+    .page-header h2 {
+        font-size: 21px;
+    }
+
+    .class-card .card-body {
+        padding: 18px;
+    }
+
+    .empty-state-card .card-body {
+        padding: 40px 18px;
+    }
+}

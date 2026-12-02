@@ -1,19 +1,19 @@
-
-<div class="container-fluid p-3 p-md-4">
+<div class="container-fluid attendance-page p-3 p-md-4">
 
   <!-- Page Header -->
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
+      <div class="page-title-icon mb-2">
+        <i class="fas fa-clipboard-check"></i>
+      </div>
       <h2 class="fw-bold mb-1">Student Attendance</h2>
       <p class="text-secondary mb-0">
         Manage attendance for your assigned classes
       </p>
     </div>
 
-    <button class="btn btn-outline-primary"
-            (click)="onDateChange()"
-            [disabled]="loadingStudents">
-      <i class="fas fa-sync-alt me-2"></i>
+    <button class="btn btn-refresh" (click)="onDateChange()" [disabled]="loadingStudents">
+      <i class="fas fa-sync-alt me-2" [class.fa-spin]="loadingStudents"></i>
       Refresh
     </button>
   </div>
@@ -22,42 +22,42 @@
   <div class="row g-3 mb-4">
 
     <div class="col-md-4">
-      <div class="card border-0 shadow-sm h-100">
+      <div class="card summary-card total-card h-100">
         <div class="card-body d-flex align-items-center gap-3">
-          <div class="rounded-circle bg-primary-subtle text-primary p-3">
-            <i class="fas fa-users fa-lg"></i>
+          <div class="summary-icon">
+            <i class="fas fa-users"></i>
           </div>
           <div>
-            <h4 class="fw-bold mb-0">{{ students.length }}</h4>
-            <small class="text-secondary">Total Students</small>
+            <h4 class="fw-bold mb-1">{{ students.length }}</h4>
+            <small>Total Students</small>
           </div>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="card border-0 shadow-sm h-100">
+      <div class="card summary-card present-card h-100">
         <div class="card-body d-flex align-items-center gap-3">
-          <div class="rounded-circle bg-success-subtle text-success p-3">
-            <i class="fas fa-user-check fa-lg"></i>
+          <div class="summary-icon">
+            <i class="fas fa-user-check"></i>
           </div>
           <div>
-            <h4 class="fw-bold mb-0">{{ presentCount }}</h4>
-            <small class="text-secondary">Present</small>
+            <h4 class="fw-bold mb-1">{{ presentCount }}</h4>
+            <small>Present</small>
           </div>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="card border-0 shadow-sm h-100">
+      <div class="card summary-card absent-card h-100">
         <div class="card-body d-flex align-items-center gap-3">
-          <div class="rounded-circle bg-danger-subtle text-danger p-3">
-            <i class="fas fa-user-times fa-lg"></i>
+          <div class="summary-icon">
+            <i class="fas fa-user-times"></i>
           </div>
           <div>
-            <h4 class="fw-bold mb-0">{{ absentCount }}</h4>
-            <small class="text-secondary">Absent</small>
+            <h4 class="fw-bold mb-1">{{ absentCount }}</h4>
+            <small>Absent</small>
           </div>
         </div>
       </div>
@@ -66,77 +66,86 @@
   </div>
 
   <!-- Messages -->
-  <div class="alert alert-danger" *ngIf="errorMessage">
+  <div class="alert alert-danger custom-alert" *ngIf="errorMessage">
+    <i class="fas fa-exclamation-circle me-2"></i>
     {{ errorMessage }}
   </div>
 
-  <div class="alert alert-success" *ngIf="successMessage">
+  <div class="alert alert-success custom-alert" *ngIf="successMessage">
+    <i class="fas fa-check-circle me-2"></i>
     {{ successMessage }}
   </div>
 
   <!-- Attendance Card -->
-  <div class="card border-0 shadow-sm">
+  <div class="card attendance-card">
 
-    <div class="card-header bg-white py-3">
-      <h5 class="fw-bold mb-0">Student Attendance</h5>
+    <div class="card-header attendance-card-header">
+      <div class="d-flex align-items-center gap-3">
+        <div class="section-icon">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <div>
+          <h5 class="fw-bold mb-1">Student Attendance</h5>
+          <p class="mb-0">Select a class and date to manage attendance</p>
+        </div>
+      </div>
     </div>
 
-    <div class="card-body">
+    <div class="card-body p-3 p-md-4">
 
       <!-- Filters -->
-      <div class="row g-3 mb-4">
+      <div class="filter-section mb-4">
+        <div class="row g-3">
 
-        <div class="col-md-4">
-          <label class="form-label fw-semibold">Select Class</label>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">
+              <i class="fas fa-chalkboard me-2"></i>Select Class
+            </label>
 
-          <select class="form-select"
-                  [(ngModel)]="selectedClassId"
-                  (ngModelChange)="onClassChange()"
-                  [disabled]="loadingClasses">
+            <select class="form-select" [(ngModel)]="selectedClassId" (ngModelChange)="onClassChange()"
+              [disabled]="loadingClasses">
 
-            <option [ngValue]="null">-- Select Class --</option>
+              <option [ngValue]="null">-- Select Class --</option>
 
-            <option *ngFor="let classItem of assignedClasses"
-                    [ngValue]="classItem.schoolClassId">
-              {{ classItem.grade }} - {{ classItem.section }}
-            </option>
+              <option *ngFor="let classItem of assignedClasses" [ngValue]="classItem.schoolClassId">
+                {{ classItem.grade }} - {{ classItem.section }}
+              </option>
 
-          </select>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">
+              <i class="fas fa-calendar-alt me-2"></i>Academic Year
+            </label>
+
+            <select class="form-select" [(ngModel)]="selectedAcademicYearId" (ngModelChange)="onAcademicYearChange()"
+              [disabled]="!academicYears.length">
+
+              <option [ngValue]="null">-- Select Academic Year --</option>
+
+              <option *ngFor="let year of academicYears" [ngValue]="year.academicYearId">
+                {{ year.academicYearName }}
+              </option>
+
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">
+              <i class="fas fa-calendar-day me-2"></i>Attendance Date
+            </label>
+
+            <input type="date" class="form-control" [(ngModel)]="attendanceDate" (change)="onDateChange()">
+          </div>
+
         </div>
-
-        <div class="col-md-4">
-          <label class="form-label fw-semibold">Academic Year</label>
-
-          <select class="form-select"
-                  [(ngModel)]="selectedAcademicYearId"
-                  (ngModelChange)="onAcademicYearChange()"
-                  [disabled]="!academicYears.length">
-
-            <option [ngValue]="null">-- Select Academic Year --</option>
-
-            <option *ngFor="let year of academicYears"
-                    [ngValue]="year.academicYearId">
-              {{ year.academicYearName }}
-            </option>
-
-          </select>
-        </div>
-
-        <div class="col-md-4">
-          <label class="form-label fw-semibold">Attendance Date</label>
-
-          <input type="date"
-                 class="form-control"
-                 [(ngModel)]="attendanceDate"
-                 (change)="onDateChange()">
-        </div>
-
       </div>
 
       <!-- Loading -->
       <div class="text-center py-5" *ngIf="loadingStudents">
-        <div class="spinner-border text-primary"></div>
-        <p class="text-secondary mt-2 mb-0">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="text-secondary mt-3 mb-0">
           Loading attendance...
         </p>
       </div>
@@ -144,28 +153,25 @@
       <!-- Student List -->
       <div *ngIf="!loadingStudents && students.length > 0">
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div class="student-list-toolbar d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
 
           <div>
             <h6 class="fw-bold mb-1">
               Student List ({{ students.length }})
             </h6>
             <small class="text-secondary">
+              <i class="fas fa-info-circle me-1"></i>
               Unmarked: {{ unmarkedCount }}
             </small>
           </div>
 
-          <div class="d-flex gap-2">
-            <button class="btn btn-sm btn-outline-success"
-                    type="button"
-                    (click)="markAll(true)">
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-sm btn-outline-success mark-all-btn" type="button" (click)="markAll(true)">
               <i class="fas fa-check me-1"></i>
               All Present
             </button>
 
-            <button class="btn btn-sm btn-outline-danger"
-                    type="button"
-                    (click)="markAll(false)">
+            <button class="btn btn-sm btn-outline-danger mark-all-btn" type="button" (click)="markAll(false)">
               <i class="fas fa-times me-1"></i>
               All Absent
             </button>
@@ -173,10 +179,10 @@
 
         </div>
 
-        <div class="table-responsive">
-          <table class="table table-hover align-middle">
+        <div class="table-responsive attendance-table-wrapper">
+          <table class="table table-hover align-middle mb-0 attendance-table">
 
-            <thead class="table-light">
+            <thead>
               <tr>
                 <th style="width: 70px;">#</th>
                 <th>Student Name</th>
@@ -187,9 +193,10 @@
             <tbody>
               <tr *ngFor="let student of students; let i = index">
 
-                <td>{{ i + 1 }}</td>
+                <td class="text-secondary">{{ i + 1 }}</td>
 
-                <td class="fw-semibold">
+                <td class="fw-semibold student-name">
+                  <i class="fas fa-user-circle me-2 student-avatar"></i>
                   {{ student.studentName }}
                 </td>
 
@@ -197,23 +204,20 @@
 
                   <!-- Already marked and not editing -->
                   <div *ngIf="student.isMarked && !student.isEditing"
-                       class="d-flex justify-content-center align-items-center gap-2">
+                    class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
 
-                    <span *ngIf="student.isPresent"
-                          class="badge bg-success px-3 py-2">
+                    <span *ngIf="student.isPresent" class="badge attendance-status present-status">
                       <i class="fas fa-check me-1"></i>
                       Present
                     </span>
 
-                    <span *ngIf="!student.isPresent"
-                          class="badge bg-danger px-3 py-2">
+                    <span *ngIf="!student.isPresent" class="badge attendance-status absent-status">
                       <i class="fas fa-times me-1"></i>
                       Absent
                     </span>
 
-                    <button class="btn btn-sm btn-outline-primary"
-                            type="button"
-                            (click)="editAttendance(student)">
+                    <button class="btn btn-sm btn-outline-primary edit-attendance-btn" type="button"
+                      (click)="editAttendance(student)">
                       <i class="fas fa-edit me-1"></i>
                       Edit
                     </button>
@@ -221,23 +225,16 @@
                   </div>
 
                   <!-- Unmarked or editing -->
-                  <div *ngIf="!student.isMarked || student.isEditing"
-                       class="btn-group" role="group">
+                  <div *ngIf="!student.isMarked || student.isEditing" class="btn-group attendance-toggle" role="group">
 
-                    <button type="button"
-                            class="btn btn-sm"
-                            [class.btn-success]="student.isPresent"
-                            [class.btn-outline-success]="!student.isPresent"
-                            (click)="student.isPresent = true">
+                    <button type="button" class="btn btn-sm" [class.btn-success]="student.isPresent"
+                      [class.btn-outline-success]="!student.isPresent" (click)="student.isPresent = true">
                       <i class="fas fa-check me-1"></i>
                       Present
                     </button>
 
-                    <button type="button"
-                            class="btn btn-sm"
-                            [class.btn-danger]="!student.isPresent"
-                            [class.btn-outline-danger]="student.isPresent"
-                            (click)="student.isPresent = false">
+                    <button type="button" class="btn btn-sm" [class.btn-danger]="!student.isPresent"
+                      [class.btn-outline-danger]="student.isPresent" (click)="student.isPresent = false">
                       <i class="fas fa-times me-1"></i>
                       Absent
                     </button>
@@ -253,18 +250,14 @@
         </div>
 
         <!-- Save Button -->
-        <div class="d-flex justify-content-end mt-3">
-          <button class="btn btn-primary px-4"
-                  type="button"
-                  (click)="saveAttendance()"
-                  [disabled]="saving || !students.length">
+        <div class="d-flex justify-content-end mt-4">
+          <button class="btn btn-primary save-attendance-btn" type="button" (click)="saveAttendance()"
+            [disabled]="saving || !students.length">
 
-            <span *ngIf="saving"
-                  class="spinner-border spinner-border-sm me-2">
+            <span *ngIf="saving" class="spinner-border spinner-border-sm me-2">
             </span>
 
-            <i *ngIf="!saving"
-               class="fas fa-save me-2"></i>
+            <i *ngIf="!saving" class="fas fa-save me-2"></i>
 
             {{ saving ? 'Saving...' : 'Save Attendance' }}
           </button>
@@ -273,15 +266,16 @@
       </div>
 
       <!-- Empty State -->
-      <div class="text-center py-5"
-           *ngIf="!loadingStudents &&
+      <div class="text-center py-5 empty-state" *ngIf="!loadingStudents &&
                   selectedClassId &&
                   selectedAcademicYearId &&
                   students.length === 0">
 
-        <i class="fas fa-user-graduate fa-3x text-secondary mb-3"></i>
+        <div class="empty-icon">
+          <i class="fas fa-user-graduate"></i>
+        </div>
 
-        <h6 class="fw-semibold">No Students Found</h6>
+        <h6 class="fw-bold mt-3">No Students Found</h6>
 
         <p class="text-secondary mb-0">
           No active enrollments are available for this academic year.
@@ -290,12 +284,13 @@
       </div>
 
       <!-- Initial State -->
-      <div class="text-center py-5"
-           *ngIf="!loadingClasses && !selectedClassId">
+      <div class="text-center py-5 empty-state" *ngIf="!loadingClasses && !selectedClassId">
 
-        <i class="fas fa-chalkboard-teacher fa-3x text-secondary mb-3"></i>
+        <div class="empty-icon">
+          <i class="fas fa-chalkboard-teacher"></i>
+        </div>
 
-        <h6 class="fw-semibold">Select a Class</h6>
+        <h6 class="fw-bold mt-3">Select a Class</h6>
 
         <p class="text-secondary mb-0">
           Choose one of your assigned classes to load students.

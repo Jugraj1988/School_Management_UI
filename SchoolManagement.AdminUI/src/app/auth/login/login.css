@@ -1,25 +1,564 @@
-:host {
-  display: block;
+/* =====================================
+   LOGIN PAGE
+===================================== */
+
+.login-page {
   min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px 20px;
+
+  background:
+    radial-gradient(circle at 10% 10%,
+      rgba(13, 110, 253, 0.10),
+      transparent 30%),
+    radial-gradient(circle at 90% 15%,
+      rgba(214, 51, 132, 0.08),
+      transparent 28%),
+    radial-gradient(circle at 50% 100%,
+      rgba(102, 16, 242, 0.06),
+      transparent 35%),
+    linear-gradient(135deg,
+      #f8f9ff 0%,
+      #f8f9fc 50%,
+      #fdf8fc 100%);
 }
 
-.card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
 }
 
-.card:hover {
-  transform: translateY(-3px);
+
+/* =====================================
+   LOGIN CARD
+===================================== */
+
+.login-card {
+  position: relative;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+
+  border-radius: 18px !important;
+
+  box-shadow:
+    0 20px 50px rgba(31, 38, 135, 0.09),
+    0 6px 18px rgba(0, 0, 0, 0.04) !important;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.form-control:focus {
-  box-shadow: none;
-  border-color: #0d6efd;
+.login-card:hover {
+  box-shadow:
+    0 25px 55px rgba(31, 38, 135, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.05) !important;
 }
 
-.input-group-text {
-  border-right: 0;
+
+/* =====================================
+   TOP GRADIENT BORDER
+===================================== */
+
+.login-top-border {
+  height: 5px;
+
+  background:
+    linear-gradient(90deg,
+      #0d6efd 0%,
+      #6610f2 55%,
+      #d63384 100%);
 }
 
-.input-group .form-control {
-  border-left: 0;
+
+/* =====================================
+   HEADER
+===================================== */
+
+.login-header h2 {
+  color: #344767;
+
+  font-size: 25px;
+  font-weight: 700;
+
+  letter-spacing: -0.5px;
+}
+
+.login-header p {
+  color: #8392ab;
+
+  font-size: 13px;
+}
+
+
+/* =====================================
+   SCHOOL ICON
+===================================== */
+
+.login-icon-wrapper {
+  width: 76px;
+  height: 76px;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(135deg,
+      rgba(13, 110, 253, 0.12),
+      rgba(102, 16, 242, 0.12),
+      rgba(214, 51, 132, 0.10));
+
+  border: 1px solid rgba(102, 16, 242, 0.08);
+
+  box-shadow:
+    0 8px 20px rgba(102, 16, 242, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.login-icon-wrapper i {
+  font-size: 38px;
+
+  background:
+    linear-gradient(135deg,
+      #0d6efd,
+      #6610f2,
+      #d63384);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.login-card:hover .login-icon-wrapper {
+  transform: translateY(-3px) scale(1.03);
+
+  box-shadow:
+    0 12px 25px rgba(102, 16, 242, 0.12);
+}
+
+
+/* =====================================
+   FORM LABELS
+===================================== */
+
+.login-card .form-label {
+  display: block;
+
+  color: #344767;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  margin-bottom: 9px;
+}
+
+
+/* =====================================
+   INPUT GROUP
+===================================== */
+
+.login-card .input-group {
+  align-items: stretch;
+}
+
+
+/* =====================================
+   INPUT ICON
+===================================== */
+
+.login-input-icon {
+  width: 48px;
+
+  justify-content: center;
+
+  border: 1px solid #dce1e8;
+  border-right: none;
+
+  border-radius: 9px 0 0 9px;
+
+  background:
+    linear-gradient(135deg,
+      #f8f9fc,
+      #f3f5fa) !important;
+
+  color: #8392ab;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.login-card .input-group:focus-within .login-input-icon {
+  color: #6610f2;
+
+  background:
+    linear-gradient(135deg,
+      #f0f4ff,
+      #f7f0ff) !important;
+}
+
+
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+.login-card .form-control {
+  height: 48px;
+
+  padding: 10px 14px;
+
+  border: 1px solid #dce1e8;
+
+  border-left: none;
+
+  border-radius: 0 9px 9px 0;
+
+  background: #ffffff;
+
+  color: #344767;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.login-card .form-control::placeholder {
+  color: #a0aec0;
+
+  font-size: 13px;
+}
+
+.login-card .form-control:hover {
+  border-color: #b9c3d2;
+}
+
+.login-card .form-control:focus {
+  border-color: #6610f2;
+
+  box-shadow:
+    0 0 0 3px rgba(102, 16, 242, 0.08),
+    0 4px 12px rgba(102, 16, 242, 0.04);
+
+  z-index: 2;
+}
+
+
+/* =====================================
+   INVALID INPUT
+===================================== */
+
+.login-card .form-control.is-invalid {
+  border-color: #dc3545;
+}
+
+.login-card .form-control.is-invalid:focus {
+  box-shadow:
+    0 0 0 3px rgba(220, 53, 69, 0.10);
+}
+
+
+/* =====================================
+   VALIDATION
+===================================== */
+
+.validation-message {
+  margin-top: 7px;
+
+  color: #dc3545;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* =====================================
+   ALERTS
+===================================== */
+
+.login-alert {
+  display: flex;
+  align-items: center;
+
+  border: none !important;
+
+  border-radius: 10px;
+
+  padding: 12px 14px;
+
+  margin-bottom: 15px;
+
+  font-size: 13px;
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.035);
+}
+
+.login-alert-danger {
+  background:
+    linear-gradient(135deg,
+      #fff0f0,
+      #fff7f7);
+
+  color: #dc3545;
+}
+
+.login-alert-success {
+  background:
+    linear-gradient(135deg,
+      #e8f8ef,
+      #f2fbf6);
+
+  color: #198754;
+}
+
+
+/* =====================================
+   LOGIN BUTTON
+===================================== */
+
+.login-button {
+  min-height: 50px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border: none !important;
+
+  border-radius: 10px !important;
+
+  background:
+    linear-gradient(135deg,
+      #0d6efd 0%,
+      #6610f2 55%,
+      #d63384 100%) !important;
+
+  color: #ffffff !important;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  box-shadow:
+    0 6px 16px rgba(102, 16, 242, 0.16);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* Button shine */
+
+.login-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 60%;
+  height: 100%;
+
+  background:
+    linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.20),
+      transparent);
+
+  transform: skewX(-20deg);
+
+  transition: left 0.6s ease;
+}
+
+.login-button:hover:not(:disabled)::before {
+  left: 140%;
+}
+
+.login-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 9px 24px rgba(102, 16, 242, 0.24),
+    0 4px 10px rgba(13, 110, 253, 0.10);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+
+  cursor: not-allowed;
+}
+
+
+/* =====================================
+   SPINNER
+===================================== */
+
+.login-button .spinner-border {
+  width: 15px;
+  height: 15px;
+
+  border-width: 2px;
+
+  vertical-align: middle;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.login-footer {
+  color: #8392ab;
+
+  font-size: 11px;
+}
+
+.login-footer small {
+  font-size: 11px;
+}
+
+.login-footer i {
+  color: #198754;
+}
+
+
+/* =====================================
+   FOOTER LINE
+===================================== */
+
+.footer-line {
+  width: 45px;
+  height: 2px;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(90deg,
+      #0d6efd,
+      #6610f2,
+      #d63384);
+}
+
+
+/* =====================================
+   PURPLE UTILITY
+===================================== */
+
+.text-purple {
+  color: #6610f2 !important;
+}
+
+
+/* =====================================
+   FOCUS ACCESSIBILITY
+===================================== */
+
+.login-card input:focus-visible,
+.login-card button:focus-visible {
+  outline: 2px solid rgba(102, 16, 242, 0.25);
+
+  outline-offset: 2px;
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 576px) {
+
+  .login-page {
+    padding: 22px 14px;
+  }
+
+  .login-card .card-body {
+    padding: 24px !important;
+  }
+
+  .login-icon-wrapper {
+    width: 68px;
+    height: 68px;
+  }
+
+  .login-icon-wrapper i {
+    font-size: 34px;
+  }
+
+  .login-header h2 {
+    font-size: 22px;
+  }
+
+  .login-header p {
+    font-size: 12px;
+  }
+
+  .login-card .form-control {
+    height: 46px;
+  }
+
+  .login-button {
+    min-height: 48px;
+  }
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+
+  .login-page {
+    padding: 18px 10px;
+  }
+
+  .login-card .card-body {
+    padding: 20px !important;
+  }
+
+  .login-header h2 {
+    font-size: 20px;
+  }
+
+  .login-card .form-label {
+    font-size: 12px;
+  }
+
+  .login-card .form-control {
+    font-size: 13px;
+  }
+
+  .login-input-icon {
+    width: 44px;
+  }
 }

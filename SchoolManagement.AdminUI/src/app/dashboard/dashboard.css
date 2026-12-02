@@ -1,23 +1,799 @@
-:host {
-  display: block;
-  width: 100%;
-  min-width: 0;
+/* =====================================
+   DASHBOARD PAGE
+===================================== */
+
+.dashboard-page {
+  min-height: 100%;
+
+  background:
+    radial-gradient(circle at 5% 5%,
+      rgba(13, 110, 253, 0.045),
+      transparent 25%),
+    radial-gradient(circle at 95% 10%,
+      rgba(214, 51, 132, 0.04),
+      transparent 25%);
+
+  color: #344767;
 }
 
+
+/* =====================================
+   DASHBOARD HEADER
+===================================== */
+
+.dashboard-header {
+  position: relative;
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(135deg,
+      #0d6efd 0%,
+      #6610f2 55%,
+      #d63384 100%);
+
+  box-shadow:
+    0 12px 30px rgba(102, 16, 242, 0.12);
+}
+
+.dashboard-header::before {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  right: -90px;
+  top: -120px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-header::after {
+  content: "";
+
+  position: absolute;
+
+  width: 140px;
+  height: 140px;
+
+  right: 150px;
+  bottom: -110px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dashboard-header>div {
+  position: relative;
+  z-index: 2;
+}
+
+.dashboard-header h2 {
+  font-size: 24px;
+
+  letter-spacing: -0.4px;
+}
+
+.dashboard-header p {
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 13px;
+}
+
+
+/* =====================================
+   HEADER ICON
+===================================== */
+
+.dashboard-header-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.16);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(8px);
+
+  font-size: 24px;
+}
+
+
+/* =====================================
+   REFRESH BUTTON
+===================================== */
+
+.dashboard-refresh-btn {
+  min-width: 110px;
+
+  padding: 9px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.dashboard-refresh-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.20);
+
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+.dashboard-refresh-btn:disabled {
+  opacity: 0.65;
+}
+
+
+/* =====================================
+   ALERT
+===================================== */
+
+.dashboard-alert {
+  display: flex;
+  align-items: center;
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 12px 15px;
+
+  font-size: 13px;
+}
+
+.dashboard-alert-danger {
+  color: #dc3545;
+
+  background:
+    linear-gradient(135deg,
+      #fff0f0,
+      #fff7f7);
+}
+
+
+/* =====================================
+   STATISTIC CARDS
+===================================== */
+
+.dashboard-stat-card {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 14px !important;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 5px 18px rgba(31, 38, 135, 0.055);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.dashboard-stat-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 80px;
+  height: 80px;
+
+  right: -35px;
+  bottom: -35px;
+
+  border-radius: 50%;
+
+  opacity: 0.07;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 28px rgba(31, 38, 135, 0.09);
+}
+
+.dashboard-stat-card .card-body {
+  padding: 20px;
+}
+
+
+/* =====================================
+   STAT ICON
+===================================== */
+
+.stat-icon {
+  width: 55px;
+  height: 55px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  font-size: 21px;
+}
+
+
+/* Schools */
+
+.stat-schools .stat-icon {
+  color: #0d6efd;
+
+  background: rgba(13, 110, 253, 0.10);
+}
+
+.stat-schools::after {
+  background: #0d6efd;
+}
+
+
+/* Users */
+
+.stat-users .stat-icon {
+  color: #6610f2;
+
+  background: rgba(102, 16, 242, 0.10);
+}
+
+.stat-users::after {
+  background: #6610f2;
+}
+
+
+/* Active */
+
+.stat-active .stat-icon {
+  color: #198754;
+
+  background: rgba(25, 135, 84, 0.10);
+}
+
+.stat-active::after {
+  background: #198754;
+}
+
+
+/* Inactive */
+
+.stat-inactive .stat-icon {
+  color: #dc3545;
+
+  background: rgba(220, 53, 69, 0.10);
+}
+
+.stat-inactive::after {
+  background: #dc3545;
+}
+
+
+/* =====================================
+   STAT TEXT
+===================================== */
+
+.stat-label {
+  color: #8392ab;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.3px;
+}
+
+.stat-value {
+  color: #344767;
+
+  font-size: 26px;
+
+  line-height: 1;
+}
+
+.dashboard-stat-card small {
+  color: #a0aec0;
+
+  font-size: 11px;
+}
+
+
+/* =====================================
+   GENERAL DASHBOARD CARD
+===================================== */
+
+.dashboard-card {
+  overflow: hidden;
+
+  border-radius: 15px !important;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 5px 18px rgba(31, 38, 135, 0.055) !important;
+}
+
+
+/* =====================================
+   CARD HEADER
+===================================== */
+
+.dashboard-card-header {
+  padding: 18px 20px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.dashboard-card-header h5 {
+  color: #344767;
+
+  font-size: 16px;
+}
+
+.dashboard-card-header p {
+  font-size: 11px;
+}
+
+
+/* =====================================
+   SECTION ICON
+===================================== */
+
+.section-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  color: #6610f2;
+
+  background:
+    linear-gradient(135deg,
+      rgba(13, 110, 253, 0.10),
+      rgba(102, 16, 242, 0.10));
+}
+
+
+/* =====================================
+   VIEW ALL BUTTON
+===================================== */
+
+.view-all-btn {
+  border-radius: 8px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =====================================
+   DASHBOARD TABLE
+===================================== */
+
+.dashboard-table {
+  color: #344767;
+
+  font-size: 13px;
+}
+
+.dashboard-table thead th {
+  color: #8392ab;
+
+  background: #fafbfc;
+
+  border-bottom: 1px solid #edf0f5;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.3px;
+}
+
+.dashboard-table tbody td {
+  padding-top: 13px;
+  padding-bottom: 13px;
+
+  border-color: #f0f2f6;
+}
+
+.dashboard-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.dashboard-table tbody tr:hover {
+  background: #fafbff;
+}
+
+
+/* =====================================
+   USER ID
+===================================== */
+
+.user-id {
+  color: #8392ab;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =====================================
+   USER AVATAR
+===================================== */
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  color: #6610f2;
+
+  background:
+    linear-gradient(135deg,
+      rgba(13, 110, 253, 0.10),
+      rgba(102, 16, 242, 0.10));
+
+  font-size: 13px;
+}
+
+
+/* =====================================
+   USER EMAIL
+===================================== */
+
+.user-email {
+  color: #667085;
+
+  font-size: 12px;
+}
+
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+}
+
+
+/* Active */
+
+.status-active {
+  color: #198754;
+
+  background: rgba(25, 135, 84, 0.09);
+}
+
+.status-active .status-dot {
+  background: #198754;
+}
+
+
+/* Inactive */
+
+.status-inactive {
+  color: #dc3545;
+
+  background: rgba(220, 53, 69, 0.09);
+}
+
+.status-inactive .status-dot {
+  background: #dc3545;
+}
+
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.dashboard-empty-state {
+  min-height: 190px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  color: #8392ab;
+
+  background: #f4f6f9;
+
+  font-size: 22px;
+}
+
+
+/* =====================================
+   QUICK ACTIONS
+===================================== */
+
+.quick-actions-section h5 {
+  color: #344767;
+
+  font-size: 16px;
+}
+
+.quick-actions-section>div>p {
+  font-size: 12px;
+}
+
+
+/* =====================================
+   QUICK ACTION CARD
+===================================== */
+
 .quick-action-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 14px !important;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 5px 18px rgba(31, 38, 135, 0.055);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .quick-action-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+
+  box-shadow:
+    0 12px 28px rgba(31, 38, 135, 0.09);
 }
 
-.table th {
-  white-space: nowrap;
+.quick-action-card .card-body {
+  padding: 19px;
+}
+
+
+/* =====================================
+   QUICK ACTION ICONS
+===================================== */
+
+.quick-action-icon {
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+
+  font-size: 19px;
+}
+
+
+/* Schools */
+
+.schools-icon {
+  color: #0d6efd;
+
+  background: rgba(13, 110, 253, 0.10);
+}
+
+
+/* Users */
+
+.users-icon {
+  color: #6610f2;
+
+  background: rgba(102, 16, 242, 0.10);
+}
+
+
+/* =====================================
+   QUICK ACTION ARROW
+===================================== */
+
+.quick-action-arrow {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #0d6efd;
+
+  background: rgba(13, 110, 253, 0.07);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.quick-action-card:hover .quick-action-arrow {
+  transform: translateX(3px);
+
+  background: rgba(13, 110, 253, 0.12);
+}
+
+
+/* =====================================
+   LOADING
+===================================== */
+
+.dashboard-loading .spinner-border {
+  width: 30px;
+  height: 30px;
+
+  border-width: 3px;
+}
+
+.dashboard-loading p {
   font-size: 13px;
 }
 
-.table td {
-  font-size: 14px;
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .dashboard-header {
+    padding: 20px !important;
+  }
+
+  .dashboard-header h2 {
+    font-size: 21px;
+  }
+
+  .dashboard-header-icon {
+    width: 50px;
+    height: 50px;
+
+    font-size: 20px;
+  }
+
+  .dashboard-refresh-btn {
+    width: 100%;
+  }
+
+  .dashboard-card-header {
+    padding: 16px;
+  }
+
+  .dashboard-table {
+    min-width: 600px;
+  }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 576px) {
+
+  .dashboard-page {
+    padding: 14px !important;
+  }
+
+  .dashboard-header {
+    border-radius: 14px !important;
+  }
+
+  .dashboard-header-icon {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 12px;
+  }
+
+  .dashboard-header h2 {
+    font-size: 20px;
+  }
+
+  .dashboard-header p {
+    font-size: 12px;
+  }
+
+  .dashboard-stat-card .card-body {
+    padding: 17px;
+  }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+  }
+
+  .stat-value {
+    font-size: 23px;
+  }
+
+  .quick-action-card .card-body {
+    padding: 16px;
+  }
+
 }
