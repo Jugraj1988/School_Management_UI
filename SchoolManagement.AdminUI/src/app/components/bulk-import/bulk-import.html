@@ -1,0 +1,385 @@
+<div class="container-fluid p-3 p-md-4 bulk-import-page">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h3 class="page-title mb-1">
+                <i class="fa-solid fa-file-import me-2"></i>
+                Bulk Import
+            </h3>
+            <p class="text-muted mb-0">
+                Import students and teachers using Excel files.
+            </p>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    <div *ngIf="successMessage" class="alert alert-success alert-dismissible">
+        <i class="fa-solid fa-circle-check me-2"></i>
+        {{ successMessage }}
+        <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible">
+        <i class="fa-solid fa-circle-exclamation me-2"></i>
+        {{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+    </div>
+
+    <!-- Import Type Selection -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-3 p-md-4">
+            <h5 class="section-title mb-3">1. Select Import Type</h5>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <button type="button" class="import-type-card w-100" [class.active]="importType === 'students'"
+                        (click)="selectImportType('students')">
+
+                        <div class="import-type-icon student-icon">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+
+                        <div class="text-start">
+                            <h6 class="mb-1">Import Students</h6>
+                            <small class="text-muted">Upload student records</small>
+                        </div>
+
+                        <i class="fa-solid fa-circle-check ms-auto selection-icon"></i>
+                    </button>
+                </div>
+
+                <div class="col-md-6">
+                    <button type="button" class="import-type-card w-100" [class.active]="importType === 'teachers'"
+                        (click)="selectImportType('teachers')">
+
+                        <div class="import-type-icon teacher-icon">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+
+                        <div class="text-start">
+                            <h6 class="mb-1">Import Teachers</h6>
+                            <small class="text-muted">Upload teacher records</small>
+                        </div>
+
+                        <i class="fa-solid fa-circle-check ms-auto selection-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Template -->
+<div class="template-download-card mb-4">
+
+  <div class="d-flex align-items-center gap-3">
+
+    <div class="template-icon">
+      <i class="fa-solid fa-file-excel"></i>
+    </div>
+
+    <div class="flex-grow-1">
+      <h6 class="mb-1">Download Excel Template</h6>
+
+      <p class="mb-0">
+        Download the empty Excel template, fill in the details,
+        and upload it for bulk import.
+      </p>
+    </div>
+
+    <a
+      *ngIf="importType === 'students'"
+      href="assets/templates/Student_Bulk_Import_Template.xlsx"
+      download="Student_Bulk_Import_Template.xlsx"
+      class="btn btn-outline-success">
+      <i class="fa-solid fa-download me-2"></i>
+      Download
+    </a>
+
+    <a
+      *ngIf="importType === 'teachers'"
+      href="assets/templates/Teacher_Bulk_Import_Template.xlsx"
+      download="Teacher_Bulk_Import_Template.xlsx"
+      class="btn btn-outline-success">
+      <i class="fa-solid fa-download me-2"></i>
+      Download
+    </a>
+
+  </div>
+
+</div>
+
+    <!-- Upload Section -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-3 p-md-4">
+
+            <h5 class="section-title mb-3">2. Upload Excel File</h5>
+
+            <!-- Student Settings -->
+            <div *ngIf="importType === 'students'" class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Class</label>
+                    <select class="form-select" [(ngModel)]="schoolClassId" name="schoolClassId">
+
+                        <option [ngValue]="0">Select Class</option>
+
+                        <option *ngFor="let classItem of classes" [ngValue]="classItem.id">
+                            {{ classItem.grade }} - {{ classItem.section }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Academic Year</label>
+                    <select class="form-select" [(ngModel)]="academicYearId" name="academicYearId">
+
+                        <option [ngValue]="0">Select Academic Year</option>
+
+                        <option *ngFor="let year of academicYears" [ngValue]="year.academicYearId">
+                            {{ year.name }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Common Initial Password</label>
+                    <input type="password" class="form-control" [(ngModel)]="initialPassword"
+                        placeholder="Enter initial password" maxlength="12" autocomplete="new-password">
+
+                    <small class="text-muted">
+                        This password will be assigned to all imported students.
+                    </small>
+                </div>
+            </div>
+
+            <!-- Teacher Password Information -->
+            <div *ngIf="importType === 'teachers'" class="alert alert-info">
+                <i class="fa-solid fa-circle-info me-2"></i>
+                Each teacher must have an individual password in the Excel file.
+            </div>
+
+            <!-- File Input -->
+            <div class="upload-area">
+                <div class="upload-icon mb-3">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+
+                <h6 class="mb-2">Choose Excel File</h6>
+
+                <p class="text-muted small mb-3">
+                    Supported format: .xlsx | Maximum size: 10 MB
+                </p>
+
+                <input type="file" class="form-control" accept=".xlsx" (change)="onFileSelected($event)">
+
+                <div *ngIf="selectedFile" class="selected-file mt-3">
+                    <i class="fa-solid fa-file-excel text-success me-2"></i>
+                    {{ selectedFile.name }}
+                    <span class="text-muted ms-2">
+                        ({{ (selectedFile.size / 1024).toFixed(1) }} KB)
+                    </span>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="button" class="btn btn-primary" [disabled]="!selectedFile || isLoading || isImporting"
+                    (click)="previewImport()">
+
+                    <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+
+                    <i *ngIf="!isLoading" class="fa-solid fa-magnifying-glass me-2"></i>
+
+                    {{ isLoading ? 'Validating...' : 'Preview & Validate' }}
+                </button>
+
+                <button type="button" class="btn btn-outline-secondary" [disabled]="isLoading || isImporting"
+                    (click)="resetImport()">
+                    <i class="fa-solid fa-rotate-left me-2"></i>
+                    Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Summary -->
+    <div *ngIf="previewRows.length > 0" class="mb-4">
+
+        <h5 class="section-title mb-3">3. Import Preview</h5>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-6 col-lg-4">
+                <div class="summary-card">
+                    <span>Total Rows</span>
+                    <h3>{{ totalRows }}</h3>
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <div class="summary-card valid-summary">
+                    <span>Valid Rows</span>
+                    <h3>{{ validRows }}</h3>
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <div class="summary-card invalid-summary">
+                    <span>Invalid Rows</span>
+                    <h3>{{ invalidRows }}</h3>
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Preview Table -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-3 p-md-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-title mb-0">Row Validation Details</h5>
+                    <span class="badge bg-light text-dark">
+                        {{ previewRows.length }} Records
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle table-hover">
+                        <thead>
+                            <tr>
+                                <th>Excel Row</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Error Details</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr *ngFor="let row of previewRows">
+                                <td>{{ row.rowNumber }}</td>
+                                <td class="fw-semibold">{{ row.fullName }}</td>
+                                <td>{{ row.email }}</td>
+
+                                <td>
+                                    <span *ngIf="row.isValid" class="badge bg-success-subtle text-success">
+                                        <i class="fa-solid fa-check me-1"></i>
+                                        Valid
+                                    </span>
+
+                                    <span *ngIf="!row.isValid" class="badge bg-danger-subtle text-danger">
+                                        <i class="fa-solid fa-xmark me-1"></i>
+                                        Invalid
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span *ngIf="row.errorMessage" class="text-danger small">
+                                        {{ row.errorMessage }}
+                                    </span>
+                                    <span *ngIf="!row.errorMessage" class="text-muted">—</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Confirm Import -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+
+                    <div class="text-muted small">
+                        {{ validRows }} valid records are ready for import.
+                    </div>
+
+                    <button type="button" class="btn btn-success" [disabled]="!canImport" (click)="confirmImport()">
+
+                        <span *ngIf="isImporting" class="spinner-border spinner-border-sm me-2"></span>
+
+                        <i *ngIf="!isImporting" class="fa-solid fa-database me-2"></i>
+
+                        {{ isImporting ? 'Importing...' : 'Confirm Import' }}
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Import Result -->
+    <div *ngIf="importResult" class="card border-0 shadow-sm mt-4">
+        <div class="card-body p-3 p-md-4">
+
+            <h5 class="section-title mb-3">
+                <i class="fa-solid fa-clipboard-check me-2"></i>
+                Import Results
+            </h5>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="result-stat">
+                        <span>Total Rows</span>
+                        <h3>{{ importResult.totalRows }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="result-stat text-success">
+                        <span>Successfully Imported</span>
+                        <h3>{{ importResult.successfulImports }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="result-stat text-danger">
+                        <span>Failed Imports</span>
+                        <h3>{{ importResult.failedImports }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <h6 class="fw-semibold mb-3">Import Details</h6>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Excel Row</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Result</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let row of importResult.rows">
+                            <td>{{ row.rowNumber }}</td>
+                            <td>{{ row.fullName }}</td>
+                            <td>{{ row.email }}</td>
+                            <td>
+                                <span [class]="row.isValid
+                  ? 'badge bg-success'
+                  : 'badge bg-danger'">
+                                    {{ row.isValid ? 'Imported' : 'Failed' }}
+                                </span>
+                            </td>
+                            <td>{{ row.errorMessage || 'Successfully imported' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" class="btn btn-outline-primary mt-3" (click)="resetImport()">
+                <i class="fa-solid fa-plus me-2"></i>
+                Start New Import
+            </button>
+
+        </div>
+    </div>
+
+</div>

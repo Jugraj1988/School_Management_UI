@@ -33,6 +33,7 @@ import { SchoolPagesComponent } from './school-admin/school-pages/school-pages';
 import { SchoolPageForm } from './school-admin/school-page-form/school-page-form';
 import { PublicSchoolPage } from './public-website/public-school-page/public-school-page';
 import { WebsiteMenuComponent } from './features/school-admin/website-menu/website-menu';
+import { BulkImportComponent } from './components/bulk-import/bulk-import';
 
 const routes: Routes = [
 
@@ -121,6 +122,8 @@ const routes: Routes = [
         path: 'website-menu',
         component: WebsiteMenuComponent
       },
+      { path: 'bulk-import', 
+        component: BulkImportComponent },
 
       {
         path: '',

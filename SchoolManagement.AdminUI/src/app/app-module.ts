@@ -44,6 +44,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
 import { PublicSchoolPage } from './public-website/public-school-page/public-school-page';
 import { WebsiteMenuComponent } from './features/school-admin/website-menu/website-menu';
 import { ProfileImageComponent } from './shared/profile-image/profile-image';
+import { BulkImportComponent } from './components/bulk-import/bulk-import';
 
 @NgModule({
   declarations: [
@@ -76,6 +77,7 @@ import { ProfileImageComponent } from './shared/profile-image/profile-image';
     PublicSchoolPage,
     WebsiteMenuComponent,
     ProfileImageComponent,
+    BulkImportComponent,
   ],
   imports: [
     BrowserModule,
