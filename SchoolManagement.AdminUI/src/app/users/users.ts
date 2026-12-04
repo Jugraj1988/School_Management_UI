@@ -4,8 +4,10 @@ import {
   OnInit
 } from '@angular/core';
 
+
 import { finalize } from 'rxjs';
 import { User, UserService } from '../core/services/user-services';
+import { environment } from '../enviroments/enviroment';
 
 @Component({
   selector: 'app-users',
@@ -27,7 +29,7 @@ export class Users implements OnInit {
   constructor(
     private userService: UserService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadUsers();
@@ -61,6 +63,11 @@ export class Users implements OnInit {
       });
   }
 
+getProfileImage(imageUrl: string | null | undefined): string {
+  return imageUrl
+    ? `${environment.apiBaseUrl}${imageUrl}`
+    : 'assets/images/default-profile.png';
+}
   filterUsers(): void {
     const search = this.searchText.trim().toLowerCase();
 
@@ -82,51 +89,51 @@ export class Users implements OnInit {
     this.cdr.detectChanges();
   }
 
-toggleUserStatus(user: User): void {
-  this.errorMessage = '';
-  this.successMessage = '';
+  toggleUserStatus(user: User): void {
+    this.errorMessage = '';
+    this.successMessage = '';
 
-  const wasActive = user.isActive;
+    const wasActive = user.isActive;
 
-  const request$ = wasActive
-    ? this.userService.deactivateUser(user.userId)
-    : this.userService.activateUser(user.userId);
+    const request$ = wasActive
+      ? this.userService.deactivateUser(user.userId)
+      : this.userService.activateUser(user.userId);
 
-  request$
-    .pipe(
-      finalize(() => {
-        this.cdr.detectChanges();
-      })
-    )
-    .subscribe({
-      next: success => {
-        if (!success) {
-          this.errorMessage = 'Unable to update user status.';
+    request$
+      .pipe(
+        finalize(() => {
           this.cdr.detectChanges();
-          return;
+        })
+      )
+      .subscribe({
+        next: success => {
+          if (!success) {
+            this.errorMessage = 'Unable to update user status.';
+            this.cdr.detectChanges();
+            return;
+          }
+
+          user.isActive = !wasActive;
+
+          this.filterUsers();
+
+          this.successMessage = wasActive
+            ? 'User deactivated successfully.'
+            : 'User activated successfully.';
+
+          this.cdr.detectChanges();
+        },
+        error: error => {
+          this.errorMessage =
+            error?.error?.Message ||
+            error?.error?.message ||
+            error?.error?.title ||
+            'Unable to update user status.';
+
+          this.cdr.detectChanges();
         }
-
-        user.isActive = !wasActive;
-
-        this.filterUsers();
-
-        this.successMessage = wasActive
-          ? 'User deactivated successfully.'
-          : 'User activated successfully.';
-
-        this.cdr.detectChanges();
-      },
-      error: error => {
-        this.errorMessage =
-          error?.error?.Message ||
-          error?.error?.message ||
-          error?.error?.title ||
-          'Unable to update user status.';
-
-        this.cdr.detectChanges();
-      }
-    });
-}
+      });
+  }
 
 
   clearFilters(): void {

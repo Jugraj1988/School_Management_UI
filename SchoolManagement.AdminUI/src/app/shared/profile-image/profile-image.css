@@ -1,0 +1,174 @@
+
+.profile-image-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 15px;
+}
+
+.profile-image-preview {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #dee2e6;
+  margin-bottom: 15px;
+  background-color: #f8f9fa;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-image-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.existing-images-section {
+  width: 100%;
+}
+
+.existing-images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+  gap: 12px;
+}
+
+.existing-image-item {
+  position: relative;
+  width: 75px;
+  height: 75px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.existing-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.existing-image-item.selected {
+  border-color: #0d6efd;
+}
+
+.selected-icon {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  color: #0d6efd;
+  background: white;
+  border-radius: 50%;
+}
+
+.profile-image-preview {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: visible;
+  border: 3px solid #dee2e6;
+  margin-bottom: 15px;
+  background-color: #f8f9fa;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Edit camera button */
+.profile-image-edit {
+  position: absolute;
+  right: -5px;
+  bottom: 5px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #0d6efd;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.profile-image-edit:hover {
+  background: #0b5ed7;
+}
+
+/* Modal options */
+.profile-image-options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+
+/* Existing images */
+.existing-images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 85px));
+  gap: 15px;
+}
+
+.existing-image-item {
+  position: relative;
+  width: 85px;
+  height: 85px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.existing-image-item:hover {
+  border-color: #0d6efd;
+}
+
+.existing-image-item.selected {
+  border-color: #0d6efd;
+}
+
+.existing-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selected-icon {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  color: #0d6efd;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Newly selected image */
+.upload-preview {
+  text-align: center;
+}
+
+.selected-image-preview {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #dee2e6;
+}

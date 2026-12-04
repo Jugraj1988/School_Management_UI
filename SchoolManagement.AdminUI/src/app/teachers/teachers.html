@@ -363,100 +363,128 @@
     </div>
 
     <!-- Teacher Table -->
-    <div class="table-responsive" *ngIf="!loading">
+    <!-- Teacher Profile Grid -->
+    <div class="teacher-grid-container" *ngIf="!loading">
 
-      <table class="table table-hover align-middle mb-0 teacher-table"
-        *ngIf="filteredTeachers.length > 0; else noTeachers">
+      <div class="row g-4" *ngIf="filteredTeachers.length > 0; else noTeachers">
 
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Teacher Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Qualification</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+        <div class="col-12 col-md-6 col-xl-4" *ngFor="let teacher of filteredTeachers">
 
-        <tbody>
+          <div class="teacher-profile-card h-100">
 
-          <tr *ngFor="let teacher of filteredTeachers; let i = index">
+            <!-- Profile Header -->
+            <div class="teacher-profile-header">
 
-            <td class="text-muted">{{ i + 1 }}</td>
+              <img [src]="getProfileImage(teacher.profileImageUrl)" [alt]="teacher.fullName"
+                class="teacher-profile-image">
 
-            <td class="fw-semibold teacher-name">
-              <i class="fa-solid fa-user-circle me-2"></i>
-              {{ teacher.fullName }}
-            </td>
+              <div class="teacher-profile-info">
+                <h5 class="teacher-profile-name">
+                  {{ teacher.fullName }}
+                </h5>
 
-            <td>{{ teacher.email }}</td>
+                <span class="teacher-id">
+                  Teacher ID: {{ teacher.teacherId }}
+                </span>
 
-            <td>{{ teacher.phoneNumber }}</td>
-
-            <td>{{ teacher.qualification || '-' }}</td>
-
-            <td>
-              <span class="badge status-badge" [ngClass]="teacher.isActive ? 'text-bg-success' : 'text-bg-danger'">
-                {{ teacher.isActive ? 'Active' : 'Inactive' }}
-              </span>
-            </td>
-
-            <td>
-              <div class="d-flex gap-1 action-buttons">
-
-                <!-- Edit -->
-                <button type="button" class="btn btn-sm btn-outline-primary" title="Edit Teacher"
-                  (click)="editTeacher(teacher)">
-                  <i class="fa-solid fa-pen"></i>
-                </button>
-
-                <!-- Assign Classes -->
-                <button type="button" class="btn btn-sm btn-outline-primary" title="Assign Classes"
-                  (click)="openAssignmentPanel(teacher)">
-                  <i class="fa-solid fa-book-open"></i>
-                </button>
-
-                <!-- Deactivate -->
-                <button type="button" *ngIf="teacher.isActive" class="btn btn-sm btn-outline-danger"
-                  title="Deactivate Teacher" (click)="deactivateTeacher(teacher.teacherId)">
-                  <i class="fa-solid fa-user-slash"></i>
-                </button>
-
-                <!-- Activate -->
-                <button type="button" *ngIf="!teacher.isActive" class="btn btn-sm btn-outline-success"
-                  title="Activate Teacher" (click)="activateTeacher(teacher.teacherId)">
-                  <i class="fa-solid fa-user-check"></i>
-                </button>
-
+                <span class="badge status-badge mt-2"
+                  [ngClass]="teacher.isActive ? 'text-bg-success' : 'text-bg-danger'">
+                  {{ teacher.isActive ? 'Active' : 'Inactive' }}
+                </span>
               </div>
-            </td>
 
-          </tr>
+            </div>
 
-        </tbody>
+            <!-- Profile Details -->
+            <div class="teacher-profile-body">
 
-      </table>
+              <div class="teacher-detail-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>{{ teacher.email || '-' }}</span>
+              </div>
+
+              <div class="teacher-detail-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>{{ teacher.phoneNumber || '-' }}</span>
+              </div>
+
+              <div class="teacher-detail-item">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>{{ teacher.qualification || 'Qualification not specified' }}</span>
+              </div>
+
+              <div class="teacher-detail-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>{{ teacher.address || '-' }}</span>
+              </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="teacher-profile-footer">
+
+              <button type="button" class="btn btn-sm btn-outline-primary" title="Edit Teacher"
+                (click)="editTeacher(teacher)">
+                <i class="fa-solid fa-pen me-1"></i>
+                Edit
+              </button>
+
+              <button type="button" class="btn btn-sm btn-outline-primary" title="Assign Classes"
+                (click)="openAssignmentPanel(teacher)">
+                <i class="fa-solid fa-book-open me-1"></i>
+                Assign
+              </button>
+
+              <button type="button" *ngIf="teacher.isActive" class="btn btn-sm btn-outline-danger"
+                title="Deactivate Teacher" (click)="deactivateTeacher(teacher.teacherId)">
+                <i class="fa-solid fa-user-slash"></i>
+              </button>
+
+              <button type="button" *ngIf="!teacher.isActive" class="btn btn-sm btn-outline-success"
+                title="Activate Teacher" (click)="activateTeacher(teacher.teacherId)">
+                <i class="fa-solid fa-user-check"></i>
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
 
       <!-- Empty State -->
       <ng-template #noTeachers>
         <div class="empty-state text-center py-5">
-
           <div class="empty-state-icon">
             <i class="fa-solid fa-chalkboard-user"></i>
           </div>
 
           <h5 class="mt-3">No teachers found</h5>
-
           <p class="text-secondary mb-0">
             There are no teachers matching your search.
           </p>
-
         </div>
       </ng-template>
 
     </div>
+
+    <!-- Empty State -->
+    <ng-template #noTeachers>
+      <div class="empty-state text-center py-5">
+
+        <div class="empty-state-icon">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+
+        <h5 class="mt-3">No teachers found</h5>
+
+        <p class="text-secondary mb-0">
+          There are no teachers matching your search.
+        </p>
+
+      </div>
+    </ng-template>
 
   </div>
 

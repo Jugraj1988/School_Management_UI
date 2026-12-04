@@ -121,84 +121,90 @@
 
       </div>
 
-      <!-- Table -->
-      <div class="table-responsive" *ngIf="!loading && !errorMessage">
+      <!-- Students Grid -->
+      <div *ngIf="!loading && !errorMessage">
 
-        <table class="table align-middle students-table mb-0">
+        <div class="row g-3" *ngIf="filteredStudents.length > 0">
 
-          <thead>
-            <tr>
-              <th class="text-center">#</th>
-              <th>Student Name</th>
-              <th>Email Address</th>
-              <th>Phone Number</th>
-            </tr>
-          </thead>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-3" *ngFor="let student of filteredStudents; let i = index">
 
-          <tbody>
+            <div class="student-profile-card h-100">
 
-            <tr *ngFor="let student of filteredStudents; let i = index">
+              <!-- Student Header -->
+              <div class="student-card-header">
 
-              <td class="text-center">
-                <span class="student-number">
-                  {{ i + 1 }}
-                </span>
-              </td>
+                <img [src]="getProfileImage(student.profileImageUrl)" [alt]="getStudentName(student)"
+                  class="student-profile-image">
 
-              <td>
-                <div class="d-flex align-items-center gap-2">
+                <div class="student-card-heading">
 
-                  <div class="student-avatar">
-                    <i class="fas fa-user"></i>
-                  </div>
-
-                  <span class="student-name">
+                  <h6 class="student-name mb-1">
                     {{ getStudentName(student) }}
+                  </h6>
+
+                  <span class="student-number">
+                    Student #{{ i + 1 }}
                   </span>
 
                 </div>
-              </td>
 
-              <td>
-                <span class="student-contact">
-                  <i class="far fa-envelope me-2"></i>
-                  {{ getStudentEmail(student) }}
-                </span>
-              </td>
+              </div>
 
-              <td>
-                <span class="student-contact">
-                  <i class="fas fa-phone-alt me-2"></i>
-                  {{ getStudentPhone(student) }}
-                </span>
-              </td>
+              <!-- Student Details -->
+              <div class="student-card-body">
 
-            </tr>
+                <div class="student-detail-item">
+                  <div class="detail-icon email-icon">
+                    <i class="far fa-envelope"></i>
+                  </div>
 
-            <!-- Empty State -->
-            <tr *ngIf="filteredStudents.length === 0">
-
-              <td colspan="4" class="text-center py-5">
-
-                <div class="empty-state-icon">
-                  <i class="fas fa-user-slash"></i>
+                  <div class="detail-content">
+                    <small>Email Address</small>
+                    <span>{{ getStudentEmail(student) || 'Not available' }}</span>
+                  </div>
                 </div>
 
-                <h6 class="fw-bold mt-3 mb-1">
-                  No Students Found
-                </h6>
+                <div class="student-detail-item">
+                  <div class="detail-icon phone-icon">
+                    <i class="fas fa-phone-alt"></i>
+                  </div>
 
-                <p class="text-muted small mb-0">
-                  No students match your search criteria.
-                </p>
+                  <div class="detail-content">
+                    <small>Phone Number</small>
+                    <span>{{ getStudentPhone(student) || 'Not available' }}</span>
+                  </div>
+                </div>
 
-              </td>
+              </div>
 
-            </tr>
+              <!-- Student Footer -->
+              <div class="student-card-footer">
+                <span class="student-status">
+                  <i class="fas fa-circle me-1"></i>
+                  Assigned Student
+                </span>
+              </div>
 
-          </tbody>
+            </div>
 
-        </table>
+          </div>
+
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-students-state" *ngIf="filteredStudents.length === 0">
+
+          <div class="empty-state-icon">
+            <i class="fas fa-user-slash"></i>
+          </div>
+
+          <h6>No Students Found</h6>
+
+          <p>
+            No students match your search criteria.
+          </p>
+
+        </div>
 
       </div>
 

@@ -1,7 +1,7 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { environment } from '../../enviroments/enviroment';
 
 export interface LoginRequest {
@@ -17,6 +17,7 @@ export interface AuthUser {
   isActive: boolean;
   schoolId: number | null;
   userId: number;
+  profileImageUrl: string | null;
 }
 
 export interface LoginResponse {
@@ -71,6 +72,30 @@ export class AuthService {
   getRole(): string | null {
     return this.getUser()?.roleName ?? null;
   }
+
+  getProfileImageUrl(): string | null {
+  return this.getUser()?.profileImageUrl ?? null;
+}
+
+// to updaye the profile image url in the session storage after user updates their profile image
+
+private profileImageSubject = new BehaviorSubject<string | null>(
+  this.getUser()?.profileImageUrl ?? null
+);
+
+profileImage$ = this.profileImageSubject.asObservable();
+
+updateProfileImageUrl(imageUrl: string | null): void {
+  const user = this.getUser();
+
+  if (!user) return;
+
+  user.profileImageUrl = imageUrl;
+
+  sessionStorage.setItem('user', JSON.stringify(user));
+
+  this.profileImageSubject.next(imageUrl);
+}
 
   isLoggedIn(): boolean {
     return !!this.getToken();

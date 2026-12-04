@@ -3,11 +3,8 @@
   <!-- Page Header -->
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-      <div class="page-title-icon mb-2">
-        <i class="fas fa-user-circle"></i>
-      </div>
       <h3 class="fw-bold mb-1">My Profile</h3>
-      <p class="text-muted mb-0">View your personal and professional information.</p>
+      <p class="text-muted mb-0">Manage and view your personal information.</p>
     </div>
 
     <button class="btn btn-refresh" (click)="loadProfile()" [disabled]="loading">
@@ -17,13 +14,13 @@
   </div>
 
   <!-- Loading -->
-  <div *ngIf="loading" class="profile-card loading-card text-center py-5">
-    <div class="spinner-border text-primary" role="status"></div>
+  <div *ngIf="loading" class="profile-card text-center py-5">
+    <div class="spinner-border text-primary"></div>
     <p class="text-muted mt-3 mb-0">Loading profile...</p>
   </div>
 
   <!-- Error -->
-  <div *ngIf="!loading && errorMessage" class="alert alert-danger profile-alert">
+  <div *ngIf="!loading && errorMessage" class="alert alert-danger">
     <i class="fas fa-exclamation-circle me-2"></i>
     {{ errorMessage }}
   </div>
@@ -31,170 +28,208 @@
   <!-- Profile Content -->
   <div *ngIf="!loading && profile">
 
+    <!-- Profile Header Card -->
+    <div class="profile-hero-card mb-4">
+
+      <div class="profile-hero-content">
+
+        <!-- Profile Image -->
+        <div class="profile-image-section">
+          <app-profile-image></app-profile-image>
+        </div>
+
+        <!-- Basic Details -->
+        <div class="profile-hero-details">
+
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <h3 class="profile-name mb-0">
+              {{ profile.fullName }}
+            </h3>
+
+            <span class="badge status-badge" [ngClass]="profile.isActive ? 'bg-success' : 'bg-danger'">
+              <i class="fas me-1" [ngClass]="profile.isActive ? 'fa-check-circle' : 'fa-times-circle'"></i>
+              {{ profile.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+
+          <p class="profile-email mb-3">
+            <i class="fas fa-envelope me-2"></i>
+            {{ profile.email }}
+          </p>
+
+          <div class="profile-meta">
+            <div class="profile-meta-item">
+              <i class="fas fa-id-card"></i>
+              <span>User ID: {{ profile.userId }}</span>
+            </div>
+
+            <div class="profile-meta-item">
+              <i class="fas fa-phone"></i>
+              <span>{{ profile.phoneNumber || 'Phone not provided' }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
     <!-- Personal Information -->
     <div class="profile-card mb-4">
 
-      <div class="section-header personal-header">
-        <div class="section-icon">
-          <i class="fas fa-user-circle"></i>
+      <div class="section-heading">
+        <div class="section-icon personal-icon">
+          <i class="fas fa-user"></i>
         </div>
+
         <div>
           <h5 class="mb-1">Personal Information</h5>
-          <p class="mb-0">Your basic account details</p>
+          <p class="text-muted mb-0">Your basic personal details</p>
         </div>
       </div>
 
-      <div class="card-body p-4">
-        <div class="row g-4">
+      <div class="row g-3">
 
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>User ID</label>
-              <p>{{ profile.userId }}</p>
-            </div>
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Full Name</label>
+            <p>{{ profile.fullName }}</p>
           </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Full Name</label>
-              <p>{{ profile.fullName }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Email</label>
-              <p><i class="fas fa-envelope field-icon"></i>{{ profile.email }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Phone Number</label>
-              <p><i class="fas fa-phone field-icon"></i>{{ profile.phoneNumber || 'Not provided' }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Address</label>
-              <p><i class="fas fa-map-marker-alt field-icon"></i>{{ profile.address || 'Not provided' }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Account Status</label>
-              <p>
-                <span class="badge status-badge" [ngClass]="profile.isActive ? 'bg-success' : 'bg-danger'">
-                  <i class="fas me-1" [ngClass]="profile.isActive ? 'fa-check-circle' : 'fa-times-circle'"></i>
-                  {{ profile.isActive ? 'Active' : 'Inactive' }}
-                </span>
-              </p>
-            </div>
-          </div>
-
         </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Email Address</label>
+            <p>
+              <i class="fas fa-envelope info-icon"></i>
+              {{ profile.email }}
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Phone Number</label>
+            <p>
+              <i class="fas fa-phone info-icon"></i>
+              {{ profile.phoneNumber || 'Not provided' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="info-item">
+            <label>Address</label>
+            <p>
+              <i class="fas fa-map-marker-alt info-icon"></i>
+              {{ profile.address || 'Not provided' }}
+            </p>
+          </div>
+        </div>
+
       </div>
     </div>
 
     <!-- Teacher Information -->
     <div *ngIf="profile.teacherInfo" class="profile-card mb-4">
 
-      <div class="section-header teacher-header">
-        <div class="section-icon">
+      <div class="section-heading">
+        <div class="section-icon teacher-icon">
           <i class="fas fa-chalkboard-teacher"></i>
         </div>
+
         <div>
-          <h5 class="mb-1">Teacher Information</h5>
-          <p class="mb-0">Your professional details</p>
+          <h5 class="mb-1">Professional Information</h5>
+          <p class="text-muted mb-0">Your teacher details</p>
         </div>
       </div>
 
-      <div class="card-body p-4">
-        <div class="row g-4">
+      <div class="row g-3">
 
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Teacher ID</label>
-              <p>{{ profile.teacherInfo.teacherId }}</p>
-            </div>
+        <div class="col-md-6">
+          <div class="info-item">
+            <label>Teacher ID</label>
+            <p>{{ profile.teacherInfo.teacherId }}</p>
           </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Qualification</label>
-              <p>{{ profile.teacherInfo.qualification || 'Not provided' }}</p>
-            </div>
-          </div>
-
         </div>
+
+        <div class="col-md-6">
+          <div class="info-item">
+            <label>Qualification</label>
+            <p>{{ profile.teacherInfo.qualification || 'Not provided' }}</p>
+          </div>
+        </div>
+
       </div>
     </div>
 
     <!-- Student Information -->
     <div *ngIf="profile.studentInfo" class="profile-card mb-4">
 
-      <div class="section-header student-header">
-        <div class="section-icon">
+      <div class="section-heading">
+        <div class="section-icon student-icon">
           <i class="fas fa-user-graduate"></i>
         </div>
+
         <div>
-          <h5 class="mb-1">Student Information</h5>
-          <p class="mb-0">Your admission and academic details</p>
+          <h5 class="mb-1">Academic Information</h5>
+          <p class="text-muted mb-0">Your admission and academic details</p>
         </div>
       </div>
 
-      <div class="card-body p-4">
-        <div class="row g-4">
+      <div class="row g-3">
 
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Student ID</label>
-              <p>{{ profile.studentInfo.studentId }}</p>
-            </div>
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Student ID</label>
+            <p>{{ profile.studentInfo.studentId }}</p>
           </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Admission Number</label>
-              <p>{{ profile.studentInfo.admissionNo || 'Not provided' }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Date of Birth</label>
-              <p>
-                {{ profile.studentInfo.dateOfBirth
-                ? (profile.studentInfo.dateOfBirth | date:'dd MMM yyyy')
-                : 'Not provided' }}
-              </p>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Gender</label>
-              <p>{{ profile.studentInfo.gender || 'Not provided' }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Academic Year</label>
-              <p><i class="fas fa-calendar-alt field-icon"></i>{{ profile.studentInfo.name || 'Not assigned' }}</p>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <div class="profile-field">
-              <label>Grade</label>
-              <p><i class="fas fa-graduation-cap field-icon"></i>{{ profile.studentInfo.grade || 'Not assigned' }}</p>
-            </div>
-          </div>
-
         </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Admission Number</label>
+            <p>{{ profile.studentInfo.admissionNo || 'Not provided' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Date of Birth</label>
+            <p>
+              {{ profile.studentInfo.dateOfBirth
+              ? (profile.studentInfo.dateOfBirth | date:'dd MMM yyyy')
+              : 'Not provided' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Gender</label>
+            <p>{{ profile.studentInfo.gender || 'Not provided' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Academic Year</label>
+            <p>
+              <i class="fas fa-calendar-alt info-icon"></i>
+              {{ profile.studentInfo.name || 'Not assigned' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <div class="info-item">
+            <label>Grade</label>
+            <p>
+              <i class="fas fa-graduation-cap info-icon"></i>
+              {{ profile.studentInfo.grade || 'Not assigned' }}
+            </p>
+          </div>
+        </div>
+
       </div>
     </div>
 

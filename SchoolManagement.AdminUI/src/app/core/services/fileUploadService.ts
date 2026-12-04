@@ -62,4 +62,10 @@ export class FileUploadService {
     `${environment.apiUrl}/FileUpload/school-images`
   );
 }
+getMyImages(): Observable<FileUploadApiResponse> {
+  return this.http.get<FileUploadApiResponse>(
+    `${environment.apiUrl}/FileUpload/my-images`
+  );
+}
+
 }

@@ -1,0 +1,155 @@
+<div class="profile-image-container">
+
+  <div *ngIf="successMessage" class="alert alert-success mt-3">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Profile Image -->
+  <div class="profile-image-preview">
+    <img [src]="displayImage" alt="Profile Image" class="profile-avatar">
+
+    <!-- Edit Icon -->
+    <button type="button" class="profile-image-edit" data-bs-toggle="modal" data-bs-target="#profileImageModal"
+      title="Change Profile Image">
+      <i class="fa fa-camera"></i>
+    </button>
+  </div>
+
+  <!-- Profile Image Modal -->
+  <div class="modal fade" id="profileImageModal" tabindex="-1" aria-labelledby="profileImageModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="profileImageModalLabel">
+            Change Profile Image
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          </button>
+        </div>
+
+  <div class="modal-body">
+
+  <!-- Upload New Image -->
+  <div class="text-center mb-4">
+
+    <label for="profileImageInput"
+           class="btn btn-outline-primary">
+      <i class="fa fa-upload me-2"></i>
+      Upload New Image
+    </label>
+
+    <input type="file"
+           id="profileImageInput"
+           accept="image/jpeg,image/png,image/webp"
+           class="d-none"
+           (change)="onFileSelected($event)">
+
+    <small class="text-muted d-block mt-2">
+      JPG, PNG or WEBP. Maximum size: 5 MB.
+    </small>
+
+  </div>
+
+  <!-- New Image Preview -->
+  <div *ngIf="selectedFile"
+       class="upload-preview mb-4">
+
+    <h6>Selected Image</h6>
+
+    <img [src]="previewUrl"
+         alt="Selected Image"
+         class="selected-image-preview">
+
+    <div class="mt-3">
+
+      <button type="button"
+              class="btn btn-primary btn-sm"
+              [disabled]="isUploading"
+              (click)="uploadProfileImage()">
+
+        <i class="fa fa-upload me-1"></i>
+
+        {{ isUploading ? 'Uploading...' : 'Upload Photo' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Existing Images -->
+  <div class="existing-images-section">
+
+    <hr>
+
+    <h6 class="mb-3">
+      Previously Uploaded Images
+    </h6>
+
+    <div *ngIf="isLoadingImages"
+         class="text-center py-4">
+
+      <div class="spinner-border spinner-border-sm text-primary"></div>
+
+      <span class="ms-2">
+        Loading images...
+      </span>
+
+    </div>
+
+    <div *ngIf="!isLoadingImages && images.length === 0"
+         class="text-muted text-center py-3">
+
+      No previously uploaded images found.
+
+    </div>
+
+    <div *ngIf="!isLoadingImages && images.length > 0"
+         class="existing-images-grid">
+
+      <div class="existing-image-item"
+           *ngFor="let image of images"
+           (click)="selectExistingImage(image)"
+           [class.selected]="profileImageUrl === image.imageUrl">
+
+        <img [src]="fileUploadService.getImageUrl(image.imageUrl)"
+             alt="Previously uploaded image">
+
+        <i class="fa fa-check-circle selected-icon"
+           *ngIf="profileImageUrl === image.imageUrl">
+        </i>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+        <div class="modal-footer">
+
+          <small class="text-muted me-auto">
+            Maximum image size: 5 MB
+          </small>
+
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Close
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

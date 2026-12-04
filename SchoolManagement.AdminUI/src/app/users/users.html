@@ -99,60 +99,82 @@
         </div>
 
         <h5 class="mt-3">No users found</h5>
-        <p class="text-secondary mb-0">Try adjusting your search or status filters.</p>
+        <p class="text-secondary mb-0">
+          Try adjusting your search or status filters.
+        </p>
       </div>
 
-      <!-- Users Table -->
-      <div *ngIf="!loading && !errorMessage && filteredUsers.length > 0" class="table-responsive users-table-wrapper">
+      <!-- Users Grid -->
+      <div *ngIf="!loading && !errorMessage && filteredUsers.length > 0" class="row g-4 users-grid">
 
-        <table class="table table-hover align-middle mb-0 users-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Full Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Address</th>
-              <th>Status</th>
-              <th class="text-center">Action</th>
-            </tr>
-          </thead>
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3" *ngFor="let user of filteredUsers">
 
-          <tbody>
-            <tr *ngFor="let user of filteredUsers">
-              <td class="text-muted fw-semibold">{{ user.userId }}</td>
+          <div class="user-card h-100">
 
-              <td>
-                <div class="user-name">
-                  <div class="user-avatar">
-                    <i class="fa-solid fa-user"></i>
-                  </div>
-                  <span>{{ user.fullName }}</span>
+            <!-- Profile Image -->
+            <div class="user-card-header">
+
+              <div class="user-avatar">
+                <img [src]="getProfileImage(user.profileImageUrl)" [alt]="user.fullName" class="profile-image">
+              </div>
+
+              <span class="status-badge" [class.active]="user.isActive" [class.inactive]="!user.isActive">
+                <i class="fa-solid fa-circle"></i>
+                {{ user.isActive ? 'Active' : 'Inactive' }}
+              </span>
+
+            </div>
+
+            <!-- User Information -->
+            <div class="user-card-body">
+
+              <div class="user-id">USER #{{ user.userId }}</div>
+
+              <h5 class="user-name" [title]="user.fullName">
+                {{ user.fullName }}
+              </h5>
+
+              <div class="user-details">
+
+                <div class="detail-item">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span [title]="user.email">{{ user.email }}</span>
                 </div>
-              </td>
 
-              <td>{{ user.email }}</td>
-              <td>{{ user.phoneNumber || '—' }}</td>
-              <td class="address-cell">{{ user.address || '—' }}</td>
+                <div class="detail-item">
+                  <i class="fa-solid fa-phone"></i>
+                  <span>{{ user.phoneNumber || 'Not provided' }}</span>
+                </div>
 
-              <td>
-                <span class="status-badge" [class.active]="user.isActive" [class.inactive]="!user.isActive">
-                  <i class="fa-solid fa-circle"></i>
-                  {{ user.isActive ? 'Active' : 'Inactive' }}
-                </span>
-              </td>
+                <div class="detail-item address-detail">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span [title]="user.address">
+                    {{ user.address || 'Address not provided' }}
+                  </span>
+                </div>
 
-              <td class="text-center">
-                <button type="button" class="btn btn-sm action-button" [class.btn-outline-danger]="user.isActive"
-                  [class.btn-outline-success]="!user.isActive" (click)="toggleUserStatus(user)">
-                  <i class="fa-solid me-1" [class.fa-user-slash]="user.isActive" [class.fa-user-check]="!user.isActive">
-                  </i>
-                  {{ user.isActive ? 'Deactivate' : 'Activate' }}
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              </div>
+
+            </div>
+
+            <!-- Card Footer -->
+            <div class="user-card-footer">
+
+              <button type="button" class="btn btn-sm w-100 action-button" [class.btn-outline-danger]="user.isActive"
+                [class.btn-outline-success]="!user.isActive" (click)="toggleUserStatus(user)">
+
+                <i class="fa-solid me-2" [class.fa-user-slash]="user.isActive" [class.fa-user-check]="!user.isActive">
+                </i>
+
+                {{ user.isActive ? 'Deactivate Account' : 'Activate Account' }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
 
       </div>
 

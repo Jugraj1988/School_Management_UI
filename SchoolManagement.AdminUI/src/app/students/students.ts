@@ -6,6 +6,7 @@ import { finalize } from 'rxjs/operators';
 import { StudentService } from '../core/services/student-services';
 import { SchoolClassService } from '../core/services/school-class';
 import { AcademicYearService } from '../core/services/acadmicYearService';
+import { environment } from '../enviroments/enviroment';
 
 @Component({
   selector: 'app-students',
@@ -149,6 +150,9 @@ export class Students implements OnInit {
       .subscribe({
         next: (response: any) => {
           this.students = response.data ?? [];
+          console.log('Students API response:', response);
+console.log('First student:', this.students[0]);
+console.log('Filtered students:', this.filteredStudents);
           this.searchStudents();
 
           console.log('Students count:', this.students.length);
@@ -162,6 +166,18 @@ export class Students implements OnInit {
         }
       });
   }
+
+  getProfileImage(imageUrl: string | null): string {
+  if (!imageUrl) {
+    return 'assets/images/default-profile.png';
+  }
+
+  if (imageUrl.startsWith('http')) {
+    return imageUrl;
+  }
+
+  return environment.apiBaseUrl + imageUrl;
+}
 
   // Search Students
   searchStudents(): void {

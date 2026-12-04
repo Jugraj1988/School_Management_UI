@@ -43,6 +43,7 @@ import { SchoolPageForm } from './school-admin/school-page-form/school-page-form
 import { EditorModule } from '@tinymce/tinymce-angular';
 import { PublicSchoolPage } from './public-website/public-school-page/public-school-page';
 import { WebsiteMenuComponent } from './features/school-admin/website-menu/website-menu';
+import { ProfileImageComponent } from './shared/profile-image/profile-image';
 
 @NgModule({
   declarations: [
@@ -74,6 +75,7 @@ import { WebsiteMenuComponent } from './features/school-admin/website-menu/websi
     SchoolPageForm,
     PublicSchoolPage,
     WebsiteMenuComponent,
+    ProfileImageComponent,
   ],
   imports: [
     BrowserModule,

@@ -11,6 +11,7 @@ export interface User {
   phoneNumber: string | null;
   address: string | null;
   isActive: boolean;
+  profileImageUrl: string | null;
 }
 
 interface ApiResponse<T> {

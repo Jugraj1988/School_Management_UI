@@ -1,6 +1,7 @@
 
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { StudentService } from '../../../core/services/student-services';
+import { environment } from '../../../enviroments/enviroment';
 
 @Component({
   selector: 'app-my-students',
@@ -51,6 +52,18 @@ export class TeacherStudents implements OnInit {
       }
     });
   }
+
+  getProfileImage(imageUrl: string | null | undefined): string {
+  if (!imageUrl) {
+    return 'assets/images/default-profile.png';
+  }
+
+  if (imageUrl.startsWith('http')) {
+    return imageUrl;
+  }
+
+  return environment.apiBaseUrl + imageUrl;
+}
 
   searchStudents(): void {
     const search = this.searchText.toLowerCase().trim();

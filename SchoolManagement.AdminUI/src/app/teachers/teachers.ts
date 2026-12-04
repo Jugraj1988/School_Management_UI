@@ -5,6 +5,8 @@ import { TeacherService } from '../core/services/teacher-services';
 import { finalize } from 'rxjs/operators';
 import { SchoolClassService } from '../core/services/school-class';
 import { TeacherClassService } from '../core/services/teacher-class-service';
+import { environment } from '../enviroments/enviroment';
+import { Students } from '../students/students';
 
 @Component({
   selector: 'app-teachers',
@@ -125,6 +127,17 @@ assignmentSaving = false;
     });
 }
 
+getProfileImage(imageUrl: string | null): string {
+  if (!imageUrl) {
+    return 'assets/images/default-profile.png';
+  }
+
+  if (imageUrl.startsWith('http')) {
+    return imageUrl;
+  }
+
+  return environment.apiBaseUrl + imageUrl;
+}
   // Search Teachers
   searchTeachers(): void {
     const search = this.searchText.toLowerCase().trim();

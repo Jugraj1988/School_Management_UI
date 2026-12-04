@@ -1,195 +1,211 @@
 .profile-page {
   font-family: Arial, sans-serif;
-  color: #263248;
+  color: #263445;
 }
 
 /* Page Header */
-.profile-page h3 {
-  color: #202b46;
-  font-size: 1.65rem;
-  letter-spacing: -0.4px;
+.btn-refresh {
+  background: #fff;
+  border: 1px solid #dce3eb;
+  color: #344054;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 500;
 }
 
-.page-title-icon {
-  width: 45px;
-  height: 45px;
+.btn-refresh:hover {
+  background: #f1f5f9;
+}
+
+/* Common Cards */
+.profile-card,
+.profile-hero-card {
+  background: #fff;
+  border: 1px solid #e9edf3;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(30, 50, 80, 0.04);
+}
+
+/* Profile Hero */
+.profile-hero-card {
+  padding: 28px;
+  background: linear-gradient(120deg, #ffffff, #f5f8ff);
+}
+
+.profile-hero-content {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.profile-image-section {
+  width: 150px;
+  min-width: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 13px;
-  color: #fff;
-  font-size: 21px;
-  background: linear-gradient(135deg, #0d6efd, #6610f2, #d63384);
-  box-shadow: 0 5px 14px rgba(102, 16, 242, 0.2);
 }
 
-.btn-refresh {
-  padding: 10px 19px;
-  border: 0;
-  border-radius: 10px;
-  color: #fff;
-  font-weight: 600;
-  background: linear-gradient(110deg, #0d6efd, #6610f2);
-  box-shadow: 0 4px 12px rgba(102, 16, 242, 0.2);
-  transition: all 0.25s ease;
+.profile-hero-details {
+  flex: 1;
+  min-width: 220px;
 }
 
-.btn-refresh:hover:not(:disabled) {
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 7px 16px rgba(102, 16, 242, 0.28);
+.profile-name {
+  font-size: 25px;
+  font-weight: 700;
+  color: #1e293b;
 }
 
-.btn-refresh:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
+.profile-email {
+  color: #64748b;
+  font-size: 14px;
 }
 
-/* Profile Cards */
-.profile-card {
-  background: #fff;
-  border: 1px solid #edf0f7;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 5px 22px rgba(31, 45, 78, 0.06);
-  transition: box-shadow 0.25s ease;
+.status-badge {
+  padding: 6px 11px;
+  font-size: 11px;
+  border-radius: 20px;
 }
 
-.profile-card:hover {
-  box-shadow: 0 8px 26px rgba(31, 45, 78, 0.09);
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-.loading-card {
-  border-radius: 16px;
-}
-
-/* Section Headers */
-.section-header {
+.profile-meta-item {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 19px 24px;
-  color: #fff;
+  gap: 8px;
+  color: #64748b;
+  font-size: 13px;
 }
 
-.section-header h5 {
-  font-size: 1.05rem;
+.profile-meta-item i {
+  color: #4776d0;
+}
+
+/* Section Heading */
+.profile-card {
+  padding: 25px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.section-heading h5 {
+  font-size: 16px;
   font-weight: 700;
+  color: #263445;
 }
 
-.section-header p {
-  font-size: 0.82rem;
-  opacity: 0.85;
-}
-
-.personal-header {
-  background: linear-gradient(110deg, #0d6efd, #6610f2);
-}
-
-.teacher-header {
-  background: linear-gradient(110deg, #198754, #20a879);
-}
-
-.student-header {
-  background: linear-gradient(110deg, #0d6efd, #0dcaf0);
+.section-heading p {
+  font-size: 12px;
 }
 
 .section-icon {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.18);
-  font-size: 20px;
+  font-size: 17px;
 }
 
-/* Profile Fields */
-.profile-field {
+.personal-icon {
+  background: #eaf1ff;
+  color: #4776d0;
+}
+
+.teacher-icon {
+  background: #e8f8f0;
+  color: #219866;
+}
+
+.student-icon {
+  background: #fff3e6;
+  color: #e58b32;
+}
+
+/* Information Items */
+.info-item {
   height: 100%;
-  min-height: 83px;
-  padding: 15px 17px;
-  border: 1px solid #edf0f7;
-  border-radius: 11px;
-  background: #fafbff;
+  min-height: 82px;
+  padding: 15px;
+  border: 1px solid #edf0f4;
+  border-radius: 9px;
+  background: #fafbfd;
   transition: all 0.2s ease;
 }
 
-.profile-field:hover {
-  border-color: #c9d6ff;
-  background: #f6f8ff;
+.info-item:hover {
+  border-color: #cbd9f4;
+  background: #f7f9ff;
 }
 
-.profile-field label {
+.info-item label {
   display: block;
-  margin-bottom: 8px;
-  color: #7b8498;
-  font-size: 0.78rem;
+  color: #8491a3;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.45px;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
 }
 
-.profile-field p {
-  margin: 0;
-  color: #293650;
-  font-size: 0.95rem;
+.info-item p {
+  color: #344054;
+  font-size: 14px;
   font-weight: 600;
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
-.field-icon {
-  margin-right: 9px;
-  color: #6610f2;
-  font-size: 0.85rem;
-}
-
-/* Status */
-.status-badge {
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-/* Alerts */
-.profile-alert {
-  border: 0;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(220, 53, 69, 0.08);
+.info-icon {
+  color: #6b8bc9;
+  margin-right: 7px;
 }
 
 /* Responsive */
-@media (max-width: 767.98px) {
-  .profile-page {
-    padding-top: 18px !important;
+@media (max-width: 576px) {
+  .profile-hero-card {
+    padding: 20px;
   }
 
-  .profile-page h3 {
-    font-size: 1.4rem;
+  .profile-hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
   }
 
-  .section-header {
-    padding: 16px;
-  }
-
-  .card-body {
-    padding: 18px !important;
-  }
-
-  .profile-field {
-    min-height: 75px;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .profile-page>.d-flex {
-    align-items: flex-start !important;
-  }
-
-  .btn-refresh {
+  .profile-hero-details {
     width: 100%;
+  }
+
+  .profile-meta {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .profile-name {
+    font-size: 21px;
+  }
+
+  .profile-card {
+    padding: 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 18px;
   }
 }
